@@ -354,15 +354,59 @@ document.documentElement.classList.add("js");
           paFlashTimer = setTimeout(function () {
             paStage.classList.remove("pa-flash");
           }, 700);
-          /* On narrow screens the stage sits under the rows, so bring it into view */
-          if (window.innerWidth <= 960) {
-            var r = paStage.getBoundingClientRect();
-            if (r.top > window.innerHeight * 0.55 || r.bottom < 120) {
-              paStage.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-            }
-          }
         }
       }
+    }
+    var paDots = $$("#pa-stage .pa-dots i");
+    var paCount = $("#pa-count");
+    var paCurrent = 0;
+    var paRail = $(".pa-rail");
+    var baseSetPillar = setPillar;
+    setPillar = function (idx, fromClick) {
+      var total = pillarRows.length;
+      idx = (idx + total) % total;
+      paCurrent = idx;
+      baseSetPillar(idx, fromClick);
+      paDots.forEach(function (d, i) {
+        d.classList.toggle("on", i === idx);
+      });
+      if (paCount) paCount.textContent = idx + 1 + " / " + total;
+      /* Keep the active tab visible inside the horizontal strip on phones */
+      if (paRail && window.innerWidth <= 960) {
+        var row = pillarRows[idx];
+        paRail.scrollTo({
+          left: row.offsetLeft - (paRail.clientWidth - row.offsetWidth) / 2,
+          behavior: reducedMotion ? "auto" : "smooth",
+        });
+      }
+    };
+    var paPrev = $("#pa-prev");
+    var paNext = $("#pa-next");
+    if (paPrev) paPrev.addEventListener("click", function () { setPillar(paCurrent - 1, true); });
+    if (paNext) paNext.addEventListener("click", function () { setPillar(paCurrent + 1, true); });
+    /* Swipe on the stage, horizontal only */
+    if (paStage) {
+      var sx = 0, sy = 0, tracking = false;
+      paStage.addEventListener("touchstart", function (e) {
+        var t = e.touches[0];
+        sx = t.clientX; sy = t.clientY; tracking = true;
+      }, { passive: true });
+      paStage.addEventListener("touchend", function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          setPillar(paCurrent + (dx < 0 ? 1 : -1), true);
+        }
+      }, { passive: true });
+    }
+    var paRoot = $("#pillars-atelier");
+    if (paRoot) {
+      paRoot.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { setPillar(paCurrent + 1, true); }
+        else if (e.key === "ArrowLeft") { setPillar(paCurrent - 1, true); }
+      });
     }
     setPillar(0, false);
     pillarRows.forEach(function (row, i) {
