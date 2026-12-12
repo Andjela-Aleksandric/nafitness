@@ -1023,6 +1023,7 @@ document.documentElement.classList.add("js");
   }
 
   function updateWeekPhoneScrollTilt() {
+    return;
     if (reducedMotion || window.innerWidth >= 1024 || activePageKey !== "aplikacija" || !weekPhoneEl) return;
     var vh = Math.max(1, window.innerHeight);
     var wr = weekPhoneEl.getBoundingClientRect();
