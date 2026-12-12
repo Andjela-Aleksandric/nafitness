@@ -5950,3 +5950,8 @@ h2 em {
     min-height: 0;
   }
 }
+
+/* FAQ, no side line, it overlapped the question text */
+.faq-item::before {
+  display: none;
+}
