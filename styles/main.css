@@ -18,29 +18,29 @@
   --line-strong: rgba(232, 222, 216, 0.28);
 
   /* Alabaster light tokens (page opens bright) */
-  --l-bg: #faf8f6;
+  --l-bg: #fbfafd;
   --l-surface: #ffffff;
-  --l-subtle: #f1ebe6;
-  --l-hover: #eae2db;
+  --l-subtle: #f1edf7;
+  --l-hover: #e6dff1;
   --l-ink: #120d0b;
   --l-ink-2: #2c231f;
   --l-muted: #5a4d46;
   --l-faint: #7b6c63;
-  --l-line: rgba(18, 13, 11, 0.11);
-  --l-line-strong: rgba(18, 13, 11, 0.24);
+  --l-line: rgba(40, 28, 64, 0.12);
+  --l-line-strong: rgba(40, 28, 64, 0.26);
 
   /* Single brand accent family (from approved 180 logo & app) */
   --accent: #e9dccb;
   --accent-hover: #f6efe4;
-  --accent-deep: #6b1f3a;
-  --accent-light-ink: #6b1f3a; /* WCAG AA > 5.5:1 on #FAF8F6 / #FFFFFF */
+  --accent-deep: #6f55a0;
+  --accent-light-ink: #5e4585; /* WCAG AA > 5.5:1 on #FAF8F6 / #FFFFFF */
   --accent-soft: rgba(233, 220, 203, 0.14);
   --success: #7dd3a0;
   --warning: #ff9f66;
 
   /* App progress ring tokens */
   --ring-strength: #e9dccb;
-  --ring-cardio: #6b1f3a;
+  --ring-cardio: #bfae96;
   --ring-food: #f3ece2;
 
   /* Typography */
@@ -830,7 +830,7 @@ em {
   transform: rotateY(180deg);
   pointer-events: none;
   background:
-    radial-gradient(85% 60% at 88% 8%, rgba(107, 31, 58, 0.1), transparent 65%),
+    radial-gradient(85% 60% at 88% 8%, rgba(94, 69, 133, 0.1), transparent 65%),
     linear-gradient(165deg, #ffffff 0%, #f9f5f1 100%);
   color: var(--l-ink);
   border: 1px solid var(--l-line-strong);
@@ -838,7 +838,7 @@ em {
 }
 
 .hero-turn-back::before {
-  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(107, 31, 58, 0.12), transparent 65%);
+  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(94, 69, 133, 0.12), transparent 65%);
 }
 
 .hero-turn-wrap.is-zero .hero-turn-front {
@@ -1106,7 +1106,7 @@ em {
 
 .vsl:hover {
   transform: translateY(-5px);
-  border-color: rgba(107, 31, 58, 0.45);
+  border-color: rgba(94, 69, 133, 0.45);
   box-shadow: 0 40px 76px -34px rgba(18, 13, 11, 0.44);
 }
 
@@ -1321,7 +1321,7 @@ em {
 }
 
 .sec-sheet.light-sec::before {
-  background: linear-gradient(90deg, transparent, rgba(107, 31, 58, 0.38) 50%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(94, 69, 133, 0.38) 50%, transparent);
 }
 
 .sec-sheet.sheet-in::before {
@@ -4626,7 +4626,7 @@ em {
 
 .final-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(107, 31, 58, 0.45);
+  border-color: rgba(94, 69, 133, 0.45);
   box-shadow: 0 36px 70px -34px rgba(18, 13, 11, 0.28);
 }
 
@@ -5563,7 +5563,7 @@ em {
    ========================================================================== */
 
 :root {
-  --burgundy: #6b1f3a;
+  --violet: #5e4585;
   --burgundy-deep: #4a1428;
   --purple: #e9dccb;
 }
@@ -5630,7 +5630,7 @@ h2 em {
 
 /* Pillars, a click has to be seen */
 .pa-row.active {
-  background: var(--burgundy);
+  background: var(--violet);
   box-shadow: none;
 }
 
@@ -5700,7 +5700,7 @@ h2 em {
 
 /* Memory strip */
 .memo-strip {
-  background: var(--burgundy);
+  background: var(--violet);
   color: var(--ink);
   padding: clamp(40px, 6vw, 72px) 0;
   overflow: hidden;
@@ -5762,7 +5762,7 @@ h2 em {
 }
 
 .btn-dark:hover {
-  background: var(--burgundy);
+  background: var(--violet);
   color: #ffffff;
 }
 
@@ -5788,13 +5788,64 @@ h2 em {
 }
 
 .memo-item {
-  border-top-color: var(--burgundy);
+  border-top-color: var(--violet);
 }
 
 .memo-item b {
-  color: var(--burgundy);
+  color: var(--violet);
 }
 
 .memo-item span {
   color: #4a3f39;
+}
+
+/* Light sections, white with a refined violet. Dark sections stay black and ivory, no violet. */
+.btn-dark {
+  background: var(--violet);
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background: #4a3568;
+}
+
+.pa-row.active {
+  background: #ffffff;
+  box-shadow: 0 14px 30px -22px rgba(94, 69, 133, 0.6);
+}
+
+.pa-row.active .pa-row-title,
+.pa-row.active .pa-row-arrow {
+  color: var(--violet);
+}
+
+.pa-row.active .pa-row-sub {
+  color: var(--l-muted);
+}
+
+.pa-row::before {
+  background: #8a6fb5;
+  width: 4px;
+}
+
+.memo-strip {
+  background: #f1edf7;
+}
+
+.memo-item {
+  border-top-color: var(--violet);
+}
+
+.memo-item b {
+  color: var(--violet);
+}
+
+.memo-item span {
+  color: #4a4258;
+}
+
+.hero,
+.final-cta,
+.page-intro-light {
+  background: var(--l-bg);
 }
