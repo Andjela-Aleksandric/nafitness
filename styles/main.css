@@ -7270,3 +7270,43 @@ strong.hl {
     box-shadow: none;
   }
 }
+
+/* O nama: "Šta ti dobijaš" field in white, the result stands out */
+#vrh .about-dark .duo-live-outcome {
+  background: #fbf7f3;
+  border-color: #fbf7f3;
+  color: #170910;
+}
+
+#vrh .about-dark .duo-live-outcome p,
+#vrh .about-dark .duo-live-outcome strong {
+  color: #170910;
+}
+
+#vrh .about-dark .duo-live-outcome :is(.kicker, small, .duo-live-label, .duo-cell-label, span) {
+  color: #5c1a33;
+}
+
+/* O nama film: wider, no light frame */
+.about-dark .about-hero-photo,
+.about-dark .about-film {
+  border: 0;
+  background-color: #170910;
+  box-shadow: 0 40px 80px -48px rgba(0, 0, 0, 0.8);
+}
+
+.about-film {
+  aspect-ratio: 5 / 4;
+}
+
+@media (min-width: 901px) {
+  .about-dark .about-hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .about-film {
+    aspect-ratio: 5 / 4;
+  }
+}
