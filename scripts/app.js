@@ -227,7 +227,7 @@ document.documentElement.classList.add("js");
       setTurnSide(false, true);
       heroTurn.classList.add("is-drawn");
     } else {
-      // Start cleanly on 0° face for one beat, then perform a true 180° 3D turn onto Program 180
+      // Start cleanly on 0° face for one beat, then perform a true 180° 3D turn onto Sistem 180
       setTurnSide(true, true);
       setTimeout(function () {
         setTurnSide(false, false);
@@ -313,7 +313,7 @@ document.documentElement.classList.add("js");
     });
   });
 
-  /* Interactive Editorial Pillars Atelier + 180° Arc Gauge (Program 180 page) */
+  /* Interactive Editorial Pillars Atelier + 180° Arc Gauge (Sistem 180 page) */
   var pillarRows = $$("#pillars-atelier .pa-row");
   var pillarPanes = $$("#pillars-atelier .pa-pane");
   var paArcFill = $("#pa-arc-fill");
@@ -672,8 +672,8 @@ document.documentElement.classList.add("js");
 
   var ROUTE_META = {
     home: { hash: "", title: "NA FITNESS × 180 | Natalija i Anđela" },
-    program: { hash: "#program", title: "Program 180 | NA FITNESS" },
-    aplikacija: { hash: "#aplikacija", title: "Aplikacija Program 180 | NA FITNESS" },
+    program: { hash: "#program", title: "Sistem 180 | NA FITNESS" },
+    aplikacija: { hash: "#aplikacija", title: "Aplikacija Sistem 180 | NA FITNESS" },
     "o-nama": { hash: "#o-nama", title: "Natalija i Anđela | NA FITNESS" },
     pitanja: { hash: "#pitanja", title: "Pitanja i saradnja | NA FITNESS" },
   };
@@ -1413,7 +1413,7 @@ document.documentElement.classList.add("js");
       var email = $("#p-email").value.trim();
       var kon = $("#p-kontakt").value.trim();
       var lines = [
-        "Prijava za NA FITNESS · Program 180",
+        "Prijava za NA FITNESS · Sistem 180",
         "Ime: " + ime,
         "Email: " + email,
         "Interesovanje: " + selectedPlan,

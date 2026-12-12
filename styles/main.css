@@ -26,14 +26,14 @@
   --l-ink-2: #2c231f;
   --l-muted: #5a4a52;
   --l-faint: #7d6d75;
-  --l-line: rgba(90, 18, 51, 0.12);
-  --l-line-strong: rgba(90, 18, 51, 0.26);
+  --l-line: rgba(63, 15, 35, 0.12);
+  --l-line-strong: rgba(63, 15, 35, 0.26);
 
   /* Single brand accent family (from approved 180 logo & app) */
   --accent: #edded4;
   --accent-hover: #f6ece4;
-  --accent-deep: #8f2a58;
-  --accent-light-ink: #7b1e46; /* WCAG AA > 5.5:1 on #fcfaf8 / #FFFFFF */
+  --accent-deep: #742b48;
+  --accent-light-ink: #5c1a33; /* WCAG AA > 5.5:1 on #fcfaf8 / #FFFFFF */
   --accent-soft: rgba(237, 222, 212, 0.14);
   --success: #7dd3a0;
   --warning: #ff9f66;
@@ -1104,7 +1104,7 @@ em {
 
 .vsl:hover {
   transform: translateY(-5px);
-  border-color: rgba(123, 30, 70, 0.45);
+  border-color: rgba(92, 26, 51, 0.45);
   box-shadow: 0 40px 76px -34px rgba(20, 17, 28, 0.44);
 }
 
@@ -1318,7 +1318,7 @@ em {
 }
 
 .sec-sheet.light-sec::before {
-  background: linear-gradient(90deg, transparent, rgba(123, 30, 70, 0.38) 50%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(92, 26, 51, 0.38) 50%, transparent);
 }
 
 .sec-sheet.sheet-in::before {
@@ -4610,7 +4610,7 @@ em {
 
 .final-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(123, 30, 70, 0.45);
+  border-color: rgba(92, 26, 51, 0.45);
   box-shadow: 0 36px 70px -34px rgba(20, 17, 28, 0.28);
 }
 
@@ -5547,7 +5547,7 @@ em {
    ========================================================================== */
 
 :root {
-  --violet: #7b1e46;
+  --violet: #5c1a33;
   --burgundy-deep: #2d2d31;
   --purple: #edded4;
 }
@@ -5738,12 +5738,12 @@ h2 em {
 }
 
 .btn-dark:hover {
-  background: #5a1233;
+  background: #3f0f23;
 }
 
 .pa-row.active {
   background: #ffffff;
-  box-shadow: 0 14px 30px -22px rgba(123, 30, 70, 0.6);
+  box-shadow: 0 14px 30px -22px rgba(92, 26, 51, 0.6);
 }
 
 .pa-row.active .pa-row-title,
@@ -5756,7 +5756,7 @@ h2 em {
 }
 
 .pa-row::before {
-  background: #a8497a;
+  background: #94496a;
   width: 4px;
 }
 
@@ -5770,17 +5770,17 @@ h2 em {
 
 /* No glare, no glow. Pillar stage is burgundy, never black. */
 .pa-stage {
-  background: #7b1e46;
+  background: #5c1a33;
   border-color: rgba(237, 222, 212, 0.3);
 }
 
 .pa-arc-bar {
-  background: rgba(90, 18, 51, 0.45);
+  background: rgba(63, 15, 35, 0.45);
   backdrop-filter: none;
 }
 
 .pa-pane-scrim {
-  background: rgba(90, 18, 51, 0.28);
+  background: rgba(63, 15, 35, 0.28);
 }
 
 /* No transforms on section wrappers, so the app section scrolls cleanly */
