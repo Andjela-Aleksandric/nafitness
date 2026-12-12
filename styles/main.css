@@ -5861,3 +5861,38 @@ h2 em {
   transform: none;
   transition: none;
 }
+
+/* Section rhythm. One base spacing. A section that sits under a sheet adds the sheet overlap to its bottom padding. */
+:root {
+  --sec-b: clamp(64px, 8vw, 104px);
+  --sheet-o: clamp(28px, 4.2vw, 56px);
+}
+
+.sec {
+  padding-top: var(--sec-b);
+  padding-bottom: calc(var(--sec-b) + var(--sheet-o));
+}
+
+.sec.page-lead-sec {
+  padding-top: calc(74px + clamp(40px, 5.5vw, 72px));
+}
+
+.hero {
+  padding-bottom: calc(var(--sec-b) + var(--sheet-o));
+}
+
+.page-intro-light {
+  padding-bottom: calc(clamp(40px, 5vw, 64px) + var(--sheet-o));
+}
+
+.page-bridge {
+  padding: clamp(48px, 6vw, 72px) 0;
+}
+
+.final-cta {
+  padding-top: var(--sec-b);
+}
+
+#aplikacija {
+  padding-bottom: clamp(28px, 3.5vw, 48px);
+}
