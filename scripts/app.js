@@ -40,6 +40,77 @@ document.documentElement.classList.add("js");
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+
+  /* ------------------------------------------------------------------------
+     Scroll-driven steps: pins a block while the page scrolls and moves
+     through its steps one by one (Sistem 180 pillars and process).
+     Falls back to plain clicks when the block is taller than the screen
+     or the visitor prefers reduced motion.
+     ------------------------------------------------------------------------ */
+  function scrollySteps(el, count, onIndex) {
+    if (!el || count < 2 || reducedMotion) return;
+    var track = document.createElement("div");
+    track.className = "scrolly-track";
+    el.parentNode.insertBefore(track, el);
+    track.appendChild(el);
+    el.classList.add("scrolly-pin");
+    var lastIdx = -1;
+    var measuredH = 0;
+    var measuredVh = 0;
+    var ticking = false;
+
+    function layout() {
+      var vh = window.innerHeight;
+      track.classList.remove("is-on");
+      track.style.height = "";
+      el.style.top = "";
+      var h = el.offsetHeight;
+      measuredH = h;
+      measuredVh = vh;
+      if (!h) return;
+      var navH = 84;
+      if (h > vh - navH - 16) return;
+      var stepLen = Math.max(260, Math.round(vh * 0.6));
+      track.style.height = h + (count - 1) * stepLen + "px";
+      el.style.top = Math.max(navH, Math.round((vh - h) / 2 + navH / 3)) + "px";
+      track.classList.add("is-on");
+    }
+
+    function update() {
+      ticking = false;
+      if (measuredH <= 0 || !el.offsetHeight || Math.abs(window.innerHeight - measuredVh) > 120) layout();
+      if (!track.classList.contains("is-on")) return;
+      var r = track.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var top = parseFloat(el.style.top) || 0;
+      var span = track.offsetHeight - el.offsetHeight;
+      if (span <= 0) return;
+      var p = clamp((top - r.top) / span, 0, 0.9999);
+      var idx = Math.floor(p * count);
+      if (idx !== lastIdx) {
+        lastIdx = idx;
+        onIndex(idx);
+      }
+    }
+
+    function request() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", function () {
+      measuredH = -1;
+      request();
+    });
+    window.addEventListener("hashchange", function () {
+      measuredH = -1;
+      setTimeout(request, 60);
+    });
+    request();
+  }
+
   /* ------------------------------------------------------------------------
      1. Drop-in Authentic Media Loader
      ------------------------------------------------------------------------ */
@@ -409,6 +480,9 @@ document.documentElement.classList.add("js");
       });
     }
     setPillar(0, false);
+    scrollySteps($("#pillars-atelier"), pillarRows.length, function (i) {
+      setPillar(i, false);
+    });
     pillarRows.forEach(function (row, i) {
       row.addEventListener("click", function () {
         setPillar(i, true);
@@ -544,6 +618,9 @@ document.documentElement.classList.add("js");
         setProcessStep(activePStep + 1);
       });
     }
+    scrollySteps(processConsole, pPanes.length, function (i) {
+      setProcessStep(i);
+    });
   }
 
   /* ------------------------------------------------------------------------
