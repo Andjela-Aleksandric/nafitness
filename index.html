@@ -46,14 +46,14 @@
   --l-ink-2: #2c231f;
   --l-muted: #5a4a52;
   --l-faint: #7d6d75;
-  --l-line: rgba(60, 22, 42, 0.12);
-  --l-line-strong: rgba(60, 22, 42, 0.26);
+  --l-line: rgba(90, 18, 51, 0.12);
+  --l-line-strong: rgba(90, 18, 51, 0.26);
 
   /* Single brand accent family (from approved 180 logo & app) */
   --accent: #edded4;
   --accent-hover: #f6ece4;
-  --accent-deep: #6e3a52;
-  --accent-light-ink: #5c3041; /* WCAG AA > 5.5:1 on #fcfaf8 / #FFFFFF */
+  --accent-deep: #8f2a58;
+  --accent-light-ink: #7b1e46; /* WCAG AA > 5.5:1 on #fcfaf8 / #FFFFFF */
   --accent-soft: rgba(237, 222, 212, 0.14);
   --success: #7dd3a0;
   --warning: #ff9f66;
@@ -1124,7 +1124,7 @@ em {
 
 .vsl:hover {
   transform: translateY(-5px);
-  border-color: rgba(92, 48, 65, 0.45);
+  border-color: rgba(123, 30, 70, 0.45);
   box-shadow: 0 40px 76px -34px rgba(20, 17, 28, 0.44);
 }
 
@@ -1338,7 +1338,7 @@ em {
 }
 
 .sec-sheet.light-sec::before {
-  background: linear-gradient(90deg, transparent, rgba(92, 48, 65, 0.38) 50%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(123, 30, 70, 0.38) 50%, transparent);
 }
 
 .sec-sheet.sheet-in::before {
@@ -4630,7 +4630,7 @@ em {
 
 .final-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(92, 48, 65, 0.45);
+  border-color: rgba(123, 30, 70, 0.45);
   box-shadow: 0 36px 70px -34px rgba(20, 17, 28, 0.28);
 }
 
@@ -5567,7 +5567,7 @@ em {
    ========================================================================== */
 
 :root {
-  --violet: #5c3041;
+  --violet: #7b1e46;
   --burgundy-deep: #2d2d31;
   --purple: #edded4;
 }
@@ -5702,43 +5702,7 @@ h2 em {
   transform: none;
 }
 
-/* Memory strip */
-.memo-strip {
-  background: var(--violet);
-  color: var(--ink);
-  padding: clamp(40px, 6vw, 72px) 0;
-  overflow: hidden;
-}
 
-.memo-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 36px);
-}
-
-.memo-item {
-  display: grid;
-  gap: 6px;
-  padding-top: 16px;
-  border-top: 3px solid rgba(255, 255, 255, 0.4);
-}
-
-
-.memo-item b {
-  font: 700 clamp(1.35rem, 2.4vw, 1.9rem)/1.1 var(--display);
-  color: #ffffff;
-}
-
-.memo-item span {
-  font-size: 0.92rem;
-  color: var(--muted);
-}
-
-@media (max-width: 760px) {
-  .memo-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .js .rv,
@@ -5785,23 +5749,7 @@ h2 em {
   color: #000000;
 }
 
-/* Memory strip on ivory with burgundy type */
-.memo-strip {
-  background: #ffffff;
-  color: #14111c;
-}
 
-.memo-item {
-  border-top-color: var(--violet);
-}
-
-.memo-item b {
-  color: var(--violet);
-}
-
-.memo-item span {
-  color: #4a3f43;
-}
 
 /* Light sections, white with a refined violet. Dark sections stay black and ivory, no violet. */
 .btn-dark {
@@ -5810,12 +5758,12 @@ h2 em {
 }
 
 .btn-dark:hover {
-  background: #3c162a;
+  background: #5a1233;
 }
 
 .pa-row.active {
   background: #ffffff;
-  box-shadow: 0 14px 30px -22px rgba(92, 48, 65, 0.6);
+  box-shadow: 0 14px 30px -22px rgba(123, 30, 70, 0.6);
 }
 
 .pa-row.active .pa-row-title,
@@ -5828,25 +5776,11 @@ h2 em {
 }
 
 .pa-row::before {
-  background: #8a5570;
+  background: #a8497a;
   width: 4px;
 }
 
-.memo-strip {
-  background: #f6efe8;
-}
 
-.memo-item {
-  border-top-color: var(--violet);
-}
-
-.memo-item b {
-  color: var(--violet);
-}
-
-.memo-item span {
-  color: #4a3f43;
-}
 
 .hero,
 .final-cta,
@@ -5856,17 +5790,17 @@ h2 em {
 
 /* No glare, no glow. Pillar stage is burgundy, never black. */
 .pa-stage {
-  background: #5c3041;
+  background: #7b1e46;
   border-color: rgba(237, 222, 212, 0.3);
 }
 
 .pa-arc-bar {
-  background: rgba(60, 22, 42, 0.45);
+  background: rgba(90, 18, 51, 0.45);
   backdrop-filter: none;
 }
 
 .pa-pane-scrim {
-  background: rgba(60, 22, 42, 0.28);
+  background: rgba(90, 18, 51, 0.28);
 }
 
 /* No transforms on section wrappers, so the app section scrolls cleanly */
@@ -5925,19 +5859,19 @@ h2 em {
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="na-gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#cdbfe5"/>
-      <stop offset="0.55" stop-color="#a78bd0"/>
-      <stop offset="1" stop-color="#8a6fb0"/>
+      <stop offset="0" stop-color="#D9A98F"/>
+      <stop offset="0.55" stop-color="#B98262"/>
+      <stop offset="1" stop-color="#8A5536"/>
     </linearGradient>
     <linearGradient id="arc-champagne" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#6b2342"/>
-      <stop offset="0.5" stop-color="#cdbfe5"/>
-      <stop offset="1" stop-color="#b7a3d6"/>
+      <stop offset="0" stop-color="#A87252"/>
+      <stop offset="0.5" stop-color="#E6BEA3"/>
+      <stop offset="1" stop-color="#D6A585"/>
     </linearGradient>
     <linearGradient id="bronze-180" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a78bd0"/>
-      <stop offset="0.55" stop-color="#8a6fb0"/>
-      <stop offset="1" stop-color="#5a4580"/>
+      <stop offset="0" stop-color="#B98262"/>
+      <stop offset="0.55" stop-color="#8F5738"/>
+      <stop offset="1" stop-color="#6B3D23"/>
     </linearGradient>
     <symbol id="mark" viewBox="20 30 650 290">
       <g fill="url(#na-gold)">
@@ -6204,17 +6138,6 @@ h2 em {
       </div>
     </section>
 
-    <section class="memo-strip" aria-label="Za šta radimo">
-      <div class="wrap">
-        <div class="memo-grid">
-          <div class="memo-item"><b>Hormoni u planu</b><span>Ciklus, perimenopauza, IR i Hašimoto ulaze u plan. Ne ostaju izgovor.</span></div>
-          <div class="memo-item"><b>Kolena koja drže</b><span>Snaga koja štiti zglobove, a ne troši ih.</span></div>
-          <div class="memo-item"><b>Prvi zgib sa 45</b><span>Kad telo dobije opterećenje, hranu i oporavak.</span></div>
-          <div class="memo-item"><b>Jača sa 60 nego sa 40</b><span>To je cilj. Zato radimo ovako.</span></div>
-        </div>
-      </div>
-    </section>
-
     <!-- LIGHT SARADNJA & BOOKING -->
     <section class="final-cta light-sec sec-sheet" id="saradnja" aria-label="Saradnja i prijava za uvodni razgovor">
       <div class="wrap">
@@ -6330,7 +6253,7 @@ h2 em {
             <div class="pa-arc-bar" aria-hidden="true">
               <div class="pa-arc-gauge">
                 <svg viewBox="0 0 88 48" fill="none">
-                  <path d="M 8 42 A 36 36 0 0 1 80 42" stroke="rgba(255,255,255,0.16)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M 8 42 A 36 36 0 0 1 80 42" stroke="rgba(232,222,216,0.16)" stroke-width="3" stroke-linecap="round"/>
                   <path id="pa-arc-fill" d="M 8 42 A 36 36 0 0 1 80 42" stroke="url(#arc-champagne)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="75"/>
                 </svg>
                 <span class="pa-arc-deg tabular" id="pa-arc-deg">45°</span>
@@ -6819,17 +6742,17 @@ h2 em {
 
                     <div class="app-card rings-card" id="week-rings-card">
                       <svg class="rings-svg" viewBox="0 0 112 112" aria-hidden="true">
-                        <circle cx="56" cy="56" r="46" fill="none" stroke="rgba(183,163,214,0.16)" stroke-width="8"/>
+                        <circle cx="56" cy="56" r="46" fill="none" stroke="rgba(214,165,133,0.16)" stroke-width="8"/>
                         <circle cx="56" cy="56" r="35" fill="none" stroke="rgba(185,201,216,0.16)" stroke-width="8"/>
                         <circle cx="56" cy="56" r="24" fill="none" stroke="rgba(159,193,168,0.16)" stroke-width="8"/>
-                        <circle class="ring-arc" cx="56" cy="56" r="46" fill="none" stroke="#b7a3d6" stroke-width="8" stroke-linecap="round" data-ring-pct="0.67"/>
-                        <circle class="ring-arc" cx="56" cy="56" r="35" fill="none" stroke="#cdbfe5" stroke-width="8" stroke-linecap="round" data-ring-pct="0.72"/>
-                        <circle class="ring-arc" cx="56" cy="56" r="24" fill="none" stroke="#e8e8ec" stroke-width="8" stroke-linecap="round" data-ring-pct="0.88"/>
+                        <circle class="ring-arc" cx="56" cy="56" r="46" fill="none" stroke="#d6a585" stroke-width="8" stroke-linecap="round" data-ring-pct="0.67"/>
+                        <circle class="ring-arc" cx="56" cy="56" r="35" fill="none" stroke="#b9c9d8" stroke-width="8" stroke-linecap="round" data-ring-pct="0.72"/>
+                        <circle class="ring-arc" cx="56" cy="56" r="24" fill="none" stroke="#9fc1a8" stroke-width="8" stroke-linecap="round" data-ring-pct="0.88"/>
                       </svg>
 
                       <ul class="rings-legend tabular">
                         <li>
-                          <span class="r-swatch" style="background:#ffffff"></span>
+                          <span class="r-swatch" style="background:#d6a585"></span>
                           <div><span class="r-label">Snaga</span><span class="r-val">2 / 3</span></div>
                           <span class="r-pct">67%</span>
                         </li>
@@ -7188,15 +7111,15 @@ h2 em {
                         <svg viewBox="0 0 240 86" fill="none">
                           <defs>
                             <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0" stop-color="#b7a3d6" stop-opacity="0.34"/>
-                              <stop offset="1" stop-color="#b7a3d6" stop-opacity="0"/>
+                              <stop offset="0" stop-color="#d6a585" stop-opacity="0.34"/>
+                              <stop offset="1" stop-color="#d6a585" stop-opacity="0"/>
                             </linearGradient>
                           </defs>
                           <line x1="0" y1="22" x2="240" y2="22" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
                           <line x1="0" y1="52" x2="240" y2="52" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
                           <path d="M6 70 C36 66 64 56 96 48 C132 39 170 28 232 14 L232 84 L6 84 Z" fill="url(#chart-fill)"/>
-                          <path id="prog-line-path" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" d="M6 70 C36 66 64 56 96 48 C132 39 170 28 232 14" stroke="#b7a3d6" stroke-width="2.4" stroke-linecap="round"/>
-                          <circle cx="232" cy="14" r="4" fill="#f7f6f9" stroke="#b7a3d6" stroke-width="2"/>
+                          <path id="prog-line-path" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" d="M6 70 C36 66 64 56 96 48 C132 39 170 28 232 14" stroke="#d6a585" stroke-width="2.4" stroke-linecap="round"/>
+                          <circle cx="232" cy="14" r="4" fill="#faf6f3" stroke="#d6a585" stroke-width="2"/>
                         </svg>
                       </div>
 
@@ -7729,8 +7652,8 @@ h2 em {
 
     <div class="done" id="pdone" hidden>
       <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-        <circle cx="28" cy="28" r="27" stroke="#6b2342"/>
-        <path d="M18 29l7 7 13-15" stroke="#14111c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="28" cy="28" r="27" stroke="#a87252"/>
+        <path d="M18 29l7 7 13-15" stroke="#120d0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <h3>Hvala, prijava je spremna.</h3>
       <p id="pdone-msg">Sledeći korak je da izabereš termin za razgovor. Tvoji odgovori idu uz termin, da se pripremimo za tebe.</p>
