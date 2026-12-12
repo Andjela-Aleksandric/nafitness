@@ -6975,3 +6975,56 @@ strong.hl {
 .about-dark .lead {
   color: var(--ink-2);
 }
+
+/* Header and footer mark: the same 180 script used across the app */
+.brand svg.brand-180 {
+  width: 58px;
+  height: 22px;
+  overflow: visible;
+}
+
+.brand-180 path {
+  fill: none;
+  stroke: var(--accent-light-ink);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav.on-dark .brand-180 path,
+.dark-sec .brand-180 path {
+  stroke: var(--gold);
+}
+
+/* Real training stills behind the pillar cards and the video poster */
+.pa-pane[data-pillar-pane="0"],
+.pa-pane[data-pillar-pane="1"] {
+  background-size: cover;
+  background-position: center 30%;
+}
+
+.pa-pane[data-pillar-pane="0"] {
+  background-image: url("./public/assets/img/snaga-teretana.jpg");
+}
+
+.pa-pane[data-pillar-pane="1"] {
+  background-image: url("./public/assets/img/kondicija-trcanje.jpg");
+  background-position: center 45%;
+}
+
+.pa-pane[data-pillar-pane="0"] .pa-pane-scrim,
+.pa-pane[data-pillar-pane="1"] .pa-pane-scrim {
+  background: linear-gradient(180deg, rgba(42, 12, 26, 0.72) 0%, rgba(42, 12, 26, 0.9) 55%, rgba(42, 12, 26, 0.96) 100%);
+}
+
+.vsl-poster {
+  background-image:
+    linear-gradient(90deg, rgba(23, 9, 16, 0.92) 0%, rgba(23, 9, 16, 0.7) 45%, rgba(23, 9, 16, 0.35) 100%),
+    url("./public/assets/img/dron-trcanje.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.duo-photo img {
+  object-position: 45% 8%;
+}
