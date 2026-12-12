@@ -7198,3 +7198,75 @@ strong.hl {
     aspect-ratio: 1 / 1;
   }
 }
+
+/* ==========================================================================
+   Silky scrolling: no live blur behind the fixed bar, lighter reveals
+   - backdrop blur repaints on every scroll frame: replaced by solid tint
+   - reveals start just before an element enters, so nothing pops in late
+   ========================================================================== */
+.nav,
+.nav.on-dark,
+#vrh *,
+.film-toggle {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.nav {
+  background: rgba(251, 247, 243, 0.97);
+  transition: background-color 600ms cubic-bezier(0.4, 0, 0.2, 1), border-color 600ms ease, color 600ms ease;
+}
+
+.nav.on-dark {
+  background: rgba(23, 9, 16, 0.97);
+}
+
+.film-toggle {
+  background: rgba(23, 9, 16, 0.55);
+}
+
+.js .rv {
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 1000ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.sec-sheet,
+.sec-sheet.dark-sec,
+.sec-sheet.light-sec {
+  box-shadow: none;
+}
+
+.site-page.active {
+  animation: pageEnter 640ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 760px) {
+  .js .rv {
+    transform: translate3d(0, 8px, 0);
+    transition-duration: 760ms, 820ms;
+  }
+}
+
+/* Cinematic widescreen frame for the home film */
+.film {
+  aspect-ratio: 1600 / 680;
+}
+
+@media (max-width: 600px) {
+  .film {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+@media (max-width: 760px) {
+  .film {
+    box-shadow: none;
+  }
+}

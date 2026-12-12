@@ -728,7 +728,7 @@ document.documentElement.classList.add("js");
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0, rootMargin: "0px 0px 8% 0px" }
     );
     $$(".rv").forEach(function (el) {
       rvIo.observe(el);
