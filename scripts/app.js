@@ -1283,38 +1283,52 @@ document.documentElement.classList.add("js");
   /* ------------------------------------------------------------------------
      9. Hero VSL Player
      ------------------------------------------------------------------------ */
-  var vslPlay = $("#vsl-play");
-  var vslBox = $("#vsl");
-  var vslLen = $("#vsl-len");
+  var film = $("#film-video");
+  var filmBox = $("#vsl");
+  var filmToggle = $("#film-toggle");
 
-  if (!VSL_URL && vslLen) {
-    vslLen.textContent = "Video uskoro";
-  }
+  if (film && filmBox) {
+    var filmReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var filmUserPaused = filmReduced;
+    var filmSetState = function () {
+      filmBox.classList.toggle("is-paused", film.paused);
+      if (filmToggle) filmToggle.setAttribute("aria-label", film.paused ? "Pusti video" : "Pauziraj video");
+    };
+    var filmPlay = function () {
+      var pr = film.play();
+      if (pr && pr.catch) pr.catch(function () { filmSetState(); });
+    };
+    film.addEventListener("play", filmSetState);
+    film.addEventListener("pause", filmSetState);
+    film.addEventListener("playing", function () { filmBox.classList.add("is-live"); });
+    filmSetState();
 
-  if (vslPlay && vslBox) {
-    vslPlay.addEventListener("click", function () {
-      if (!VSL_URL) {
-        openModal();
-        return;
-      }
-      if (/\.mp4(\?|$)/i.test(VSL_URL)) {
-        var v = document.createElement("video");
-        v.src = VSL_URL;
-        v.controls = true;
-        v.autoplay = true;
-        v.playsInline = true;
-        vslBox.innerHTML = "";
-        vslBox.appendChild(v);
-      } else {
-        var f = document.createElement("iframe");
-        f.src = VSL_URL;
-        f.allow = "autoplay; fullscreen; picture-in-picture";
-        f.allowFullscreen = true;
-        f.title = "NA FITNESS × 180 video";
-        vslBox.innerHTML = "";
-        vslBox.appendChild(f);
-      }
-    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !filmUserPaused) {
+            if (film.preload !== "auto") film.preload = "auto";
+            filmPlay();
+          } else if (!en.isIntersecting && !film.paused) {
+            film.pause();
+          }
+        });
+      }, { threshold: 0.35 }).observe(filmBox);
+    } else if (!filmUserPaused) {
+      filmPlay();
+    }
+
+    if (filmToggle) {
+      filmToggle.addEventListener("click", function () {
+        if (film.paused) {
+          filmUserPaused = false;
+          filmPlay();
+        } else {
+          filmUserPaused = true;
+          film.pause();
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------

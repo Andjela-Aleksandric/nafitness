@@ -959,9 +959,6 @@ em {
   border-bottom-color: var(--l-line);
 }
 
-.ht-rows li:hover {
-  padding-left: 5px;
-}
 
 .ht-dot {
   width: 6px;
@@ -6660,9 +6657,6 @@ strong.hl {
   transition: transform 320ms cubic-bezier(0.25, 0.8, 0.3, 1);
 }
 
-.fit-list li:hover {
-  padding-left: 6px;
-}
 
 .fit-list.yes li:hover::before {
   transform: scale(1.25);
@@ -6996,35 +6990,211 @@ strong.hl {
   stroke: var(--gold);
 }
 
-/* Real training stills behind the pillar cards and the video poster */
-.pa-pane[data-pillar-pane="0"],
-.pa-pane[data-pillar-pane="1"] {
-  background-size: cover;
-  background-position: center 30%;
-}
-
-.pa-pane[data-pillar-pane="0"] {
-  background-image: url("./public/assets/img/snaga-teretana.jpg");
-}
-
-.pa-pane[data-pillar-pane="1"] {
-  background-image: url("./public/assets/img/kondicija-trcanje.jpg");
-  background-position: center 45%;
-}
-
-.pa-pane[data-pillar-pane="0"] .pa-pane-scrim,
-.pa-pane[data-pillar-pane="1"] .pa-pane-scrim {
-  background: linear-gradient(180deg, rgba(42, 12, 26, 0.72) 0%, rgba(42, 12, 26, 0.9) 55%, rgba(42, 12, 26, 0.96) 100%);
-}
-
-.vsl-poster {
-  background-image:
-    linear-gradient(90deg, rgba(23, 9, 16, 0.92) 0%, rgba(23, 9, 16, 0.7) 45%, rgba(23, 9, 16, 0.35) 100%),
-    url("./public/assets/img/dron-trcanje.jpg");
-  background-size: cover;
-  background-position: center;
-}
-
 .duo-photo img {
   object-position: 45% 8%;
+}
+
+/* Hover = a gentle lift only. Boxes never change width, height or padding. */
+#vrh .pa-row,
+#vrh .pa-row:hover,
+#vrh .pa-row.active {
+  padding-left: clamp(18px, 2vw, 24px);
+  padding-right: 16px;
+}
+
+#vrh .pa-row {
+  transition: transform 320ms cubic-bezier(0.25, 0.8, 0.3, 1), box-shadow 320ms ease, background-color 260ms ease;
+}
+
+#vrh .pa-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -22px rgba(23, 9, 16, 0.45);
+}
+
+#vrh .pa-row.active .pa-row-arrow {
+  transform: translateX(4px);
+}
+
+#vrh .faq-item summary:hover {
+  padding-left: 14px;
+}
+
+@media (max-width: 600px) {
+  #vrh .faq-item summary:hover {
+    padding-left: 4px;
+  }
+}
+
+#vrh :is(.fit-list li, .ht-rows li) {
+  transition: transform 260ms cubic-bezier(0.25, 0.8, 0.3, 1), color 220ms ease;
+}
+
+#vrh :is(.fit-list li, .ht-rows li):hover {
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  #vrh .pa-row,
+  #vrh .pa-row:hover,
+  #vrh .pa-row.active {
+    padding: 12px 16px;
+  }
+}
+
+/* ==========================================================================
+   Cinematic film block: our own footage, nothing on top of it
+   ========================================================================== */
+.film-head {
+  max-width: 760px;
+  margin: 0 0 clamp(20px, 3vw, 32px);
+}
+
+.film-head .kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+#vrh .film-head h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.12;
+  margin: 0;
+}
+
+.film-head h2 em {
+  font-style: normal;
+  color: var(--accent-light-ink);
+}
+
+.film {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(18px, 2.4vw, 28px);
+  overflow: hidden;
+  background: #170910 url("./public/assets/img/film-poster.jpg") center / cover no-repeat;
+  box-shadow: 0 40px 80px -50px rgba(23, 9, 16, 0.55);
+  isolation: isolate;
+}
+
+.film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1200ms ease, transform 2400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.film.is-live .film-video {
+  opacity: 1;
+  transform: none;
+}
+
+.film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 45%, rgba(23, 9, 16, 0) 55%, rgba(23, 9, 16, 0.45) 100%),
+    linear-gradient(180deg, rgba(23, 9, 16, 0) 70%, rgba(23, 9, 16, 0.35) 100%);
+  z-index: 1;
+}
+
+.film-toggle {
+  position: absolute;
+  right: clamp(12px, 2vw, 20px);
+  bottom: clamp(12px, 2vw, 20px);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 247, 243, 0.35);
+  background: rgba(23, 9, 16, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fbf7f3;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 240ms ease, transform 240ms ease, border-color 240ms ease;
+}
+
+.film-toggle:hover,
+.film-toggle:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.film-toggle .i-play,
+.film.is-paused .film-toggle .i-pause {
+  display: none;
+}
+
+.film.is-paused .film-toggle .i-play {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .film {
+    aspect-ratio: 1 / 1;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-video {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* O nama: one moving clip instead of photos, text-only founder cards */
+.about-film {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #170910 url("./public/assets/img/o-nama-poster.jpg") center / cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, rgba(23, 9, 16, 0) 55%, rgba(23, 9, 16, 0.4) 100%);
+}
+
+.about-dark .duo-card,
+.about-dark .duo-card:hover {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.about-dark .duo-card {
+  border-top: 2px solid rgba(214, 165, 133, 0.55);
+  transition: transform 320ms cubic-bezier(0.25, 0.8, 0.3, 1), border-color 260ms ease, box-shadow 320ms ease;
+}
+
+.about-dark .duo-card:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 900px) {
+  .about-film {
+    aspect-ratio: 1 / 1;
+  }
 }

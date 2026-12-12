@@ -803,9 +803,6 @@ transition: padding-left 240ms var(--ease);
 .hero-turn-back .ht-rows li {
 border-bottom-color: var(--l-line);
 }
-.ht-rows li:hover {
-padding-left: 5px;
-}
 .ht-dot {
 width: 6px;
 height: 6px;
@@ -5578,9 +5575,6 @@ transition: padding-left 320ms cubic-bezier(0.25, 0.8, 0.3, 1), color 240ms ease
 .fit-list li::before {
 transition: transform 320ms cubic-bezier(0.25, 0.8, 0.3, 1);
 }
-.fit-list li:hover {
-padding-left: 6px;
-}
 .fit-list.yes li:hover::before {
 transform: scale(1.25);
 }
@@ -5849,31 +5843,178 @@ stroke-linejoin: round;
 .dark-sec .brand-180 path {
 stroke: var(--gold);
 }
-.pa-pane[data-pillar-pane="0"],
-.pa-pane[data-pillar-pane="1"] {
-background-size: cover;
-background-position: center 30%;
-}
-.pa-pane[data-pillar-pane="0"] {
-background-image: url("./public/assets/img/snaga-teretana.jpg");
-}
-.pa-pane[data-pillar-pane="1"] {
-background-image: url("./public/assets/img/kondicija-trcanje.jpg");
-background-position: center 45%;
-}
-.pa-pane[data-pillar-pane="0"] .pa-pane-scrim,
-.pa-pane[data-pillar-pane="1"] .pa-pane-scrim {
-background: linear-gradient(180deg, rgba(42, 12, 26, 0.72) 0%, rgba(42, 12, 26, 0.9) 55%, rgba(42, 12, 26, 0.96) 100%);
-}
-.vsl-poster {
-background-image:
-linear-gradient(90deg, rgba(23, 9, 16, 0.92) 0%, rgba(23, 9, 16, 0.7) 45%, rgba(23, 9, 16, 0.35) 100%),
-url("./public/assets/img/dron-trcanje.jpg");
-background-size: cover;
-background-position: center;
-}
 .duo-photo img {
 object-position: 45% 8%;
+}
+#vrh .pa-row,
+#vrh .pa-row:hover,
+#vrh .pa-row.active {
+padding-left: clamp(18px, 2vw, 24px);
+padding-right: 16px;
+}
+#vrh .pa-row {
+transition: transform 320ms cubic-bezier(0.25, 0.8, 0.3, 1), box-shadow 320ms ease, background-color 260ms ease;
+}
+#vrh .pa-row:hover {
+transform: translateY(-2px);
+box-shadow: 0 14px 28px -22px rgba(23, 9, 16, 0.45);
+}
+#vrh .pa-row.active .pa-row-arrow {
+transform: translateX(4px);
+}
+#vrh .faq-item summary:hover {
+padding-left: 14px;
+}
+@media (max-width: 600px) {
+#vrh .faq-item summary:hover {
+padding-left: 4px;
+}
+}
+#vrh :is(.fit-list li, .ht-rows li) {
+transition: transform 260ms cubic-bezier(0.25, 0.8, 0.3, 1), color 220ms ease;
+}
+#vrh :is(.fit-list li, .ht-rows li):hover {
+transform: translateX(3px);
+}
+@media (max-width: 900px) {
+#vrh .pa-row,
+#vrh .pa-row:hover,
+#vrh .pa-row.active {
+padding: 12px 16px;
+}
+}
+.film-head {
+max-width: 760px;
+margin: 0 0 clamp(20px, 3vw, 32px);
+}
+.film-head .kicker {
+display: inline-block;
+margin-bottom: 12px;
+}
+#vrh .film-head h2 {
+font-size: var(--fs-h2);
+line-height: 1.12;
+margin: 0;
+}
+.film-head h2 em {
+font-style: normal;
+color: var(--accent-light-ink);
+}
+.film {
+position: relative;
+margin: 0;
+aspect-ratio: 16 / 9;
+border-radius: clamp(18px, 2.4vw, 28px);
+overflow: hidden;
+background: #170910 url("./public/assets/img/film-poster.jpg") center / cover no-repeat;
+box-shadow: 0 40px 80px -50px rgba(23, 9, 16, 0.55);
+isolation: isolate;
+}
+.film-video {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+opacity: 0;
+transform: scale(1.03);
+transition: opacity 1200ms ease, transform 2400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.film.is-live .film-video {
+opacity: 1;
+transform: none;
+}
+.film::after {
+content: "";
+position: absolute;
+inset: 0;
+pointer-events: none;
+background:
+radial-gradient(120% 90% at 50% 45%, rgba(23, 9, 16, 0) 55%, rgba(23, 9, 16, 0.45) 100%),
+linear-gradient(180deg, rgba(23, 9, 16, 0) 70%, rgba(23, 9, 16, 0.35) 100%);
+z-index: 1;
+}
+.film-toggle {
+position: absolute;
+right: clamp(12px, 2vw, 20px);
+bottom: clamp(12px, 2vw, 20px);
+z-index: 2;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+border: 1px solid rgba(251, 247, 243, 0.35);
+background: rgba(23, 9, 16, 0.35);
+-webkit-backdrop-filter: blur(6px);
+backdrop-filter: blur(6px);
+color: #fbf7f3;
+display: grid;
+place-items: center;
+cursor: pointer;
+opacity: 0.75;
+transition: opacity 240ms ease, transform 240ms ease, border-color 240ms ease;
+}
+.film-toggle:hover,
+.film-toggle:focus-visible {
+opacity: 1;
+transform: translateY(-2px);
+border-color: var(--gold);
+}
+.film-toggle .i-play,
+.film.is-paused .film-toggle .i-pause {
+display: none;
+}
+.film.is-paused .film-toggle .i-play {
+display: block;
+}
+@media (max-width: 600px) {
+.film {
+aspect-ratio: 1 / 1;
+border-radius: 18px;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.film-video {
+transition: none;
+transform: none;
+}
+}
+.about-film {
+position: relative;
+aspect-ratio: 4 / 5;
+background: #170910 url("./public/assets/img/o-nama-poster.jpg") center / cover no-repeat;
+border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.about-film-video {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+.about-film::after {
+content: "";
+position: absolute;
+inset: 0;
+pointer-events: none;
+background: radial-gradient(120% 90% at 50% 45%, rgba(23, 9, 16, 0) 55%, rgba(23, 9, 16, 0.4) 100%);
+}
+.about-dark .duo-card,
+.about-dark .duo-card:hover {
+grid-template-columns: minmax(0, 1fr);
+}
+.about-dark .duo-card {
+border-top: 2px solid rgba(214, 165, 133, 0.55);
+transition: transform 320ms cubic-bezier(0.25, 0.8, 0.3, 1), border-color 260ms ease, box-shadow 320ms ease;
+}
+.about-dark .duo-card:hover {
+transform: translateY(-3px);
+}
+@media (max-width: 900px) {
+.about-film {
+aspect-ratio: 1 / 1;
+}
 }
 </style>
 <!-- NA_INLINE_CSS_END -->
@@ -6110,35 +6251,21 @@ object-position: 45% 8%;
         </div>
 
         <div class="hero-film-wrap rv">
-          <div class="vsl" id="vsl">
-            <div class="vsl-poster">
-              <div class="vsl-poster-copy">
-                <span class="kicker">Kako izgleda saradnja</span>
-                <h2>Ne treniraš za izgled. Treniraš za život u kom ti ništa više nije teško.</h2>
-                <p>8 minuta. Bez ulepšavanja.</p>
-              </div>
-              <div class="vsl-poster-mark" aria-hidden="true">
-                <img
-                  src="./public/assets/img/sistem180-znak.jpg"
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  onerror="this.style.display='none'"
-                >
-              </div>
-            </div>
-            <div class="vsl-scrim"></div>
-            <button class="vsl-play" id="vsl-play" type="button" aria-label="Pusti uvodni video o Sistemu 180">
-              <span class="vsl-play-btn">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-              </span>
-            </button>
-            <div class="vsl-bar">
-              <span><strong>Sistem 180</strong> · Natalija i Anđela</span>
-              <span id="vsl-len">8 min</span>
-            </div>
+          <div class="film-head">
+            <span class="kicker">Kako izgleda saradnja</span>
+            <h2>Ne treniraš za izgled. Treniraš za <em>život u kom ti ništa više nije teško.</em></h2>
           </div>
+          <figure class="film" id="vsl">
+            <video class="film-video" id="film-video" muted loop playsinline preload="metadata"
+              poster="./public/assets/img/film-poster.jpg"
+              aria-label="Natalija i Anđela na treningu i trčanju">
+              <source src="./public/assets/video/sistem180-film.mp4" type="video/mp4">
+            </video>
+            <button class="film-toggle" id="film-toggle" type="button" aria-label="Pauziraj video">
+              <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </button>
+          </figure>
         </div>
       </div>
     </section>
@@ -7262,16 +7389,17 @@ object-position: 45% 8%;
               Natalija vodi <strong>ishranu i zdravlje</strong>, Anđela <strong>snagu, kondiciju i podatke</strong>. Obe gledamo tvoj profil svake nedelje, pa ne moraš da prepričavaš istu priču dvaput.
             </p>
           </div>
-          <figure class="about-hero-photo rv" style="--rv-d:90ms">
-            <img src="./public/assets/img/natalija-andjela-staza.jpg" width="1003" height="1084" alt="Anđela i Natalija na stazi" loading="lazy" decoding="async">
+          <figure class="about-hero-photo about-film rv" style="--rv-d:90ms">
+            <video class="about-film-video" muted loop playsinline autoplay preload="metadata"
+              poster="./public/assets/img/o-nama-poster.jpg"
+              aria-label="Anđela radi iskorake, pa Natalija i Anđela trče zajedno">
+              <source src="./public/assets/video/o-nama-film.mp4" type="video/mp4">
+            </video>
           </figure>
         </div>
 
         <div class="duo-cards">
           <article class="duo-card rv">
-            <figure class="duo-photo" data-photo-slot="natalija-1">
-              <img src="./public/assets/img/natalija.jpg" width="654" height="817" alt="Natalija" loading="lazy" decoding="async">
-            </figure>
             <div class="duo-body">
               <h3>Natalija</h3>
               <p class="duo-role">Ishrana · Suplementi · Zdravlje</p>
@@ -7287,9 +7415,6 @@ object-position: 45% 8%;
           </article>
 
           <article class="duo-card rv" style="--rv-d:90ms">
-            <figure class="duo-photo" data-photo-slot="andjela-1">
-              <img src="./public/assets/img/andjela.jpg" width="616" height="770" alt="Anđela" loading="lazy" decoding="async">
-            </figure>
             <div class="duo-body">
               <h3>Anđela</h3>
               <p class="duo-role">Snaga · Kondicija · Podaci</p>
@@ -8788,36 +8913,49 @@ scrollToId: window.location.hash === "#kako" ? "#kako" : "",
 /* ------------------------------------------------------------------------
 9. Hero VSL Player
 ------------------------------------------------------------------------ */
-var vslPlay = $("#vsl-play");
-var vslBox = $("#vsl");
-var vslLen = $("#vsl-len");
-if (!VSL_URL && vslLen) {
-vslLen.textContent = "Video uskoro";
-}
-if (vslPlay && vslBox) {
-vslPlay.addEventListener("click", function () {
-if (!VSL_URL) {
-openModal();
-return;
-}
-if (/\.mp4(\?|$)/i.test(VSL_URL)) {
-var v = document.createElement("video");
-v.src = VSL_URL;
-v.controls = true;
-v.autoplay = true;
-v.playsInline = true;
-vslBox.innerHTML = "";
-vslBox.appendChild(v);
-} else {
-var f = document.createElement("iframe");
-f.src = VSL_URL;
-f.allow = "autoplay; fullscreen; picture-in-picture";
-f.allowFullscreen = true;
-f.title = "NA FITNESS × 180 video";
-vslBox.innerHTML = "";
-vslBox.appendChild(f);
+var film = $("#film-video");
+var filmBox = $("#vsl");
+var filmToggle = $("#film-toggle");
+if (film && filmBox) {
+var filmReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var filmUserPaused = filmReduced;
+var filmSetState = function () {
+filmBox.classList.toggle("is-paused", film.paused);
+if (filmToggle) filmToggle.setAttribute("aria-label", film.paused ? "Pusti video" : "Pauziraj video");
+};
+var filmPlay = function () {
+var pr = film.play();
+if (pr && pr.catch) pr.catch(function () { filmSetState(); });
+};
+film.addEventListener("play", filmSetState);
+film.addEventListener("pause", filmSetState);
+film.addEventListener("playing", function () { filmBox.classList.add("is-live"); });
+filmSetState();
+if ("IntersectionObserver" in window) {
+new IntersectionObserver(function (entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting && !filmUserPaused) {
+if (film.preload !== "auto") film.preload = "auto";
+filmPlay();
+} else if (!en.isIntersecting && !film.paused) {
+film.pause();
 }
 });
+}, { threshold: 0.35 }).observe(filmBox);
+} else if (!filmUserPaused) {
+filmPlay();
+}
+if (filmToggle) {
+filmToggle.addEventListener("click", function () {
+if (film.paused) {
+filmUserPaused = false;
+filmPlay();
+} else {
+filmUserPaused = true;
+film.pause();
+}
+});
+}
 }
 /* ------------------------------------------------------------------------
 10. Interactive Saradnja Plan Selector (3 meseca / 6 meseci)
