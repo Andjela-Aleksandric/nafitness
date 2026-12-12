@@ -5334,6 +5334,505 @@ color: var(--faint);
 grid-template-columns: 1fr;
 }
 }
+.pa-stage {
+--pa-x: clamp(20px, 3.4vw, 40px);
+}
+.pa-arc-bar,
+.pa-pane,
+.pa-nav {
+padding-left: var(--pa-x);
+padding-right: var(--pa-x);
+}
+.pa-arc-gauge svg {
+margin-left: -5px;
+}
+.pa-pane {
+justify-content: flex-start;
+gap: 0;
+}
+.pa-pane-body {
+margin: auto 0;
+padding: clamp(20px, 3vw, 32px) 0 4px;
+}
+.pa-pane::after {
+display: none;
+}
+.pa-nav-btn {
+flex: none;
+}
+.pa-dots {
+margin-left: auto;
+}
+.pa-count {
+margin-left: 12px;
+margin-right: auto;
+min-width: 0;
+}
+@media (max-width: 960px) {
+.pa-arc-bar {
+flex-direction: row;
+align-items: center;
+}
+.pa-arc-caption {
+text-align: right;
+}
+}
+@media (max-width: 480px) {
+.pa-arc-bar {
+flex-direction: column;
+align-items: flex-start;
+gap: 8px;
+}
+.pa-arc-caption {
+text-align: left;
+}
+.pa-pane-top {
+flex-direction: column;
+align-items: flex-start;
+gap: 6px;
+}
+}
+:root {
+--fs-h1: clamp(2.35rem, 4.4vw, 3.75rem);
+--fs-h2: clamp(1.9rem, 3.2vw, 2.85rem);
+--fs-h3: clamp(1.45rem, 2vw, 1.85rem);
+--fs-h4: clamp(1.1rem, 1.35vw, 1.25rem);
+--fs-lead: clamp(1.02rem, 1.2vw, 1.125rem);
+--fs-body: 1rem;
+--fs-small: 0.875rem;
+--fs-label: 0.75rem;
+}
+#vrh h1 {
+font-family: var(--display);
+font-size: var(--fs-h1);
+font-weight: 500;
+line-height: 1.06;
+letter-spacing: -0.02em;
+}
+#vrh h2 {
+font-family: var(--display);
+font-size: var(--fs-h2);
+font-weight: 500;
+line-height: 1.1;
+letter-spacing: -0.018em;
+}
+#vrh .vsl-poster-copy h2 {
+font-size: var(--fs-h3);
+line-height: 1.18;
+}
+#vrh :is(.pa-pane-body h3, .p-stage-pane h3, .duo-card h3, .home-path-card h3, .fit-col h3) {
+font-family: var(--display);
+font-size: var(--fs-h3);
+font-weight: 500;
+line-height: 1.12;
+letter-spacing: -0.015em;
+}
+#vrh :is(.mf-old h3, .mf-new h3, .final-card-head h3, .approach-item h3),
+#vrh .faq-item summary,
+#vrh :is(.pa-row-title, .pa-goal strong, .ht-zero-head strong, .mf-veil-title, .about-promise) {
+font-family: var(--display);
+font-size: var(--fs-h4);
+font-weight: 500;
+line-height: 1.3;
+letter-spacing: -0.005em;
+}
+#vrh .approach-item h3 {
+font-size: var(--fs-h3);
+}
+#vrh .about-promise {
+font-size: var(--fs-h3);
+font-weight: 400;
+}
+#vrh .lead,
+#vrh .page-intro-light p,
+#vrh .about-hero-copy .lead {
+font-family: var(--body);
+font-size: var(--fs-lead);
+line-height: 1.65;
+}
+#vrh :is(.pa-pane-body > p, .p-stage-pane > p, .mf-old p, .mf-new p, .faq-ans p, .duo-bio, .fit-list li, .about-hero-note, .final-left p, .duo-live-cell p, .approach-item p, .home-path-card p, .final-card-head p) {
+font-family: var(--body);
+font-size: var(--fs-body);
+line-height: 1.65;
+}
+#vrh :is(.pa-row-sub, .ht-rows span, .p-step-meta span, .duo-ask, .duo-list li, .pa-arc-caption, .pa-lead-by, .ht-meta, .final-card-foot, .hero-turn-back .ht-zero-head p) {
+font-size: var(--fs-small);
+line-height: 1.55;
+}
+#vrh :is(.kicker, .pa-tag, .mf-label, .fit-badge, .duo-role, .hpc-kicker, .duo-cell-label, .ht-label, .pa-goal span, .duo-ask span, .approach-n, .duo-live-kicker) {
+font-family: var(--body);
+font-size: var(--fs-label);
+font-weight: 600;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+line-height: 1.3;
+}
+#vrh :is(.btn, .hpc-link, .angle-btn, .p-ctrl-btn, .turn-switch-btn, .chap-btn) {
+font-family: var(--body);
+font-size: var(--fs-small);
+font-weight: 600;
+letter-spacing: 0.01em;
+}
+.js .sec-sheet > .wrap,
+.js .sec-sheet.sheet-in > .wrap {
+opacity: 1;
+transform: none;
+transition: none;
+will-change: auto;
+}
+.js .rv {
+opacity: 0;
+transform: translate3d(0, 18px, 0);
+filter: none;
+transition:
+opacity 700ms cubic-bezier(0.25, 0.8, 0.3, 1),
+transform 800ms cubic-bezier(0.25, 0.8, 0.3, 1);
+transition-delay: var(--rv-d, 0ms);
+}
+.js .rv.in {
+opacity: 1;
+transform: none;
+}
+.js .scrolly-pin.rv,
+.js .scrolly-pin.rv.in {
+transform: none;
+}
+.sec-sheet.dark-sec {
+box-shadow: 0 -18px 48px -28px rgba(23, 9, 16, 0.22);
+}
+.sec-sheet.light-sec {
+box-shadow: 0 -18px 48px -28px rgba(23, 9, 16, 0.38);
+}
+.sec-sheet::before {
+transition: transform 1100ms cubic-bezier(0.25, 0.8, 0.3, 1), opacity 900ms ease;
+}
+@keyframes softSwap {
+from { opacity: 0; transform: translate3d(0, 10px, 0); }
+to { opacity: 1; transform: none; }
+}
+.pa-pane,
+.p-stage-pane {
+animation: softSwap 520ms cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+.site-page {
+animation: pageFadeIn 420ms ease both;
+}
+@media (max-width: 760px) {
+.js .rv {
+transform: translate3d(0, 12px, 0);
+transition-duration: 560ms, 620ms;
+}
+.sec-sheet.dark-sec,
+.sec-sheet.light-sec {
+box-shadow: none;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.js .rv {
+opacity: 1;
+transform: none;
+}
+}
+.duo-card-dark {
+background: #5c1a33;
+border-color: #5c1a33;
+}
+.dark-sec :is(h1, h2, h3) em,
+.page-bridge-dark :is(h1, h2, h3) em,
+.vsl-poster-copy h2 em {
+color: var(--gold);
+}
+.dark-sec .kicker {
+color: var(--gold);
+}
+.fit-card {
+position: relative;
+transition:
+transform 420ms cubic-bezier(0.25, 0.8, 0.3, 1),
+border-color 320ms ease,
+background-color 320ms ease,
+box-shadow 420ms ease;
+}
+.fit-yes {
+background: #241019;
+border: 1px solid rgba(214, 165, 133, 0.45);
+}
+.fit-no {
+background: transparent;
+border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.fit-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.6);
+}
+.fit-yes:hover {
+border-color: var(--gold);
+}
+.fit-no:hover {
+border-color: rgba(255, 255, 255, 0.3);
+background: rgba(255, 255, 255, 0.02);
+}
+.fit-list li {
+transition: padding-left 320ms cubic-bezier(0.25, 0.8, 0.3, 1), color 240ms ease;
+}
+.fit-list li::before {
+transition: transform 320ms cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+.fit-list li:hover {
+padding-left: 6px;
+}
+.fit-list.yes li:hover::before {
+transform: scale(1.25);
+}
+.fit-list.no li:hover {
+color: var(--ink-2);
+}
+.duo-card,
+.home-path-card,
+.plan-card,
+.approach-item,
+.final-card {
+transition:
+transform 420ms cubic-bezier(0.25, 0.8, 0.3, 1),
+border-color 320ms ease,
+box-shadow 420ms ease,
+background-color 320ms ease;
+}
+.duo-card:hover,
+.home-path-card:hover,
+.plan-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 26px 50px -32px rgba(31, 13, 22, 0.45);
+}
+.duo-card:not(.duo-card-dark):hover {
+border-color: rgba(214, 165, 133, 0.7);
+}
+.approach-item:hover {
+background: rgba(214, 165, 133, 0.08);
+}
+.approach-item h3 u {
+transition: background-size 420ms cubic-bezier(0.25, 0.8, 0.3, 1);
+background-size: 38% 2px;
+}
+.approach-item:hover h3 u {
+background-size: 100% 2px;
+}
+.duo-list li::before {
+transition: background-color 240ms ease, opacity 240ms ease;
+}
+.duo-list li:hover::before {
+background: currentColor;
+opacity: 1;
+}
+.btn {
+transition: transform 260ms cubic-bezier(0.25, 0.8, 0.3, 1), background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 260ms ease;
+}
+.btn:hover {
+transform: translateY(-2px);
+}
+.faq-item summary {
+transition: color 240ms ease, padding-left 320ms cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+.faq-item summary:hover {
+color: var(--gold);
+padding-left: 6px;
+}
+@media (hover: none) {
+.fit-card:hover,
+.duo-card:hover,
+.home-path-card:hover,
+.plan-card:hover,
+.btn:hover {
+transform: none;
+}
+}
+@keyframes pageEnter {
+from { opacity: 0; transform: translate3d(0, 14px, 0); }
+to { opacity: 1; transform: none; }
+}
+.site-page.active {
+animation: pageEnter 520ms cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+.site-page.active {
+animation: none;
+}
+}
+#vrh p.about-promise {
+font-size: var(--fs-h3);
+font-weight: 400;
+}
+#vrh :is(.week-facts strong, .p-step-meta strong) {
+font-family: var(--display);
+font-size: var(--fs-h4);
+font-weight: 500;
+}
+.about-dark .about-hero-note {
+color: var(--muted);
+}
+.about-dark .about-hero-note strong {
+color: var(--ink);
+}
+.about-dark .about-hero-photo {
+background: #fdf8f5;
+border-color: rgba(255, 255, 255, 0.12);
+box-shadow: 0 40px 80px -48px rgba(0, 0, 0, 0.7);
+}
+.about-dark .duo-card {
+padding: 0;
+overflow: hidden;
+display: grid;
+grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+gap: 0;
+background: var(--surface);
+border: 1px solid rgba(255, 255, 255, 0.1);
+color: var(--ink);
+}
+.about-dark .duo-card:hover {
+border-color: rgba(214, 165, 133, 0.55);
+box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+}
+.duo-photo {
+margin: 0;
+position: relative;
+min-height: 100%;
+background: #29121d;
+overflow: hidden;
+}
+.duo-photo img {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 900ms cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+.duo-card:hover .duo-photo img {
+transform: scale(1.04);
+}
+.duo-photo::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(90deg, rgba(31, 12, 22, 0) 60%, rgba(31, 12, 22, 0.55));
+pointer-events: none;
+}
+.duo-body {
+display: flex;
+flex-direction: column;
+gap: 16px;
+padding: clamp(24px, 3vw, 36px);
+}
+.about-dark .duo-card h3 {
+color: var(--ink);
+}
+.about-dark .duo-role {
+margin-top: -8px;
+color: var(--gold);
+}
+.about-dark .duo-bio {
+color: var(--ink-2);
+}
+.about-dark .duo-list li {
+color: var(--muted);
+}
+.about-dark .duo-list strong {
+color: var(--ink);
+}
+.about-dark .duo-list li::before {
+border-color: var(--gold);
+color: var(--gold);
+opacity: 0.9;
+}
+#vrh .about-dark p.about-promise {
+color: var(--ink);
+}
+.about-dark strong.hl {
+color: #fff;
+}
+.about-dark .duo-live-bar {
+background: var(--surface);
+border-color: rgba(255, 255, 255, 0.1);
+box-shadow: none;
+}
+.about-dark .duo-live-kicker,
+.about-dark .duo-live-kicker strong {
+color: var(--ink);
+}
+.about-dark .angle-btn {
+background: transparent;
+border-color: rgba(255, 255, 255, 0.2);
+color: var(--ink-2);
+}
+.about-dark .angle-btn:hover {
+border-color: var(--gold);
+}
+.about-dark .angle-btn.active {
+background: var(--gold);
+border-color: var(--gold);
+color: #1f0c16;
+}
+.about-dark .duo-live-cell {
+background: #29121d;
+border-color: rgba(255, 255, 255, 0.08);
+}
+.about-dark .duo-live-cell:hover {
+border-color: rgba(214, 165, 133, 0.5);
+}
+.about-dark .duo-cell-label {
+color: var(--gold);
+}
+.about-dark .duo-live-cell p {
+color: var(--ink-2);
+}
+.about-dark .duo-live-outcome {
+background: #5c1a33;
+border-color: #5c1a33;
+}
+.about-dark .duo-live-outcome p {
+color: #fff;
+}
+@media (max-width: 1100px) {
+.about-dark .duo-card {
+grid-template-columns: 1fr;
+}
+.duo-photo {
+aspect-ratio: 4 / 3;
+min-height: 0;
+}
+.duo-photo img {
+object-position: center 25%;
+}
+.duo-photo::after {
+background: linear-gradient(180deg, rgba(31, 12, 22, 0) 60%, rgba(31, 12, 22, 0.55));
+}
+}
+@media (max-width: 900px) {
+.about-dark .duo-card {
+grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+}
+.duo-photo {
+aspect-ratio: auto;
+min-height: 100%;
+}
+}
+@media (max-width: 600px) {
+.about-dark .duo-card {
+grid-template-columns: 1fr;
+}
+.duo-photo {
+aspect-ratio: 4 / 3;
+min-height: 0;
+}
+}
+.about-dark h1,
+.about-dark h2,
+.about-dark h3 {
+color: var(--ink);
+}
+.about-dark .lead {
+color: var(--ink-2);
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -6708,7 +7207,7 @@ grid-template-columns: 1fr;
        Light Multi-Photo Editorial Spreads + Live 2-Angle Bar -> Dark Bridge
        ====================================================================== -->
   <div class="site-page" data-page="o-nama" hidden>
-    <section class="sec light-sec page-lead-sec" id="o-nama">
+    <section class="sec dark-sec page-lead-sec about-dark" id="o-nama">
       <div class="wrap">
         <div class="about-hero">
           <div class="about-hero-copy rv">
@@ -6728,41 +7227,39 @@ grid-template-columns: 1fr;
 
         <div class="duo-cards">
           <article class="duo-card rv">
-            <div class="duo-card-head">
-              <span class="duo-mono" aria-hidden="true">N</span>
-              <div>
-                <h3>Natalija</h3>
-                <p class="duo-role">Ishrana · Suplementi · Zdravlje</p>
-              </div>
+            <figure class="duo-photo" data-photo-slot="natalija-1">
+              <img src="./public/assets/img/natalija.jpg" width="480" height="600" alt="Natalija" loading="lazy" decoding="async">
+            </figure>
+            <div class="duo-body">
+              <h3>Natalija</h3>
+              <p class="duo-role">Ishrana · Suplementi · Zdravlje</p>
+              <p class="duo-bio">
+                Nutricionistkinja, dugogodišnji personalni i online trener i polumaratonka. Pravi <strong>ishranu bez strogih dijeta</strong>, jer je život prekratak za salatu bez preliva.
+              </p>
+              <ul class="duo-list">
+                <li><strong>Ishrana po tvom ritmu</strong>, bez zabrana i krivice</li>
+                <li><strong>Suplementi po nalazima</strong>, ne po reklami</li>
+                <li><strong>IR, Hašimoto, ciklus i perimenopauza</strong> u planu, ne u izgovoru</li>
+              </ul>
             </div>
-            <p class="duo-bio">
-              Nutricionistkinja, dugogodišnji personalni i online trener i polumaratonka. Pravi <strong>ishranu bez strogih dijeta</strong>, jer je život prekratak za salatu bez preliva.
-            </p>
-            <ul class="duo-list">
-              <li><strong>Ishrana po tvom ritmu</strong>, bez zabrana i krivice</li>
-              <li><strong>Suplementi po nalazima</strong>, ne po reklami</li>
-              <li><strong>IR, Hašimoto, ciklus i perimenopauza</strong> u planu, ne u izgovoru</li>
-            </ul>
-            <p class="duo-ask"><span>Pitaj je za</span> proteinske čokoladice, magnezijum i šta da naručiš na poslovnom ručku.</p>
           </article>
 
-          <article class="duo-card duo-card-dark rv" style="--rv-d:90ms">
-            <div class="duo-card-head">
-              <span class="duo-mono" aria-hidden="true">A</span>
-              <div>
-                <h3>Anđela</h3>
-                <p class="duo-role">Snaga · Kondicija · Podaci</p>
-              </div>
+          <article class="duo-card rv" style="--rv-d:90ms">
+            <figure class="duo-photo" data-photo-slot="andjela-1">
+              <img src="./public/assets/img/andjela.jpg" width="480" height="600" alt="Anđela" loading="lazy" decoding="async">
+            </figure>
+            <div class="duo-body">
+              <h3>Anđela</h3>
+              <p class="duo-role">Snaga · Kondicija · Podaci</p>
+              <p class="duo-bio">
+                Bivša profesionalna odbojkašica, stručnjak za podatke i dugogodišnji personalni i online trener. Trči polumaratone, maratone i ultre i <strong>spaja snagu, kondiciju i sat u jedan plan</strong>.
+              </p>
+              <ul class="duo-list">
+                <li><strong>Snaga sa progresijom</strong>, kilaža raste po planu</li>
+                <li><strong>Kondicija koja traje</strong>: trčanje, HYROX ili stepenice bez zadihivanja</li>
+                <li><strong>San, puls i sat</strong> prevedeni u jasne odluke</li>
+              </ul>
             </div>
-            <p class="duo-bio">
-              Bivša profesionalna odbojkašica, stručnjak za podatke i dugogodišnji personalni i online trener. Trči polumaratone, maratone i ultre i <strong>spaja snagu, kondiciju i sat u jedan plan</strong>.
-            </p>
-            <ul class="duo-list">
-              <li><strong>Snaga sa progresijom</strong>, kilaža raste po planu</li>
-              <li><strong>Kondicija koja traje</strong>: trčanje, HYROX ili stepenice bez zadihivanja</li>
-              <li><strong>San, puls i sat</strong> prevedeni u jasne odluke</li>
-            </ul>
-            <p class="duo-ask"><span>Pitaj je za</span> prvi zgib, prvi polumaraton i šta ti zapravo govori puls.</p>
           </article>
         </div>
 
@@ -7873,10 +8370,10 @@ var anchor = $(options.scrollToId);
 if (anchor) {
 anchor.scrollIntoView({ behavior: "smooth" });
 } else {
-window.scrollTo(0, 0);
+window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
 } else if (!options.preserveScroll) {
-window.scrollTo(0, 0);
+window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
 requestAnimationFrame(function () {
 revealImmediateInPage(activeEl);

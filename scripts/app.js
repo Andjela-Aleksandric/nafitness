@@ -871,10 +871,10 @@ document.documentElement.classList.add("js");
       if (anchor) {
         anchor.scrollIntoView({ behavior: "smooth" });
       } else {
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       }
     } else if (!options.preserveScroll) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
 
     requestAnimationFrame(function () {
