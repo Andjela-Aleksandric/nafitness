@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NA FITNESS × 180 | Natalija i Anđela</title>
-<meta name="description" content="Sistem 180 by NA Fitness - snaga, kondicija, ishrana i lično vođenje u jednoj aplikaciji za žene koje žele telo koje prati njihov tempo narednih 30 godina.">
+<meta name="description" content="Sistem 180 by NA Fitness - snaga, kondicija, ishrana i lično vođenje u jednoj aplikaciji za uspešne žene koje žele formu koja traje.">
 <meta name="theme-color" content="#fbfafd">
 <meta property="og:title" content="NA FITNESS × 180 | Natalija i Anđela">
 <meta property="og:description" content="Sistem 180 - snaga, trčanje, ishrana i merljiv napredak u jednom sistemu, uz aplikaciju i nedeljno praćenje.">
@@ -5011,6 +5011,190 @@ min-height: 0;
 .faq-item::before {
 display: none;
 }
+.lead strong,
+.faq-ans strong,
+.mf-new p strong,
+.pa-pane-body p strong {
+font-weight: 650;
+color: inherit;
+}
+strong.hl {
+font-weight: 700;
+color: var(--accent-light-ink);
+background: linear-gradient(transparent 62%, rgba(116, 43, 72, 0.14) 62%);
+padding: 0 0.08em;
+-webkit-box-decoration-break: clone;
+box-decoration-break: clone;
+}
+.dark-sec strong.hl,
+.pa-pane strong.hl,
+.mf-new strong.hl {
+color: #fff;
+background: linear-gradient(transparent 62%, rgba(214, 165, 133, 0.32) 62%);
+}
+.about-hero {
+display: grid;
+grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+gap: clamp(28px, 5vw, 72px);
+align-items: center;
+margin-bottom: clamp(36px, 5vw, 64px);
+}
+.about-hero-copy h1 {
+margin: 14px 0 18px;
+}
+.about-hero-copy .lead {
+max-width: 34em;
+}
+.about-hero-note {
+margin-top: 16px;
+max-width: 34em;
+font-size: 0.98rem;
+line-height: 1.65;
+color: var(--l-muted);
+}
+.about-hero-note strong {
+color: var(--l-ink);
+font-weight: 650;
+}
+.about-hero-photo {
+margin: 0;
+border-radius: var(--r-lg);
+overflow: hidden;
+background: #fdf8f5;
+border: 1px solid var(--l-line);
+box-shadow: 0 30px 60px -40px rgba(63, 15, 35, 0.45);
+}
+.about-hero-photo img {
+display: block;
+width: 100%;
+height: auto;
+}
+.duo-cards {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: clamp(16px, 2.4vw, 28px);
+}
+.duo-card {
+display: flex;
+flex-direction: column;
+gap: 18px;
+padding: clamp(24px, 3vw, 36px);
+border-radius: var(--r-lg);
+background: var(--l-surface);
+border: 1px solid var(--l-line);
+color: var(--l-ink);
+}
+.duo-card-dark {
+background: #4a1830;
+border-color: #4a1830;
+color: #f7ede6;
+}
+.duo-card-head {
+display: flex;
+align-items: center;
+gap: 16px;
+}
+.duo-mono {
+flex: none;
+display: grid;
+place-items: center;
+width: 56px;
+height: 56px;
+border-radius: 50%;
+background: var(--accent-light-ink);
+color: #fff;
+font: 500 1.6rem/1 var(--display);
+}
+.duo-card-dark .duo-mono {
+background: #c9a2e0;
+color: #2b0d1b;
+}
+.duo-card h3 {
+font-size: clamp(1.8rem, 2.6vw, 2.3rem);
+font-weight: 500;
+line-height: 1.05;
+margin: 0;
+}
+.duo-role {
+margin: 4px 0 0;
+font: 600 0.8rem/1.3 var(--body);
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(--accent-light-ink);
+}
+.duo-card-dark .duo-role {
+color: #e6c9b5;
+}
+.duo-bio {
+margin: 0;
+font-size: 1rem;
+line-height: 1.65;
+}
+.duo-card strong {
+font-weight: 650;
+}
+.duo-list {
+list-style: none;
+margin: 0;
+padding: 0;
+display: grid;
+gap: 10px;
+}
+.duo-list li {
+position: relative;
+padding-left: 26px;
+font-size: 0.95rem;
+line-height: 1.5;
+}
+.duo-list li::before {
+content: "";
+position: absolute;
+left: 2px;
+top: 0.5em;
+width: 10px;
+height: 10px;
+border-radius: 50%;
+border: 2px solid currentColor;
+opacity: 0.55;
+}
+.duo-ask {
+margin: auto 0 0;
+padding-top: 16px;
+border-top: 1px solid var(--l-line);
+font-size: 0.92rem;
+line-height: 1.55;
+font-style: italic;
+color: var(--l-muted);
+}
+.duo-card-dark .duo-ask {
+border-top-color: rgba(255, 255, 255, 0.18);
+color: #e9d9cf;
+}
+.duo-ask span {
+display: block;
+font: 600 0.72rem/1.2 var(--body);
+font-style: normal;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+margin-bottom: 4px;
+opacity: 0.8;
+}
+.about-promise {
+margin: clamp(32px, 4vw, 52px) auto;
+max-width: 30em;
+text-align: center;
+font: 400 clamp(1.25rem, 2.2vw, 1.6rem)/1.4 var(--display);
+color: var(--l-ink);
+}
+@media (max-width: 900px) {
+.about-hero,
+.duo-cards {
+grid-template-columns: 1fr;
+}
+.about-hero-photo {
+max-width: 440px;
+}
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -5093,13 +5277,13 @@ display: none;
             <span class="kicker">NA Fitness · Sistem 180</span>
             <h1>U poslu imaš sistem. Zašto u treningu <em>improvizuješ?</em></h1>
             <p class="lead">
-              Snaga, kondicija i ishrana u jednom planu. Plan se prilagođava tebi, ne ti njemu.
+              Imaš budžet, rokove i tim koji zna šta radi. A u teretani imaš improvizaciju i nadu. Mi to menjamo: <strong class="hl">snaga, kondicija i ishrana u jednom planu</strong> koji se prilagođava tebi, a ne ti njemu.
             </p>
             <div class="hero-actions">
               <a class="btn btn-dark" href="#prijava" data-apply>Zakaži uvodni poziv <span class="arr" aria-hidden="true">→</span></a>
               <a class="btn btn-light-ghost" href="#program" data-route="program">Istraži Sistem 180</a>
             </div>
-            <p class="hero-note">Prijava 2 min · Uvodni poziv 30 min, bez obaveze.</p>
+            <p class="hero-note">Prijava 2 min · Poziv 30 min · Bez obaveze, obećavamo.</p>
           </div>
 
           <div class="hero-visual">
@@ -5136,28 +5320,28 @@ display: none;
                           <span class="ht-dot" aria-hidden="true"></span>
                           <div>
                             <strong>Snaga bez bola</strong>
-                            <span>Progresija 2-3× nedeljno za kosti i zglobove.</span>
+                            <span>Kilaža raste po planu, ne po raspoloženju.</span>
                           </div>
                         </li>
                         <li>
                           <span class="ht-dot" aria-hidden="true"></span>
                           <div>
                             <strong>Pametna kondicija</strong>
-                            <span>Trčanje u tvojim zonama, bez iscrpljivanja.</span>
+                            <span>Trčanje, bicikl, plivanje ili brz hod. Bez iscrpljivanja.</span>
                           </div>
                         </li>
                         <li>
                           <span class="ht-dot" aria-hidden="true"></span>
                           <div>
                             <strong>Ishrana i suplementi</strong>
-                            <span>Za ciklus, perimenopauzu, nalaze i posao.</span>
+                            <span>Za ciklus, perimenopauzu, nalaze i poslovne ručkove.</span>
                           </div>
                         </li>
                         <li>
                           <span class="ht-dot" aria-hidden="true"></span>
                           <div>
                             <strong>Natalija i Anđela</strong>
-                            <span>Aplikacija, sat i nedeljni pregled uživo.</span>
+                            <span>Dve stručnjakinje, jedan plan i nedeljni pregled.</span>
                           </div>
                         </li>
                       </ul>
@@ -5179,8 +5363,8 @@ display: none;
                       </div>
 
                       <div class="ht-zero-head">
-                        <strong>Ulažeš trud, ali telo ne prati tempo.</strong>
-                        <p>Bez jednog sistema, trening i obaveze vuku na različite strane.</p>
+                        <strong>Trudiš se. Telo i dalje glumi da ne primećuje.</strong>
+                        <p>Trening ide po osećaju, a kalendar po svome.</p>
                       </div>
 
                       <ul class="ht-rows">
@@ -5188,28 +5372,28 @@ display: none;
                           <span class="ht-dot" aria-hidden="true"></span>
                           <div>
                             <strong>Iste težine mesecima</strong>
-                            <span>Treninzi po osećaju bez prave progresije.</span>
+                            <span>Ista bučica već tri meseca. Imamo problem.</span>
                           </div>
                         </li>
                         <li>
                           <span class="ht-dot" aria-hidden="true"></span>
                           <div>
                             <strong>Koleno opet opominje</strong>
-                            <span>Čim pojačaš trčanje, umor i bol prave pauzu.</span>
+                            <span>Bol ti šalje mejlove, a ti ga držiš u spamu.</span>
                           </div>
                         </li>
                         <li>
                           <span class="ht-dot" aria-hidden="true"></span>
                           <div>
                             <strong>Nagađanje oko hrane</strong>
-                            <span>Manjak proteina i suplementi iz reklama.</span>
+                            <span>Jedeš zdravo, ali ne znaš šta ti treba i kada.</span>
                           </div>
                         </li>
                         <li>
                           <span class="ht-dot" aria-hidden="true"></span>
                           <div>
                             <strong>Brojke bez odgovora</strong>
-                            <span>Sat, prsten i nalazi stoje bez tumačenja.</span>
+                            <span>Više podataka od prosečne firme, a izveštaja nema.</span>
                           </div>
                         </li>
                       </ul>
@@ -5235,7 +5419,7 @@ display: none;
             <div class="vsl-poster">
               <div class="vsl-poster-copy">
                 <span class="kicker">Kako izgleda saradnja</span>
-                <h2>Posle 40 ne treniraš za izgled. Treniraš za 70-tu.</h2>
+                <h2>Ne treniraš za izgled. Treniraš za život u kom ti ništa više nije teško.</h2>
                 <p>8 minuta. Bez ulepšavanja.</p>
               </div>
               <div class="vsl-poster-mark" aria-hidden="true">
@@ -5271,7 +5455,7 @@ display: none;
           <span class="kicker">Ceo sistem na jednom mestu</span>
           <h2>Izaberi šta želiš <em>prvo da vidiš.</em></h2>
           <p class="lead">
-            Kako radimo, kako izgleda aplikacija i ko te vodi.
+            Kako radimo, gde sve to živi i ko te vodi. Bez sitnih slova.
           </p>
         </div>
 
@@ -5286,14 +5470,14 @@ display: none;
           <a class="home-path-card" href="#aplikacija" data-route="aplikacija">
             <span class="hpc-kicker">Proizvod uživo</span>
             <h3>Aplikacija</h3>
-            <p>Nedelja, snaga, trčanje i ishrana. Sve u tvom džepu.</p>
+            <p>Trening, kondicija i ishrana. Sve u džepu, a ne u 14 tabela.</p>
             <span class="hpc-link">Pogledaj aplikaciju <span aria-hidden="true">→</span></span>
           </a>
 
           <a class="home-path-card" href="#o-nama" data-route="o-nama">
             <span class="hpc-kicker">Natalija i Anđela</span>
             <h3>Ko te vodi</h3>
-            <p>Ishrana i zdravlje sa jedne strane. Snaga i izdržljivost sa druge.</p>
+            <p>Natalija hrani i čita nalaze. Anđela diže, trči i čita sat.</p>
             <span class="hpc-link">Upoznaj nas <span aria-hidden="true">→</span></span>
           </a>
         </div>
@@ -5313,7 +5497,7 @@ display: none;
 
             <h2>Želiš da radimo <em>zajedno?</em></h2>
             <p class="lead">
-              Cilj bez plana je samo želja. Hajde da tvoj stavimo na papir.
+              <strong class="hl">Cilj bez plana je samo želja.</strong> Hajde da tvoj stavimo na papir, pa da ga i ostvarimo.
             </p>
 
             <div class="plan-grid" role="group" aria-label="Izaberi trajanje saradnje">
@@ -5341,7 +5525,7 @@ display: none;
             <div class="final-card-head">
               <span class="kicker">Uvodni poziv · 30 min</span>
               <h3>Zakaži razgovor sa nama</h3>
-              <p>Ostavi ime i email, pa biramo termin - bez pritiska.</p>
+              <p>Ostavi ime i email, pa biramo termin. Bez pritiska, nismo call centar.</p>
             </div>
 
             <form class="mini-form" novalidate>
@@ -5371,7 +5555,7 @@ display: none;
           <span class="kicker">Sistem 180</span>
           <h1>Samo trčanje je malo za kosti. Samo tegovi su malo za srce. <em>Treba ti oboje.</em></h1>
           <p class="lead">
-            Četiri stuba. Jedan cilj. Napredak bez pauza i povreda.
+            Birati jedno je kao da biraš između kafe i sna, a znaš kako to prođe. Zato: <strong class="hl">četiri stuba, jedan cilj i napredak koji se ne resetuje</strong> posle svake gužve.
           </p>
         </div>
 
@@ -5383,12 +5567,12 @@ display: none;
                 <span class="pa-row-title">Snaga bez bola</span>
                 <span class="pa-row-arrow" aria-hidden="true">→</span>
               </div>
-              <p class="pa-row-sub">Jasna progresija. Kolena, leđa i ramena rade za tebe.</p>
+              <p class="pa-row-sub">Kilaža raste po planu. Kolena, leđa i ramena rade za tebe.</p>
             </button>
 
             <button class="pa-row" type="button" role="tab" aria-selected="false" data-pillar="1">
               <div class="pa-row-head">
-                <span class="pa-row-title">Kondicija za dug život</span>
+                <span class="pa-row-title">Kondicija koja traje</span>
                 <span class="pa-row-arrow" aria-hidden="true">→</span>
               </div>
               <p class="pa-row-sub">Puls u pravoj zoni. Energija umesto umora.</p>
@@ -5404,7 +5588,7 @@ display: none;
 
             <button class="pa-row" type="button" role="tab" aria-selected="false" data-pillar="3">
               <div class="pa-row-head">
-                <span class="pa-row-title">Telo i jasne brojke</span>
+                <span class="pa-row-title">Telo u kom se dobro osećaš</span>
                 <span class="pa-row-arrow" aria-hidden="true">→</span>
               </div>
               <p class="pa-row-sub">Brojke koje vidiš svake nedelje.</p>
@@ -5432,11 +5616,11 @@ display: none;
               <div class="pa-pane-body">
                 <h3>Jača kolena. Manje bola.</h3>
                 <p>
-                  Znaš kad dižeš više i zašto. Kolena, leđa i ramena jačaju umesto da te koče.
+                  Znaš <strong class="hl">kad dižeš više i zašto</strong>. Kolena, leđa i ramena jačaju, umesto da ti se javljaju posle svakog treninga.
                 </p>
                 <div class="pa-goal">
                   <span>Šta dobijaš u praksi</span>
-                  <strong>Sama skidaš kofer i ideš ka prvom zgibu.</strong>
+                  <strong>Nećeš se nabildovati. Samo ćeš prestati da tražiš pomoć za kofer.</strong>
                 </div>
               </div>
             </div>
@@ -5444,17 +5628,17 @@ display: none;
             <div class="pa-pane" data-pillar-pane="1" data-video-slot="running1">
               <div class="pa-pane-scrim"></div>
               <div class="pa-pane-top">
-                <span class="pa-tag">Kondicija za dug život</span>
+                <span class="pa-tag">Kondicija koja traje</span>
                 <span class="pa-lead-by">Anđela · Zone i ritam</span>
               </div>
               <div class="pa-pane-body">
                 <h3>Dah koji te nosi.</h3>
                 <p>
-                  Trčanje, hod ili bicikl u tvojim zonama, spojeno sa snagom. Energija, a ne hroničan umor.
+                  Trčanje, brz hod, bicikl, plivanje ili HYROX, <strong class="hl">spojeno sa snagom</strong>. Energija za ceo dan, a ne samo za kauč posle posla.
                 </p>
                 <div class="pa-goal">
                   <span>Šta dobijaš u praksi</span>
-                  <strong>Polumaraton, HYROX i dah koji te nosi sa 70.</strong>
+                  <strong>Polumaraton, HYROX ili stepenice bez zadihivanja.</strong>
                 </div>
               </div>
             </div>
@@ -5468,11 +5652,11 @@ display: none;
               <div class="pa-pane-body">
                 <h3>Hormoni u planu, ne u izgovoru.</h3>
                 <p>
-                  Dovoljno proteina za tvoj napor. Prilagođeno ciklusu, perimenopauzi, IR i Hašimotu.
+                  Treniraš kao Ferari, a sipaš gorivo kao da voziš Jugo? Hrana <strong class="hl">prilagođena tvom treningu</strong>, ciklusu, perimenopauzi, IR i Hašimotu.
                 </p>
                 <div class="pa-goal">
                   <span>Šta dobijaš u praksi</span>
-                  <strong>Miran san i stabilna energija sve do večere.</strong>
+                  <strong>Energija od jutarnje kafe do večere sa porodicom.</strong>
                 </div>
               </div>
             </div>
@@ -5480,17 +5664,17 @@ display: none;
             <div class="pa-pane" data-pillar-pane="3">
               <div class="pa-pane-scrim"></div>
               <div class="pa-pane-top">
-                <span class="pa-tag">Telo i jasne brojke</span>
+                <span class="pa-tag">Telo u kom se dobro osećaš</span>
                 <span class="pa-lead-by">Natalija i Anđela · Nedeljni pregled</span>
               </div>
               <div class="pa-pane-body">
-                <h3>Napredak na papiru, ne u osećaju.</h3>
+                <h3>Zategnuta, mobilna i snažna.</h3>
                 <p>
-                  Držanje, pokretljivost i nedeljni pregled. Vidiš da rad daje rezultat.
+                  Vaga ne zna da si upravo unela gajbu vode na treći sprat. Mi znamo. Zato pratimo <strong class="hl">držanje, pokretljivost i brojke</strong> svake nedelje, bez dijete i bez brojanja svakog zalogaja.
                 </p>
                 <div class="pa-goal">
                   <span>Šta dobijaš u praksi</span>
-                  <strong>Da sa 60 budeš jača i pokretljivija nego sa 40.</strong>
+                  <strong>Da svake godine budeš jača nego prošle. Manje sme da bude samo izgovora.</strong>
                 </div>
               </div>
             </div>
@@ -5523,7 +5707,7 @@ display: none;
               <div class="mf-old">
                 <span class="mf-label">0° · Stara priča</span>
                 <h3>„To su godine.“</h3>
-                <p>Uverenje da posle 40. samo održavaš ono što imaš i miriš se sa umorom, bolom i slabijom snagom.</p>
+                <p>Normalno je da se telo menja. Nije normalno da na to odgovaraš istim treningom kao pre deset godina.</p>
               </div>
               <div class="mf-pivot">
                 <button class="mf-pivot-btn" type="button" aria-label="Okreni stav za 180 stepeni">
@@ -5545,7 +5729,7 @@ display: none;
                   <div class="mf-new">
                     <span class="mf-label">180° · Naš pristup</span>
                     <h3>I dalje pomeraš granice.</h3>
-                    <p>Prvi zgib sa 45, brža trka i jače kosti kad telo dobije pravo opterećenje, hranu i oporavak.</p>
+                    <p>Snazi nikad nije kasno. Kasno je samo za još jedan „krećem od ponedeljka“. <strong class="hl">Prvi zgib, brža trka i jače kosti</strong> dolaze kad telo dobije pravo opterećenje, hranu i oporavak.</p>
                   </div>
                 </div>
               </div>
@@ -5577,7 +5761,7 @@ display: none;
                   <div class="mf-new">
                     <span class="mf-label">180° · Naš pristup</span>
                     <h3>Jedan sistem i nedeljni pregled.</h3>
-                    <p>Spajamo trening, ishranu, sat i nalaze, i svake nedelje podešavamo plan po tebi. Ne fali ti disciplina - fali ti plan.</p>
+                    <p>Spajamo trening, ishranu, sat i nalaze, i svake nedelje podešavamo plan po tebi. Ne fali ti disciplina, imaš je dovoljno da vodiš ceo tim. <strong class="hl">Fali ti plan.</strong></p>
                   </div>
                 </div>
               </div>
@@ -5587,7 +5771,7 @@ display: none;
               <div class="mf-old">
                 <span class="mf-label">0° · Stara priča</span>
                 <h3>Manje hrane, više iscrpljivanja.</h3>
-                <p>Stroga dijeta i sve duži kardio koji troše mišiće, kvare san i vraćaju te na početak čim krene gužva.</p>
+                <p>Telo nije budžet da ga srežeš čim krene loš kvartal. Svaki preskočen obrok ti se vrati sa kamatom u četiri popodne.</p>
               </div>
               <div class="mf-pivot">
                 <button class="mf-pivot-btn" type="button" aria-label="Okreni stav za 180 stepeni">
@@ -5609,7 +5793,7 @@ display: none;
                   <div class="mf-new">
                     <span class="mf-label">180° · Naš pristup</span>
                     <h3>Gorivo za tvoj stvaran napor.</h3>
-                    <p>Dovoljno proteina i realni obroci koji čuvaju hormone, smiruju san i daju snagu za posao i porodicu.</p>
+                    <p><strong class="hl">Salata nije obrok, salata je dekoracija za obrok.</strong> Pravi obroci, bez zabrana, koji čuvaju hormone i san i daju snagu za posao i porodicu.</p>
                   </div>
                 </div>
               </div>
@@ -5626,7 +5810,7 @@ display: none;
           <span class="kicker">Kako radimo</span>
           <h2>Jasan proces koji <em>preživi tvoj raspored.</em></h2>
           <p class="lead">
-            Plan za realne nedelje, sa poslom, putovanjima i porodicom.
+            Plan koji izdrži samo idealnu nedelju nije plan. <strong class="hl">Naš računa na posao, putovanja i porodicu.</strong>
           </p>
         </div>
 
@@ -5714,11 +5898,11 @@ display: none;
                   <div class="p-board-card tabular">
                     <div class="p-board-row">
                       <span>Merljiv cilj</span>
-                      <strong>Prvi zgib + polumaraton bez bola</strong>
+                      <strong>Prvi zgib + prvi polumaraton</strong>
                     </div>
                     <div class="p-board-row">
                       <span>Nedeljni ritam</span>
-                      <strong>3-4 treninga (snaga i kondicija)</strong>
+                      <strong>Snaga i kondicija, po tvojoj nedelji</strong>
                     </div>
                     <div class="p-board-row">
                       <span>Kad zagusti</span>
@@ -5742,8 +5926,8 @@ display: none;
                       <span>Jedno drugo pojačava, ne iscrpljuje.</span>
                     </div>
                     <div class="p-artifact-card">
-                      <strong>Dovoljno proteina</strong>
-                      <span>Praktični obroci bez sati u kuhinji.</span>
+                      <strong>Pravi obroci</strong>
+                      <span>Praktično, bez sati u kuhinji.</span>
                     </div>
                     <div class="p-artifact-card">
                       <strong>Suplementi po nalazu</strong>
@@ -5799,15 +5983,15 @@ display: none;
             <h3>Za tebe je ako</h3>
             <ul class="fit-list yes">
               <li>želiš jasan plan koji se uklapa u tvoj stvaran raspored</li>
-              <li>već treniraš (ili krećeš kako treba) i hoćeš merljiv napredak</li>
+              <li>znaš šta želiš, a fali ti sistem (treniraš ili ne, svejedno)</li>
               <li>želiš da razumeš šta radiš, kada i zašto</li>
-              <li>želiš da sa 60 budeš jača i vitalnija nego sa 40</li>
+              <li>želiš da svake godine budeš jača nego prošle</li>
             </ul>
           </div>
           <div class="fit-col rv" style="--rv-d:100ms">
             <h3>Nije za tebe ako</h3>
             <ul class="fit-list no">
-              <li>tražiš brz rezultat za četiri nedelje bez redovnog rada</li>
+              <li>tražiš minus 10 kg za mesec dana (to radi samo Photoshop)</li>
               <li>želiš samo gotov PDF bez praćenja i prilagođavanja</li>
               <li>trenutno nemaš prostora da menjaš navike</li>
             </ul>
@@ -6021,7 +6205,7 @@ display: none;
 
               <div class="story-panel right" data-panel="1">
                 <span class="kicker">Trčanje i kondicija</span>
-                <h2>Srce i noge u istom ritmu, <em>bez povreda.</em></h2>
+                <h2>Srce i noge u istom ritmu, <em>bez stalnih pauza.</em></h2>
                 <p>
                   Zone pulsa, spojene sa danima snage. Ubaciš GPX/FIT sa sata, a mi gledamo obim.
                 </p>
@@ -6368,190 +6552,70 @@ display: none;
   <div class="site-page" data-page="o-nama" hidden>
     <section class="sec light-sec page-lead-sec" id="o-nama">
       <div class="wrap">
-        <div class="sec-head rv">
-          <span class="kicker">Ko stoji iza Sistema 180</span>
-          <h1>Dve specijalnosti, <em>jedan tim za tvoje telo.</em></h1>
-          <p class="lead">
-            Svaka vodi ono u čemu je godinama najjača, na istom tvom profilu.
-          </p>
+        <div class="about-hero">
+          <div class="about-hero-copy rv">
+            <span class="kicker">Ko stoji iza Sistema 180</span>
+            <h1>Mi smo Natalija i Anđela. <em>Dve glave, jedan plan.</em></h1>
+            <p class="lead">
+              Na svakom ćošku danas imaš po jednog fitnes trenera i svaki ti priča nešto drugo. Mi ćemo ti reći samo jedno: <strong class="hl">pametna si žena, ne trebaju ti još neki saveti. Treba ti dobar plan.</strong>
+            </p>
+            <p class="about-hero-note">
+              Natalija vodi <strong>ishranu i zdravlje</strong>, Anđela <strong>snagu, kondiciju i podatke</strong>. Obe gledamo tvoj profil svake nedelje, pa ne moraš da prepričavaš istu priču dvaput.
+            </p>
+          </div>
+          <figure class="about-hero-photo rv" style="--rv-d:90ms">
+            <img src="./public/assets/img/natalija-andjela.jpg" width="488" height="488" alt="Natalija i Anđela, osnivačice NA Fitness" loading="lazy" decoding="async">
+          </figure>
         </div>
 
-        <div class="founders-editorial">
-          <!-- NATALIJA (Gallery Left · Editorial Profile Right) -->
-          <article class="founder-spread rv" data-founder="natalija">
-            <div class="founder-gallery" data-founder-gallery="natalija" aria-label="Fotografije - Natalija">
-              <button
-                class="fg-frame fg-main"
-                type="button"
-                data-photo-slot="natalija-1"
-                data-alt="Natalija - portret"
-                data-caption="Portret"
-                aria-label="Glavna fotografija: Natalija"
-              >
-                <div class="fg-placeholder">
-                  <span class="fg-monogram" aria-hidden="true">N</span>
-                  <span class="fg-hint">Portret · Natalija</span>
-                </div>
-                <span class="fg-tag">Portret</span>
-              </button>
-
-              <div class="fg-stack">
-                <button
-                  class="fg-frame fg-sub"
-                  type="button"
-                  data-photo-slot="natalija-2"
-                  data-alt="Natalija - polumaraton i trčanje"
-                  data-caption="Polumaratoni"
-                  aria-label="Prikaži veću fotografiju: Natalija na trčanju"
-                >
-                  <div class="fg-placeholder fg-placeholder-warm">
-                    <span class="fg-monogram-sm" aria-hidden="true">21k</span>
-                    <span class="fg-hint">Polumaratoni</span>
-                  </div>
-                  <span class="fg-tag">Polumaratoni</span>
-                  <span class="fg-swap-ico" aria-hidden="true">↗</span>
-                </button>
-
-                <button
-                  class="fg-frame fg-sub"
-                  type="button"
-                  data-photo-slot="natalija-3"
-                  data-alt="Natalija - nutricionizam i rad 1-na-1"
-                  data-caption="Ishrana i 1-na-1"
-                  aria-label="Prikaži veću fotografiju: Natalija u radu"
-                >
-                  <div class="fg-placeholder fg-placeholder-soft">
-                    <span class="fg-monogram-sm" aria-hidden="true">1-na-1</span>
-                    <span class="fg-hint">Ishrana i rad</span>
-                  </div>
-                  <span class="fg-tag">Ishrana i 1-na-1</span>
-                  <span class="fg-swap-ico" aria-hidden="true">↗</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="founder-editorial-copy">
-              <div class="fec-top">
-                <span class="fec-index">Suosnivačica NA Fitness</span>
+        <div class="duo-cards">
+          <article class="duo-card rv">
+            <div class="duo-card-head">
+              <span class="duo-mono" aria-hidden="true">N</span>
+              <div>
                 <h3>Natalija</h3>
-                <p class="fec-role">Ishrana · Suplementacija · Zdravlje</p>
+                <p class="duo-role">Ishrana · Suplementi · Zdravlje</p>
               </div>
-
-              <p class="fec-bio">
-                Nutricionista, dugogodišnji personalni i online trener i polumaratonka. Pravi realnu ishranu bez strogih dijeta i ciljano vodi suplementaciju i rad sa zdravstvenim izazovima.
-              </p>
-
-              <dl class="fg-facts">
-                <div>
-                  <dt>Nutricionista</dt>
-                  <dd>Ishrana po tvom ritmu, bez zabrana i krivice.</dd>
-                </div>
-                <div>
-                  <dt>Suplementacija</dt>
-                  <dd>Ciljane preporuke na osnovu nalaza, bez nagađanja.</dd>
-                </div>
-                <div>
-                  <dt>Zdravstveni izazovi</dt>
-                  <dd>Iskustvo sa IR, Hašimotom, ciklusom i perimenopauzom.</dd>
-                </div>
-                <div>
-                  <dt>Trener i trkač</dt>
-                  <dd>Dugogodišnji personalni i online rad, trči polumaratone.</dd>
-                </div>
-              </dl>
             </div>
+            <p class="duo-bio">
+              Nutricionistkinja, dugogodišnji personalni i online trener i polumaratonka. Pravi <strong>ishranu bez strogih dijeta</strong>, jer je život prekratak za salatu bez preliva.
+            </p>
+            <ul class="duo-list">
+              <li><strong>Ishrana po tvom ritmu</strong>, bez zabrana i krivice</li>
+              <li><strong>Suplementi po nalazima</strong>, ne po reklami</li>
+              <li><strong>IR, Hašimoto, ciklus i perimenopauza</strong> u planu, ne u izgovoru</li>
+            </ul>
+            <p class="duo-ask"><span>Pitaj je za</span> proteinske čokoladice, magnezijum i šta da naručiš na poslovnom ručku.</p>
           </article>
 
-          <!-- ANĐELA (Editorial Profile Left · Gallery Right) -->
-          <article class="founder-spread founder-spread-reverse rv" data-founder="andjela">
-            <div class="founder-editorial-copy">
-              <div class="fec-top">
-                <span class="fec-index">Suosnivačica NA Fitness</span>
+          <article class="duo-card duo-card-dark rv" style="--rv-d:90ms">
+            <div class="duo-card-head">
+              <span class="duo-mono" aria-hidden="true">A</span>
+              <div>
                 <h3>Anđela</h3>
-                <p class="fec-role">Podaci · Snaga · Kondicija</p>
-              </div>
-
-              <p class="fec-bio">
-                Stručnjak za podatke, bivša profesionalna odbojkašica i dugogodišnji personalni i online trener. Trči polumaratone, maratone i ultre - spaja snagu, kondiciju i metriku sa sata u plan bez povreda.
-              </p>
-
-              <dl class="fg-facts">
-                <div>
-                  <dt>Stručnjak za podatke</dt>
-                  <dd>Prevodi san, puls i treninge sa sata u jasne odluke.</dd>
-                </div>
-                <div>
-                  <dt>Snaga i kondicija</dt>
-                  <dd>Dugogodišnji personalni i online trener za progresiju bez bola.</dd>
-                </div>
-                <div>
-                  <dt>Maratoni i ultre</dt>
-                  <dd>Trči polumaratone, maratone i ultre sa pametnim doziranjem.</dd>
-                </div>
-                <div>
-                  <dt>Profesionalni sport</dt>
-                  <dd>Bivša profesionalna odbojkašica - disciplina i tehnika pokreta.</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="founder-gallery fg-obsidian" data-founder-gallery="andjela" aria-label="Fotografije - Anđela">
-              <button
-                class="fg-frame fg-main"
-                type="button"
-                data-photo-slot="andjela-1"
-                data-alt="Anđela - portret"
-                data-caption="Portret"
-                aria-label="Glavna fotografija: Anđela"
-              >
-                <div class="fg-placeholder fg-placeholder-dark">
-                  <span class="fg-monogram" aria-hidden="true">A</span>
-                  <span class="fg-hint">Portret · Anđela</span>
-                </div>
-                <span class="fg-tag">Portret</span>
-              </button>
-
-              <div class="fg-stack">
-                <button
-                  class="fg-frame fg-sub"
-                  type="button"
-                  data-photo-slot="andjela-2"
-                  data-alt="Anđela - trening snage"
-                  data-caption="Snaga u sali"
-                  aria-label="Prikaži veću fotografiju: Anđela na treningu snage"
-                >
-                  <div class="fg-placeholder fg-placeholder-dark-2">
-                    <span class="fg-monogram-sm" aria-hidden="true">180°</span>
-                    <span class="fg-hint">Snaga u sali</span>
-                  </div>
-                  <span class="fg-tag">Snaga u sali</span>
-                  <span class="fg-swap-ico" aria-hidden="true">↗</span>
-                </button>
-
-                <button
-                  class="fg-frame fg-sub"
-                  type="button"
-                  data-photo-slot="andjela-3"
-                  data-alt="Anđela - maraton i ultra"
-                  data-caption="Maraton i ultra"
-                  aria-label="Prikaži veću fotografiju: Anđela na trci"
-                >
-                  <div class="fg-placeholder fg-placeholder-dark-3">
-                    <span class="fg-monogram-sm" aria-hidden="true">42k+</span>
-                    <span class="fg-hint">Maraton i ultra</span>
-                  </div>
-                  <span class="fg-tag">Maraton i ultra</span>
-                  <span class="fg-swap-ico" aria-hidden="true">↗</span>
-                </button>
+                <p class="duo-role">Snaga · Kondicija · Podaci</p>
               </div>
             </div>
+            <p class="duo-bio">
+              Bivša profesionalna odbojkašica, stručnjak za podatke i dugogodišnji personalni i online trener. Trči polumaratone, maratone i ultre i <strong>spaja snagu, kondiciju i sat u jedan plan</strong>.
+            </p>
+            <ul class="duo-list">
+              <li><strong>Snaga sa progresijom</strong>, kilaža raste po planu</li>
+              <li><strong>Kondicija koja traje</strong>: trčanje, HYROX ili stepenice bez zadihivanja</li>
+              <li><strong>San, puls i sat</strong> prevedeni u jasne odluke</li>
+            </ul>
+            <p class="duo-ask"><span>Pitaj je za</span> prvi zgib, prvi polumaraton i šta ti zapravo govori puls.</p>
           </article>
         </div>
+
+        <p class="about-promise rv">
+          Naš cilj nije da zavisiš od nas, nego da <strong class="hl">na kraju znaš ono što znamo i mi.</strong>
+        </p>
 
         <!-- Compact Live "Jedna situacija, dva ugla" Bar -->
         <div class="duo-live-bar rv" id="angle-studio">
           <div class="duo-live-head">
-            <span class="duo-live-kicker">Kako rešavamo realnu situaciju udvoje</span>
+            <span class="duo-live-kicker">Jedna situacija, dva ugla: <strong>kako radimo udvoje</strong></span>
             <div class="angle-tabs" role="tablist" aria-label="Izaberi situaciju">
               <button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Bol u kolenu</button>
               <button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Poslovni put</button>
@@ -6565,7 +6629,7 @@ display: none;
             <div class="duo-live-cell">
               <span class="duo-cell-label">Natalija · Ishrana i oporavak</span>
               <p id="angle-natalija">
-                Proveravam unos proteina i energije za tvoju kilometražu i uvodim ciljanu podršku za oporavak tetiva i zglobova.
+                Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.
               </p>
             </div>
 
@@ -6577,8 +6641,8 @@ display: none;
             </div>
 
             <div class="duo-live-cell duo-live-outcome">
-              <span class="duo-cell-label">Ishod 180°</span>
-              <p id="angle-result">Vraćaš se trčanju bez straha od novih pauza.</p>
+              <span class="duo-cell-label">Šta ti dobijaš</span>
+              <p id="angle-result">Koleno prestaje da bude glavna tema svake večere.</p>
             </div>
           </div>
         </div>
@@ -6624,7 +6688,7 @@ display: none;
         <div class="faq-wrap rv">
           <details class="faq-item">
             <summary>Da li ću se nabildovati od tegova?<i class="faq-plus" aria-hidden="true">+</i></summary>
-            <div class="faq-ans"><p>Nećeš. Dobijaš čvršće telo, jake kosti i bolje držanje - ne glomazne mišiće.</p></div>
+            <div class="faq-ans"><p><strong class="hl">Nećeš, obećavamo.</strong> Jedino što ćeš nabildovati je samopouzdanje kad sama uneseš kofer u avion. Dobijaš čvršće telo, jake kosti i bolje držanje.</p></div>
           </details>
 
           <details class="faq-item">
@@ -6634,17 +6698,17 @@ display: none;
 
           <details class="faq-item">
             <summary>Ulazim u perimenopauzu. Da li treba da treniram drugačije?<i class="faq-plus" aria-hidden="true">+</i></summary>
-            <div class="faq-ans"><p>Da - uz ozbiljan rad za kosti i mišiće, pametan raspored teških i lakih dana i dovoljno proteina čuvaš san, energiju i snagu.</p></div>
+            <div class="faq-ans"><p>Perimenopauza nije samo valunzi na sastanku. Menja san, oporavak, mišiće i kosti, pa <strong class="hl">plan mora to da prati</strong>: ozbiljan rad za kosti i mišiće, pametan raspored teških i lakih dana i hrana koja prati tvoj napor.</p></div>
           </details>
 
           <details class="faq-item">
             <summary>Imam malo vremena. Hoću li stići sve?<i class="faq-plus" aria-hidden="true">+</i></summary>
-            <div class="faq-ans"><p>Plan pravimo za 3-4 treninga nedeljno, a svaki trening ima i Plan B od 25-30 min kad posao pojede dan.</p></div>
+            <div class="faq-ans"><p>Broj treninga pravimo po <strong class="hl">tvojoj stvarnoj nedelji</strong>, ne po idealnoj. Svaki trening ima i Plan B od 25-30 min kad posao pojede dan.</p></div>
           </details>
 
           <details class="faq-item">
             <summary>Moram li da trčim?<i class="faq-plus" aria-hidden="true">+</i></summary>
-            <div class="faq-ans"><p>Ne moraš. Kondiciju gradimo i brzim hodom, biciklom ili plivanjem - a ako trčiš, uklapamo ga sa snagom bez bola.</p></div>
+            <div class="faq-ans"><p><strong class="hl">Ne moraš.</strong> Kondiciju gradimo i brzim hodom, biciklom ili plivanjem. A ako trčiš, uklapamo trčanje sa snagom da jedno drugo pojačava.</p></div>
           </details>
 
           <details class="faq-item">
@@ -6654,7 +6718,7 @@ display: none;
 
           <details class="faq-item">
             <summary>Šta ako me nešto zaboli?<i class="faq-plus" aria-hidden="true">+</i></summary>
-            <div class="faq-ans"><p>Javljaš nam odmah - menjamo vežbu ili opterećenje istog dana, a po potrebi te upućujemo lekaru ili fizioterapeutu.</p></div>
+            <div class="faq-ans"><p>Javljaš nam odmah, a ne posle tri meseca sa ledom na kolenu. Menjamo vežbu ili opterećenje <strong class="hl">istog dana</strong>, a po potrebi te upućujemo lekaru ili fizioterapeutu.</p></div>
           </details>
 
           <details class="faq-item">
@@ -6677,7 +6741,7 @@ display: none;
 
             <h2>Želiš da radimo <em>zajedno?</em></h2>
             <p class="lead">
-              Cilj bez plana je samo želja. Hajde da tvoj stavimo na papir.
+              <strong class="hl">Cilj bez plana je samo želja.</strong> Hajde da tvoj stavimo na papir, pa da ga i ostvarimo.
             </p>
 
             <div class="plan-grid" role="group" aria-label="Izaberi trajanje saradnje">
@@ -6705,7 +6769,7 @@ display: none;
             <div class="final-card-head">
               <span class="kicker">Uvodni poziv · 30 min</span>
               <h3>Zakaži razgovor sa nama</h3>
-              <p>Ostavi ime i email, pa biramo termin - bez pritiska.</p>
+              <p>Ostavi ime i email, pa biramo termin. Bez pritiska, nismo call centar.</p>
             </div>
 
             <form class="mini-form" novalidate>
@@ -6782,10 +6846,10 @@ display: none;
         <div class="opts" data-name="Cilj" data-multi>
           <button type="button">Snaga, kosti i prvi zgib</button>
           <button type="button">Trka, polumaraton ili HYROX</button>
-          <button type="button">Čvršće telo i mladalačka pokretljivost</button>
+          <button type="button">Telo u kom se dobro osećam</button>
           <button type="button">Energija, miran san i bistra glava</button>
           <button type="button">Zdravlje: nalazi, IR, Hašimoto, perimenopauza</button>
-          <button type="button">Trening bez bola i povreda</button>
+          <button type="button">Da me koleno, leđa i ramena puste na miru</button>
         </div>
       </div>
 
@@ -7358,15 +7422,15 @@ setProcessStep(activePStep + 1);
 var SCENARIOS = [
 {
 natalija:
-"Proveravam unos proteina i energije za tvoju kilometražu i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
+"Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
 andjela:
 "Smanjujemo brze deonice, dodajemo snagu za kvadriceps, kukove i listove i podešavamo obim trčanja da zglob ojača.",
 result:
-"Vraćaš se trčanju bez straha od novih pauza.",
+"Koleno prestaje da bude glavna tema svake večere.",
 },
 {
 natalija:
-"Pre puta prolazimo jednostavne izbore za restoran i aerodrom - dovoljno proteina i mirno varenje, bez krivice.",
+"Pre puta prolazimo izbore za restoran i aerodrom. Ne, ne naručuješ samo salatu.",
 andjela:
 "U aplikaciju stižu kratki treninzi od 25 min za hotelsku sobu ili salu, dovoljno da snaga i kondicija ne padnu.",
 result:
@@ -7374,7 +7438,7 @@ result:
 },
 {
 natalija:
-"Podižemo proteine, slažemo večeru da ne budi šećer noću i biramo suplemente za san po tvojim nalazima.",
+"Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima, ne po reklami.",
 andjela:
 "Menjamo odnos teških i lakih dana: jasan stimulus za kosti i mišiće 2-3× nedeljno, bez iscrpljivanja.",
 result:
@@ -7390,7 +7454,7 @@ result:
 },
 {
 natalija:
-"Planiramo gorivo za duge treninge i dan trke unapred, uz dovoljno proteina za snagu leđa i trupa.",
+"Planiramo gorivo za duge treninge i dan trke unapred. Dan trke nije dan za novi gel od drugarice.",
 andjela:
 "Spajam progresiju za prvi zgib sa pametnim ciklusom trčanja da jedno drugo pojačava umesto da te umara.",
 result:

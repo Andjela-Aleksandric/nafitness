@@ -552,15 +552,15 @@ document.documentElement.classList.add("js");
   var SCENARIOS = [
     {
       natalija:
-        "Proveravam unos proteina i energije za tvoju kilometražu i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
+        "Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
       andjela:
         "Smanjujemo brze deonice, dodajemo snagu za kvadriceps, kukove i listove i podešavamo obim trčanja da zglob ojača.",
       result:
-        "Vraćaš se trčanju bez straha od novih pauza.",
+        "Koleno prestaje da bude glavna tema svake večere.",
     },
     {
       natalija:
-        "Pre puta prolazimo jednostavne izbore za restoran i aerodrom - dovoljno proteina i mirno varenje, bez krivice.",
+        "Pre puta prolazimo izbore za restoran i aerodrom. Ne, ne naručuješ samo salatu.",
       andjela:
         "U aplikaciju stižu kratki treninzi od 25 min za hotelsku sobu ili salu, dovoljno da snaga i kondicija ne padnu.",
       result:
@@ -568,7 +568,7 @@ document.documentElement.classList.add("js");
     },
     {
       natalija:
-        "Podižemo proteine, slažemo večeru da ne budi šećer noću i biramo suplemente za san po tvojim nalazima.",
+        "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima, ne po reklami.",
       andjela:
         "Menjamo odnos teških i lakih dana: jasan stimulus za kosti i mišiće 2-3× nedeljno, bez iscrpljivanja.",
       result:
@@ -584,7 +584,7 @@ document.documentElement.classList.add("js");
     },
     {
       natalija:
-        "Planiramo gorivo za duge treninge i dan trke unapred, uz dovoljno proteina za snagu leđa i trupa.",
+        "Planiramo gorivo za duge treninge i dan trke unapred. Dan trke nije dan za novi gel od drugarice.",
       andjela:
         "Spajam progresiju za prvi zgib sa pametnim ciklusom trčanja da jedno drugo pojačava umesto da te umara.",
       result:
