@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NA FITNESS × 180 - Kinetic 180 Motion, Interactive Process & Duo Studio
+   Natalija & Anđela × 180 - Kinetic 180 Motion, Interactive Process & Duo Studio
    ========================================================================== */
 
 var VSL_URL = "";
@@ -871,11 +871,11 @@ document.documentElement.classList.add("js");
   var routeLinks = $$("[data-route]");
 
   var ROUTE_META = {
-    home: { hash: "", title: "NA FITNESS × 180 | Natalija i Anđela" },
-    program: { hash: "#program", title: "Sistem 180 | NA FITNESS" },
-    aplikacija: { hash: "#aplikacija", title: "Aplikacija Sistem 180 | NA FITNESS" },
-    "o-nama": { hash: "#o-nama", title: "Natalija i Anđela | NA FITNESS" },
-    pitanja: { hash: "#pitanja", title: "Pitanja i saradnja | NA FITNESS" },
+    home: { hash: "", title: "Natalija & Anđela | Sistem 180" },
+    program: { hash: "#program", title: "Sistem 180 | Natalija & Anđela" },
+    aplikacija: { hash: "#aplikacija", title: "Aplikacija Sistem 180 | Natalija & Anđela" },
+    "o-nama": { hash: "#o-nama", title: "O nama | Natalija & Anđela" },
+    pitanja: { hash: "#pitanja", title: "Pitanja i saradnja | Natalija & Anđela" },
   };
 
   function resolvePageFromLocation() {
@@ -1691,7 +1691,7 @@ document.documentElement.classList.add("js");
       var email = $("#p-email").value.trim();
       var kon = $("#p-kontakt").value.trim();
       var lines = [
-        "Prijava za NA FITNESS · Sistem 180",
+        "Prijava za Sistem 180 · Natalija & Anđela",
         "Ime: " + ime,
         "Email: " + email,
         "Interesovanje: " + selectedPlan,
