@@ -639,7 +639,7 @@ document.documentElement.classList.add("js");
     },
     {
       natalija:
-        "Pre puta prolazimo izbore za restoran i aerodrom. Ne, ne naručuješ samo salatu.",
+        "Pre puta prolazimo izbore za restoran i aerodrom. I ne, ne naručuješ samo salatu.",
       andjela:
         "U aplikaciju stižu kratki treninzi od 25 min za hotelsku sobu ili salu, dovoljno da snaga i kondicija ne padnu.",
       result:
