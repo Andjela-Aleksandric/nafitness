@@ -7038,14 +7038,8 @@ background: linear-gradient(90deg, #5c1a33, #9c5c72); transform: scaleX(0); tran
 #vrh .dc-focus li:hover::before { background-color: rgba(214, 165, 133, 0.5); transform: scale(1.12); }
 #vrh .dc-focus li:hover strong { color: #5c1a33; }
 }
-@media (max-width: 960px) {
-#vrh .hero-grid { row-gap: 0; }
-#vrh .hero-copy { display: contents; }
-#vrh .hero-copy h1 { margin-bottom: 20px; }
-#vrh .hero-copy .lead { margin-bottom: 32px; }
-#vrh .hero-grid .hero-visual { order: 2; }
-#vrh .hero-copy .hero-actions { order: 3; margin-top: 28px; justify-content: center; }
-}
+#vrh .hero-actions-below { display: flex; justify-content: center; margin-top: 24px; }
+@media (max-width: 960px) { #vrh .hero-actions-below { margin-top: 28px; margin-bottom: 20px; } }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -7256,6 +7250,9 @@ background: linear-gradient(90deg, #5c1a33, #9c5c72); transform: scaleX(0); tran
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="hero-actions hero-actions-below">
+              <a class="btn btn-dark" href="#program" data-route="program">Istraži Sistem 180 <span class="arr" aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
