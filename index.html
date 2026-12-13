@@ -6687,6 +6687,115 @@ transform: none;
 #vrh .pf-list { grid-template-columns: 1fr; }
 #vrh .pf-list li { grid-template-columns: minmax(0, 1fr); }
 }
+#vrh .duo-cards { gap: clamp(14px, 2vw, 24px); }
+@media (min-width: 760px) {
+#vrh .duo-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#vrh .duo-card.duo-card-v2 {
+display: flex;
+flex-direction: column;
+gap: 16px;
+padding: clamp(22px, 2.8vw, 32px);
+border-radius: 24px;
+background: #fff;
+border: 1px solid rgba(92, 26, 51, 0.09);
+box-shadow: 0 18px 40px -30px rgba(40, 12, 26, 0.35);
+}
+#vrh .duo-card-v2 .dc-head { display: grid; gap: 6px; }
+#vrh .duo-card-v2 h3 { margin: 0; font: 500 clamp(1.6rem, 2.4vw, 2rem)/1.05 var(--display); letter-spacing: -0.01em; color: #1f0d16; }
+#vrh .duo-card-v2 .duo-role { margin: 0; }
+#vrh .dc-lead {
+margin: 0;
+font: 400 clamp(1.05rem, 1.4vw, 1.18rem)/1.5 var(--display);
+color: #3b2531;
+}
+#vrh .dc-creds {
+list-style: none; margin: 0; padding: 0;
+display: flex; flex-wrap: wrap; gap: 6px;
+}
+#vrh .dc-creds li {
+padding: 6px 11px;
+border-radius: 999px;
+background: #f5eee7;
+font: 500 0.76rem/1.2 var(--body);
+color: #5e4a54;
+}
+#vrh .dc-focus {
+list-style: none; margin: 4px 0 0; padding: 14px 0 0;
+border-top: 1px solid rgba(92, 26, 51, 0.08);
+display: grid; gap: 12px;
+}
+#vrh .dc-focus li {
+display: grid;
+grid-template-columns: 18px minmax(0, 1fr);
+column-gap: 10px;
+row-gap: 2px;
+}
+#vrh .dc-focus li::before {
+content: "";
+grid-row: 1 / span 2;
+width: 18px; height: 18px; margin-top: 1px;
+border-radius: 50%;
+background: rgba(214, 165, 133, 0.22) center / 10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.2 2.1L9.6 3.6' fill='none' stroke='%235c1a33' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#vrh .dc-focus strong { font: 600 0.9rem/1.35 var(--body); color: #1f0d16; }
+#vrh .dc-focus span { font: 400 0.84rem/1.45 var(--body); color: #6b5761; }
+#vrh .duo-live-bar {
+padding: clamp(20px, 2.8vw, 32px);
+border-radius: 24px;
+background: #fff;
+border: 1px solid rgba(92, 26, 51, 0.09);
+box-shadow: 0 18px 40px -30px rgba(40, 12, 26, 0.35);
+}
+#vrh .duo-live-head { display: grid; gap: 14px; margin-bottom: 18px; }
+#vrh .duo-live-kicker { font: 600 0.75rem/1.3 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: #5c1a33; }
+#vrh .duo-live-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 0;
+border-radius: 18px;
+overflow: hidden;
+border: 1px solid rgba(92, 26, 51, 0.08);
+}
+#vrh .duo-live-grid .duo-live-cell {
+background: #fbf7f3;
+border: 0;
+border-radius: 0;
+padding: 16px 18px;
+box-shadow: none;
+transform: none;
+}
+#vrh .duo-live-grid .duo-live-cell + .duo-live-cell { border-left: 1px solid rgba(92, 26, 51, 0.08); }
+#vrh .duo-live-grid .duo-live-cell p { font-size: 0.92rem; line-height: 1.55; margin: 6px 0 0; }
+#vrh .duo-live-grid .duo-live-outcome {
+grid-column: 1 / -1;
+border-left: 0 !important;
+background: #5c1a33;
+color: #fbf7f3;
+display: flex;
+align-items: baseline;
+gap: 14px;
+flex-wrap: wrap;
+}
+#vrh .duo-live-outcome .duo-cell-label { color: #e9c9b3; flex: none; }
+#vrh .duo-live-grid .duo-live-outcome p { margin: 0; color: #fff; font: 500 1.05rem/1.4 var(--display); }
+#vrh .duo-live-grid .duo-live-cell:hover { transform: none; box-shadow: none; }
+@media (max-width: 640px) {
+#vrh .duo-live-grid { grid-template-columns: 1fr; }
+#vrh .duo-live-grid .duo-live-cell + .duo-live-cell { border-left: 0; border-top: 1px solid rgba(92, 26, 51, 0.08); }
+#vrh .duo-live-grid .duo-live-outcome { display: grid; gap: 4px; }
+#vrh .angle-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg,#000 85%,transparent); mask-image: linear-gradient(90deg,#000 85%,transparent); }
+#vrh .angle-tabs::-webkit-scrollbar { display: none; }
+#vrh .angle-btn { flex: none; }
+}
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:not(.duo-live-outcome) { background: #fbf7f3; }
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:not(.duo-live-outcome) + .duo-live-cell:not(.duo-live-outcome) { border-left: 1px solid rgba(92, 26, 51, 0.1); }
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-outcome { background: #5c1a33; border: 0; color: #fff; }
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-outcome :is(p, strong) { color: #fff; }
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-outcome .duo-cell-label { color: #e9c9b3; }
+@media (max-width: 640px) {
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:not(.duo-live-outcome) + .duo-live-cell:not(.duo-live-outcome) { border-left: 0; border-top: 1px solid rgba(92, 26, 51, 0.1); }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -7937,34 +8046,31 @@ transform: none;
         </div>
 
         <div class="duo-cards">
-          <article class="duo-card rv">
-            <div class="duo-body">
+          <article class="duo-card duo-card-v2 rv">
+            <header class="dc-head">
               <h3>Natalija</h3>
               <p class="duo-role">Ishrana · Suplementi · Zdravlje</p>
-              <p class="duo-bio">
-                Nutricionista, dugogodišnji personalni i online trener i polumaratonka. Njena ishrana je <strong>stil života, ne dijeta i restrikcija</strong>, jer je život realno prekratak za salatu bez preliva.
-              </p>
-              <ul class="duo-list">
-                <li><strong>Ishrana po tvom ritmu</strong>, ukusna i dovoljno jednostavna da je uvek pratiš</li>
-                <li><strong>Suplementi koje je nauka dokazala</strong>: ništa ti ne prodaje i ne naseda na marketinške trikove</li>
-                <li><strong>Ciklus, perimenopauza, IR i Hašimoto</strong>: plan se prilagođava njima</li>
-              </ul>
-            </div>
+            </header>
+            <p class="dc-lead">Ishrana kao <strong class="hl">stil života, ne dijeta i restrikcija</strong>. Život je realno prekratak za salatu bez preliva.</p>
+            <ul class="dc-creds"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li></ul>
+            <ul class="dc-focus">
+              <li><strong>Ishrana po tvom ritmu</strong><span>Ukusna i dovoljno jednostavna da je uvek pratiš.</span></li>
+              <li><strong>Suplementi koje je nauka dokazala</strong><span>Ništa ti ne prodaje i ne naseda na marketinške trikove.</span></li>
+              <li><strong>Ciklus, perimenopauza, IR i Hašimoto</strong><span>Plan se prilagođava njima.</span></li>
+            </ul>
           </article>
-
-          <article class="duo-card rv" style="--rv-d:90ms">
-            <div class="duo-body">
+          <article class="duo-card duo-card-v2 rv" style="--rv-d:90ms">
+            <header class="dc-head">
               <h3>Anđela</h3>
               <p class="duo-role">Snaga · Kondicija · Podaci</p>
-              <p class="duo-bio">
-                Bivša odbojkašica, stručnjak za podatke i dugogodišnji personalni i online trener. Trči od polumaratona do ultre, a njen teren je <strong>programiranje treninga snage i kondicije</strong>, sa satom kao saveznikom.
-              </p>
-              <ul class="duo-list">
-                <li><strong>Snaga sa progresijom</strong>: jasan plan napretka i ciljevi</li>
-                <li><strong>Kondicija koja traje</strong>: trčanje, triatlon, HYROX ili stepenice bez zadihivanja</li>
-                <li><strong>San, puls i sat</strong> prevedeni u jasne odluke i merljive ciljeve</li>
-              </ul>
-            </div>
+            </header>
+            <p class="dc-lead">Njen teren je <strong class="hl">programiranje treninga snage i kondicije</strong>, sa satom kao saveznikom.</p>
+            <ul class="dc-creds"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li><li>Stručnjak za podatke</li></ul>
+            <ul class="dc-focus">
+              <li><strong>Snaga sa progresijom</strong><span>Jasan plan napretka i ciljevi.</span></li>
+              <li><strong>Kondicija koja traje</strong><span>Trčanje, triatlon, HYROX ili stepenice bez zadihivanja.</span></li>
+              <li><strong>San, puls i sat</strong><span>Prevedeni u jasne odluke i merljive ciljeve.</span></li>
+            </ul>
           </article>
         </div>
 
