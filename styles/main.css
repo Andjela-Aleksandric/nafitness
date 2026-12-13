@@ -7663,10 +7663,8 @@ html { -webkit-tap-highlight-color: transparent; }
   .brand .brand-name, .closing-mark .brand-name { font-size: 0.74rem; padding-left: 9px; letter-spacing: 0.03em; }
 }
 
-/* Small laptops: the phone sits too close to the callouts, so they would cover the screen */
-@media (max-width: 1279px) {
-  #vrh .callouts-layer { display: none; }
-}
+/* The phone leaves too little room beside it at every width, so the callouts would cover the screen */
+#vrh .callouts-layer { display: none; }
 
 /* Tablets: O nama film spans the full column instead of hugging the left edge */
 @media (min-width: 601px) and (max-width: 1023px) {
