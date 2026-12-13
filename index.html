@@ -5906,7 +5906,7 @@ margin: 0;
 aspect-ratio: 16 / 9;
 border-radius: clamp(18px, 2.4vw, 28px);
 overflow: hidden;
-background: #170910 url("./public/assets/img/film-poster.jpg") center / cover no-repeat;
+background: #170910 url("./public/assets/img/film-poster-hd.jpg") center / cover no-repeat;
 box-shadow: 0 40px 80px -50px rgba(23, 9, 16, 0.55);
 isolation: isolate;
 }
@@ -5982,7 +5982,7 @@ transform: none;
 .about-film {
 position: relative;
 aspect-ratio: 4 / 5;
-background: #170910 url("./public/assets/img/o-nama-poster.jpg") center / cover no-repeat;
+background: #170910 url("./public/assets/img/o-nama-poster-hd.jpg") center / cover no-repeat;
 border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .about-film-video {
@@ -6170,8 +6170,8 @@ background: #fbf7f3; color: #1f0d16;
 #vrh .site-closing .closing-strip { justify-content: center; border-top: 1px solid rgba(63,15,35,.1); }
 #vrh .site-closing .closing-left { justify-content: center; align-items: center; }
 @media (max-width: 700px) {
-#vrh .film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/film-poster-m.jpg"); }
-#vrh .about-film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/o-nama-poster-m.jpg"); }
+#vrh .film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/film-poster-m-hd.jpg"); }
+#vrh .about-film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/o-nama-poster-m-hd.jpg"); }
 #vrh .film-video, #vrh .about-film-video { object-fit: cover; width: 100%; height: 100%; }
 }
 @media (min-width: 701px) {
@@ -6228,7 +6228,7 @@ animation-timeline: view();
 animation-range: entry 0% cover 50%;
 }
 @keyframes na-film-settle {
-from { transform: scale(1.14); }
+from { transform: scale(1.06); }
 to { transform: scale(1); }
 }
 #vrh .film, #vrh .about-film {
@@ -6275,6 +6275,67 @@ scrollbar-width: none;
 }
 #vrh .home-paths-grid::-webkit-scrollbar { display: none; }
 #vrh .home-paths-grid > * { scroll-snap-align: start; }
+}
+@media (hover: hover) and (pointer: fine) {
+#vrh :is(.duo-card, .plan-card, .process-stage, .final-card, .fit-card, .home-path-card, .manifesto-row, .week-facts div, .p-artifact-card, .duo-live-cell, .faq-item) {
+transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1), border-color 320ms ease, background-color 320ms ease;
+}
+#vrh :is(.duo-card, .plan-card, .final-card, .manifesto-row, .process-stage):hover {
+transform: translate3d(0, -4px, 0);
+box-shadow: 0 34px 60px -38px rgba(63, 15, 35, 0.42);
+}
+#vrh :is(.week-facts div, .p-artifact-card, .duo-live-cell):hover {
+transform: translate3d(0, -3px, 0);
+box-shadow: 0 20px 36px -26px rgba(63, 15, 35, 0.35);
+}
+#vrh .dark-sec :is(.home-path-card, .fit-card):hover,
+#vrh .fit-yes:hover {
+transform: translate3d(0, -4px, 0);
+border-color: rgba(125, 211, 160, 0.55);
+box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.7);
+}
+#vrh :is(.duo-card, .plan-card, .home-path-card) h3 { transition: color 320ms ease; }
+#vrh .tone-light :is(.duo-card):hover h3 { color: #5c1a33; }
+#vrh .btn { position: relative; overflow: hidden; isolation: isolate; }
+#vrh .btn::after {
+content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+transform: translate3d(-120%, 0, 0);
+}
+#vrh .btn:hover::after { transform: translate3d(120%, 0, 0); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+#vrh .btn:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 18px 30px -18px rgba(92, 26, 51, 0.55); }
+#vrh :is(.hpc-link, .final-ig-link, .nav-links a) {
+background-image: linear-gradient(currentColor, currentColor);
+background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%;
+transition: background-size 420ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms ease;
+}
+#vrh :is(.hpc-link, .final-ig-link):hover, .nav-links a:hover { background-size: 100% 1px; }
+#vrh .faq-item summary:hover { padding-left: 0; color: #5c1a33; }
+#vrh .faq-plus { transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms ease, color 240ms ease; }
+#vrh .faq-item summary:hover .faq-plus { transform: rotate(90deg); background: #5c1a33; color: #fbf7f3; border-color: #5c1a33; }
+#vrh :is(.film, .about-film) { overflow: hidden; }
+#vrh :is(.film, .about-film):hover :is(.film-video, .about-film-video) { scale: 1.03; }
+#vrh :is(.film-video, .about-film-video) { transition: scale 1400ms cubic-bezier(0.16, 1, 0.3, 1); }
+#vrh :is(.chap-btn, .angle-btn, .p-dot, .pa-nav-btn) { transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease, transform 260ms ease; }
+#vrh :is(.angle-btn, .chap-btn):not(.active):hover { transform: translate3d(0, -1px, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+@supports (animation-timeline: view()) {
+#vrh .site-page > section > .wrap,
+#vrh .site-page > section > .wrap-wide {
+animation: na-sec-in linear both;
+animation-timeline: view();
+animation-range: entry 0% entry 70%;
+}
+@keyframes na-sec-in {
+from { opacity: 0.25; transform: translate3d(0, 56px, 0); }
+to { opacity: 1; transform: none; }
+}
+}
+}
+#vrh .sec-sheet { --sheet-r: clamp(28px, 4.2vw, 56px); }
+#vrh .sec-sheet.dark-sec, #vrh .cinema-stage {
+box-shadow: 0 -30px 60px -30px rgba(23, 9, 16, 0.35);
 }
 </style>
 <!-- NA_INLINE_CSS_END -->
@@ -6517,9 +6578,9 @@ scrollbar-width: none;
           </div>
           <figure class="film" id="vsl">
             <video class="film-video" id="film-video" muted loop playsinline preload="metadata"
-              poster="./public/assets/img/film-poster.jpg" data-poster-m="./public/assets/img/film-poster-m.jpg"
+              poster="./public/assets/img/film-poster-hd.jpg" data-poster-m="./public/assets/img/film-poster-m-hd.jpg"
               aria-label="Natalija i Anđela na treningu i trčanju">
-              <source src="./public/assets/video/sistem180-film-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="./public/assets/video/sistem180-film.mp4" type="video/mp4">
+              <source src="./public/assets/video/sistem180-film-hd-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="./public/assets/video/sistem180-film-hd.mp4" type="video/mp4">
             </video>
             <button class="film-toggle" id="film-toggle" type="button" aria-label="Pauziraj video">
               <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
@@ -7651,9 +7712,9 @@ scrollbar-width: none;
           </div>
           <figure class="about-hero-photo about-film rv" style="--rv-d:90ms">
             <video class="about-film-video" muted loop playsinline preload="metadata"
-              poster="./public/assets/img/o-nama-poster.jpg" data-poster-m="./public/assets/img/o-nama-poster-m.jpg"
+              poster="./public/assets/img/o-nama-poster-hd.jpg" data-poster-m="./public/assets/img/o-nama-poster-m-hd.jpg"
               aria-label="Natalija i Anđela: sled, farmers walk, zgib, sklekovi i trčanje">
-              <source src="./public/assets/video/o-nama-film-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="./public/assets/video/o-nama-film.mp4" type="video/mp4">
+              <source src="./public/assets/video/o-nama-film-hd-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="./public/assets/video/o-nama-film-hd.mp4" type="video/mp4">
             </video>
           </figure>
         </div>

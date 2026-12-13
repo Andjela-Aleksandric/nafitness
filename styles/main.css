@@ -7071,7 +7071,7 @@ strong.hl {
   aspect-ratio: 16 / 9;
   border-radius: clamp(18px, 2.4vw, 28px);
   overflow: hidden;
-  background: #170910 url("./public/assets/img/film-poster.jpg") center / cover no-repeat;
+  background: #170910 url("./public/assets/img/film-poster-hd.jpg") center / cover no-repeat;
   box-shadow: 0 40px 80px -50px rgba(23, 9, 16, 0.55);
   isolation: isolate;
 }
@@ -7158,7 +7158,7 @@ strong.hl {
 .about-film {
   position: relative;
   aspect-ratio: 4 / 5;
-  background: #170910 url("./public/assets/img/o-nama-poster.jpg") center / cover no-repeat;
+  background: #170910 url("./public/assets/img/o-nama-poster-hd.jpg") center / cover no-repeat;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -7387,8 +7387,8 @@ strong.hl {
 #vrh .site-closing .closing-left { justify-content: center; align-items: center; }
 /* Phone films: vertical 4:5 cut */
 @media (max-width: 700px) {
-  #vrh .film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/film-poster-m.jpg"); }
-  #vrh .about-film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/o-nama-poster-m.jpg"); }
+  #vrh .film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/film-poster-m-hd.jpg"); }
+  #vrh .about-film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/o-nama-poster-m-hd.jpg"); }
   #vrh .film-video, #vrh .about-film-video { object-fit: cover; width: 100%; height: 100%; }
 }
 @media (min-width: 701px) {
@@ -7458,7 +7458,7 @@ html { -webkit-tap-highlight-color: transparent; }
       animation-range: entry 0% cover 50%;
     }
     @keyframes na-film-settle {
-      from { transform: scale(1.14); }
+      from { transform: scale(1.06); }
       to { transform: scale(1); }
     }
     #vrh .film, #vrh .about-film {
@@ -7512,4 +7512,86 @@ html { -webkit-tap-highlight-color: transparent; }
   }
   #vrh .home-paths-grid::-webkit-scrollbar { display: none; }
   #vrh .home-paths-grid > * { scroll-snap-align: start; }
+}
+
+/* ==========================================================================
+   Hover layer (Dec 13): soft lift, light and colour. Boxes never change size.
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  /* Cards lift gently and catch a warm edge */
+  #vrh :is(.duo-card, .plan-card, .process-stage, .final-card, .fit-card, .home-path-card, .manifesto-row, .week-facts div, .p-artifact-card, .duo-live-cell, .faq-item) {
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1), border-color 320ms ease, background-color 320ms ease;
+  }
+  #vrh :is(.duo-card, .plan-card, .final-card, .manifesto-row, .process-stage):hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 34px 60px -38px rgba(63, 15, 35, 0.42);
+  }
+  #vrh :is(.week-facts div, .p-artifact-card, .duo-live-cell):hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 20px 36px -26px rgba(63, 15, 35, 0.35);
+  }
+  #vrh .dark-sec :is(.home-path-card, .fit-card):hover,
+  #vrh .fit-yes:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(125, 211, 160, 0.55);
+    box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.7);
+  }
+  /* Card heading picks up the accent */
+  #vrh :is(.duo-card, .plan-card, .home-path-card) h3 { transition: color 320ms ease; }
+  #vrh .tone-light :is(.duo-card):hover h3 { color: #5c1a33; }
+
+  /* Buttons: a soft light sweep crosses once, arrow nudges */
+  #vrh .btn { position: relative; overflow: hidden; isolation: isolate; }
+  #vrh .btn::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+    transform: translate3d(-120%, 0, 0);
+  }
+  #vrh .btn:hover::after { transform: translate3d(120%, 0, 0); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+  #vrh .btn:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 18px 30px -18px rgba(92, 26, 51, 0.55); }
+
+  /* Text links: underline draws from the left */
+  #vrh :is(.hpc-link, .final-ig-link, .nav-links a) {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%;
+    transition: background-size 420ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms ease;
+  }
+  #vrh :is(.hpc-link, .final-ig-link):hover, .nav-links a:hover { background-size: 100% 1px; }
+
+  /* FAQ: colour + rotating plus, no padding shift */
+  #vrh .faq-item summary:hover { padding-left: 0; color: #5c1a33; }
+  #vrh .faq-plus { transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms ease, color 240ms ease; }
+  #vrh .faq-item summary:hover .faq-plus { transform: rotate(90deg); background: #5c1a33; color: #fbf7f3; border-color: #5c1a33; }
+
+  /* Films breathe slightly under the cursor */
+  #vrh :is(.film, .about-film) { overflow: hidden; }
+  #vrh :is(.film, .about-film):hover :is(.film-video, .about-film-video) { scale: 1.03; }
+  #vrh :is(.film-video, .about-film-video) { transition: scale 1400ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* Steps and tabs: soft tint */
+  #vrh :is(.chap-btn, .angle-btn, .p-dot, .pa-nav-btn) { transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease, transform 260ms ease; }
+  #vrh :is(.angle-btn, .chap-btn):not(.active):hover { transform: translate3d(0, -1px, 0); }
+}
+
+/* ==========================================================================
+   Section to section: each section's content glides up and in as it enters,
+   linked to scroll (never pins). Light-to-dark seams get a soft gradient.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #vrh .site-page > section > .wrap,
+    #vrh .site-page > section > .wrap-wide {
+      animation: na-sec-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes na-sec-in {
+      from { opacity: 0.25; transform: translate3d(0, 56px, 0); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}
+#vrh .sec-sheet { --sheet-r: clamp(28px, 4.2vw, 56px); }
+#vrh .sec-sheet.dark-sec, #vrh .cinema-stage {
+  box-shadow: 0 -30px 60px -30px rgba(23, 9, 16, 0.35);
 }
