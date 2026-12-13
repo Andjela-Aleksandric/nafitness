@@ -8234,3 +8234,9 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 #vrh #za-koga .fit-card > .fit-list { margin: 0 !important; padding: 0 !important; }
 #vrh #za-koga .fit-card > .fit-badge { margin: 0 0 2px !important; }
+
+/* App run card: step name above its details, all left-aligned */
+#vrh .seg-list { gap: 7px; }
+#vrh .seg-list li { grid-template-columns: 1fr; gap: 1px; text-align: left; }
+#vrh .seg-list li span:first-child { font-size: 9.5px; letter-spacing: 0.04em; }
+#vrh .seg-list li > div { white-space: normal; }

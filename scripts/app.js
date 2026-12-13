@@ -1163,7 +1163,9 @@ document.documentElement.classList.add("js");
   function isAppTouchMode() { return appMq.matches; }
   function flatPhonePose() {
     if (!rig) return;
-    var sc = clamp((Math.max(560, window.innerHeight) - 300) / 636, 0.6, 0.78);
+    var sc = clamp((window.innerWidth - 56) / 312, 0.7, 0.95);
+    var layer = rig.parentElement;
+    if (layer) layer.style.height = Math.ceil(636 * sc + 8) + "px";
     curPose = { px: 0, py: 0, rx: 0, ry: 0, rz: 0, sc: sc };
     tgtPose = { px: 0, py: 0, rx: 0, ry: 0, rz: 0, sc: sc };
     applyPose(curPose);
@@ -1244,7 +1246,7 @@ document.documentElement.classList.add("js");
   }
   function syncAppMode() {
     if (isAppTouchMode()) { flatPhonePose(); if (callouts) callouts.classList.remove("active"); }
-    else updateCinemaTarget(true);
+    else { if (rig && rig.parentElement) rig.parentElement.style.height = ""; updateCinemaTarget(true); }
   }
   if (appMq.addEventListener) appMq.addEventListener("change", syncAppMode);
 
