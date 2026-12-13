@@ -633,7 +633,7 @@ document.documentElement.classList.add("js");
       natalija:
         "Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
       andjela:
-        "Smanjujemo brze deonice, dodajemo snagu za kvadriceps, kukove i listove i podešavamo obim trčanja da zglob ojača.",
+        "Smanjujemo volumen brzih deonica, dodajemo snagu za kvadriceps, kukove i listove i podešavamo obim trčanja da zglob ojača.",
       result:
         "Koleno prestaje da bude glavna tema svake večere.",
     },
@@ -647,17 +647,17 @@ document.documentElement.classList.add("js");
     },
     {
       natalija:
-        "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima, ne po reklami.",
+        "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima. Marketinški trikovi ne prolaze.",
       andjela:
-        "Menjamo odnos teških i lakih dana: jasan stimulus za kosti i mišiće 2-3× nedeljno, bez iscrpljivanja.",
+        "Menjamo odnos teških i lakih dana, imamo jasan plan i ciljamo stimulus za kosti i mišiće 2-3× nedeljno, bez iscrpljivanja.",
       result:
         "Spavaš mirnije i budiš se bistrije glave.",
     },
     {
       natalija:
-        "Spajam nalaze (insulin, štitna, gvožđe, vitamin D) sa dnevnikom ishrane, pa odmah vidimo odakle dolazi umor.",
+        "Spajam nalaze sa dnevnikom ishrane, pa odmah vidimo odakle dolazi umor i podešavamo plan.",
       andjela:
-        "Čitam san, puls u miru i GPX/FIT podatke sa sata i prevodim ih u jasnu odluku da li pojačavamo ili spuštamo obim.",
+        "Čitam san, puls u miru i GPX/FIT podatke sa sata i prevodim ih u jasnu odluku: pojačavamo ili spuštamo obim i intenzitet. Napredak je siguran.",
       result:
         "Brojke koje već skupljaš napokon rade za tebe.",
     },

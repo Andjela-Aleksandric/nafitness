@@ -7630,3 +7630,6 @@ html { -webkit-tap-highlight-color: transparent; }
   }
   #vrh .callouts-layer { display: none; }
 }
+/* Home doors: the link (and its hover line) is only as long as its text */
+#vrh .hpc-link { align-self: flex-start; width: fit-content; border-top: 0; padding-top: 10px; }
+#vrh .film-sub { margin-top: 12px; }
