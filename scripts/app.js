@@ -635,7 +635,7 @@ document.documentElement.classList.add("js");
       andjela:
         "Smanjujemo volumen brzih deonica, dodajemo snagu za kvadriceps, kukove i listove i podešavamo obim trčanja da zglob ojača.",
       result:
-        "Koleno prestaje da bude glavna tema svake večere.",
+        "Osiguravamo da koleno prestane da bude tema svakog okupljanja.",
     },
     {
       natalija:
