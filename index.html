@@ -6812,6 +6812,13 @@ align-content: start;
 #vrh .duo-card-v2 .dc-focus { align-content: start; }
 }
 #vrh .duo-card.duo-card-v2:hover { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+#vrh .faq-item summary:hover { padding-left: 0; transform: none; color: #5c1a33; }
+#vrh .faq-item:hover { transform: none; box-shadow: none; }
+#vrh .faq-item summary:hover .faq-plus { transform: none; background: rgba(92, 26, 51, 0.08); color: #5c1a33; border-color: rgba(92, 26, 51, 0.3); }
+#vrh .faq-item[open] summary:hover .faq-plus { transform: rotate(45deg); }
+#vrh :is(.plan-card, .final-card):hover { transform: translate3d(0, -2px, 0); box-shadow: 0 22px 40px -32px rgba(63, 15, 35, 0.3); }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
