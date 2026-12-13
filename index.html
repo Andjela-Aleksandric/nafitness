@@ -6407,6 +6407,216 @@ padding: 0 1px;
 mask-image: linear-gradient(90deg, #000 85%, transparent);
 }
 }
+#vrh .pf {
+list-style: none;
+margin: clamp(28px, 4vw, 48px) auto 0;
+padding: 0;
+max-width: 860px;
+position: relative;
+counter-reset: none;
+}
+#vrh .pf::before {
+content: "";
+position: absolute;
+left: 27px;
+top: 28px;
+bottom: 40px;
+width: 2px;
+border-radius: 2px;
+background: rgba(92, 26, 51, 0.12);
+}
+#vrh .pf-step {
+display: grid;
+grid-template-columns: 56px minmax(0, 1fr);
+gap: clamp(18px, 3vw, 32px);
+padding-bottom: clamp(18px, 2.4vw, 26px);
+position: relative;
+}
+#vrh .pf-step:last-child { padding-bottom: 0; }
+#vrh .pf-num {
+position: sticky;
+top: 104px;
+align-self: start;
+z-index: 1;
+display: grid;
+place-items: center;
+width: 56px;
+height: 56px;
+border-radius: 50%;
+background: #fbf7f3;
+border: 1.5px solid rgba(92, 26, 51, 0.28);
+color: #5c1a33;
+font: 500 1.05rem/1 var(--display);
+letter-spacing: 0.02em;
+transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+}
+#vrh .pf-card {
+background: #fff;
+border: 1px solid rgba(92, 26, 51, 0.09);
+border-radius: 24px;
+padding: clamp(20px, 3vw, 32px) clamp(20px, 3.2vw, 36px);
+box-shadow: 0 18px 40px -28px rgba(40, 12, 26, 0.35);
+transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease;
+}
+#vrh .pf-top {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 8px 14px;
+margin-bottom: 14px;
+}
+#vrh .pf-kicker {
+font: 600 0.75rem/1.2 var(--body);
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5c1a33;
+}
+#vrh .pf-when {
+font: 500 0.75rem/1 var(--body);
+letter-spacing: 0.02em;
+color: #7a6570;
+padding: 7px 12px;
+border-radius: 999px;
+background: #f5eee7;
+}
+#vrh .pf-card h3 {
+font: 500 clamp(1.3rem, 2.2vw, 1.6rem)/1.2 var(--display);
+letter-spacing: -0.01em;
+color: #1f0d16;
+margin: 0 0 10px;
+}
+#vrh .pf-card > p {
+font: 400 1rem/1.65 var(--body);
+color: #5e4a54;
+margin: 0 0 20px;
+max-width: 60ch;
+}
+#vrh .pf-list {
+list-style: none;
+margin: 0;
+padding: 0;
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 10px;
+}
+#vrh .pf-list li {
+display: grid;
+gap: 4px;
+padding: 14px 16px;
+border-radius: 16px;
+background: #faf5f0;
+border: 1px solid rgba(92, 26, 51, 0.06);
+}
+#vrh .pf-list b,
+#vrh .pf-board dd {
+font: 600 0.9rem/1.35 var(--body);
+color: #1f0d16;
+}
+#vrh .pf-list span {
+font: 400 0.85rem/1.5 var(--body);
+color: #6b5761;
+}
+#vrh .pf-board {
+margin: 0;
+border-radius: 16px;
+background: #faf5f0;
+border: 1px solid rgba(92, 26, 51, 0.06);
+padding: 4px 18px;
+}
+#vrh .pf-board > div {
+display: grid;
+grid-template-columns: minmax(120px, 34%) minmax(0, 1fr);
+gap: 14px;
+align-items: baseline;
+padding: 13px 0;
+}
+#vrh .pf-board > div + div { border-top: 1px solid rgba(92, 26, 51, 0.08); }
+#vrh .pf-board dt {
+font: 600 0.72rem/1.3 var(--body);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: #8a7480;
+}
+#vrh .pf-board dd { margin: 0; }
+@media (hover: hover) and (pointer: fine) {
+#vrh .pf-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 26px 50px -30px rgba(40, 12, 26, 0.45);
+}
+}
+@supports (animation-timeline: view()) {
+#vrh .pf-num {
+animation: pf-num-on linear both;
+animation-timeline: view();
+animation-range: entry 70% cover 40%;
+}
+#vrh .pf-card {
+animation: pf-card-in linear both;
+animation-timeline: view();
+animation-range: entry 0% entry 60%;
+}
+}
+@keyframes pf-num-on {
+0%, 60% { background: #fbf7f3; color: #5c1a33; border-color: rgba(92, 26, 51, 0.28); }
+100% { background: #5c1a33; color: #fbf7f3; border-color: #5c1a33; }
+}
+@keyframes pf-card-in {
+from { opacity: 0.35; translate: 0 22px; }
+to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+#vrh .pf-num, #vrh .pf-card { animation: none; }
+}
+@media (max-width: 600px) {
+#vrh .pf::before { left: 17px; top: 18px; }
+#vrh .pf-step { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+#vrh .pf-num { width: 36px; height: 36px; font-size: 0.85rem; top: 84px; }
+#vrh .pf-card { border-radius: 20px; }
+#vrh .pf-list { grid-template-columns: 1fr; gap: 8px; }
+#vrh .pf-list li { padding: 12px 14px; }
+#vrh .pf-board { padding: 2px 14px; }
+#vrh .pf-board > div { grid-template-columns: 1fr; gap: 3px; padding: 11px 0; }
+}
+@media (min-width: 1024px) {
+#vrh .pf-layout {
+display: grid;
+grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+gap: clamp(40px, 5vw, 80px);
+align-items: start;
+}
+#vrh .pf-layout > .sec-head {
+position: sticky;
+top: 120px;
+margin-bottom: 0;
+}
+#vrh .pf { margin: 0; max-width: none; }
+}
+#vrh strong.hl { font-weight: 650; }
+#vrh .about-promise strong.hl { font-weight: 600; }
+#vrh :is(.ht-zero-head strong, .final-card-head h3, .pa-row-title, .week-facts strong) {
+font-family: var(--display);
+font-weight: 500;
+letter-spacing: -0.005em;
+}
+#vrh :is(.ht-rows strong, .duo-list strong, .fit-list strong, .pf-list b) { font-weight: 600; }
+#vrh :is(.ht-rows li span, .week-facts span, .pf-list span, .pa-row-sub) {
+font-size: 0.85rem;
+line-height: 1.5;
+letter-spacing: 0.006em;
+}
+#vrh :is(.plan-card-top > span, .pf-kicker) {
+font-family: var(--body);
+font-size: 0.75rem;
+font-weight: 600;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+}
+#vrh .plan-price { font-weight: 500; letter-spacing: -0.01em; }
+#vrh .story-panel p { font-size: max(0.95rem, 1em); line-height: 1.6; }
+@media (max-width: 1023px) {
+#vrh .story-panel p { font-size: 0.95rem; }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -7020,6 +7230,7 @@ mask-image: linear-gradient(90deg, #000 85%, transparent);
     <!-- DARK PROCESS CONSOLE + TIMELINE + ZA KOGA JE -->
     <section class="sec light-sec tone-light tone-sand sec-sheet" id="kako">
       <div class="wrap">
+        <div class="pf-layout">
         <div class="sec-head rv">
           <span class="kicker">Kako radimo</span>
           <h2>Proces koji <em>preživi tvoj kalendar.</em></h2>
@@ -7028,173 +7239,46 @@ mask-image: linear-gradient(90deg, #000 85%, transparent);
           </p>
         </div>
 
-        <!-- Hover & Click Interactive Process Console -->
-        <div class="process-console" id="process-console">
-          <div class="process-nav" style="--step-idx:0" role="tablist" aria-label="Koraci procesa saradnje">
-            <div class="p-track-indicator" aria-hidden="true"></div>
-
-                <button class="p-step-btn active" type="button" role="tab" aria-selected="true" data-pstep="0">
-                  <span class="p-step-dot" aria-hidden="true"></span>
-                  <span class="p-step-meta">
-                    <strong>Početak i cela slika</strong>
-                    <span>Trening, nalazi, san i sat</span>
-                  </span>
-                  <span class="p-step-arrow" aria-hidden="true">→</span>
-                </button>
-
-                <button class="p-step-btn" type="button" role="tab" aria-selected="false" data-pstep="1">
-                  <span class="p-step-dot" aria-hidden="true"></span>
-                  <span class="p-step-meta">
-                    <strong>Cilj i tvoj board</strong>
-                    <span>Plan 3 ili 6 meseci + Plan B</span>
-                  </span>
-                  <span class="p-step-arrow" aria-hidden="true">→</span>
-                </button>
-
-                <button class="p-step-btn" type="button" role="tab" aria-selected="false" data-pstep="2">
-                  <span class="p-step-dot" aria-hidden="true"></span>
-                  <span class="p-step-meta">
-                    <strong>Trening i ishrana</strong>
-                    <span>Usklađeno sa poslom i putem</span>
-                  </span>
-                  <span class="p-step-arrow" aria-hidden="true">→</span>
-                </button>
-
-                <button class="p-step-btn" type="button" role="tab" aria-selected="false" data-pstep="3">
-                  <span class="p-step-dot" aria-hidden="true"></span>
-                  <span class="p-step-meta">
-                    <strong>Nedeljni pregled</strong>
-                    <span>Feedback udvoje i brza poruka</span>
-                  </span>
-                  <span class="p-step-arrow" aria-hidden="true">→</span>
-                </button>
-              </div>
-
-              <div class="process-stage" id="process-stage">
-                <div class="p-stage-pane active" data-ppane="0">
-                  <div class="p-stage-top">
-                    <span>Upoznavanje</span>
-                    <span>Pre prvog treninga</span>
-                  </div>
-                  <h3>Ne pišemo vežbe dok ne vidimo celu sliku.</h3>
-                  <p>
-                    Treninzi, ishrana, stari bolovi, nalazi, ciklus i brojke sa sata. <strong class="hl">Prvo cela slika</strong>, pa ciljevi i plan.
-                  </p>
-                  <div class="p-artifact-grid">
-                    <div class="p-artifact-card">
-                      <strong>Trening i bolovi</strong>
-                      <span>Koleno, tetive, leđa i realno vreme.</span>
-                    </div>
-                    <div class="p-artifact-card">
-                      <strong>Nalazi i hormoni</strong>
-                      <span>IR, Hašimoto, ciklus i perimenopauza.</span>
-                    </div>
-                    <div class="p-artifact-card">
-                      <strong>Sat i prsten</strong>
-                      <span>San, puls i oporavak u jasnim odlukama.</span>
-                    </div>
-                    <div class="p-artifact-card">
-                      <strong>Stvaran ritam</strong>
-                      <span>Poslovni ručkovi, putovanja i gužva.</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="p-stage-pane" data-ppane="1">
-                  <div class="p-stage-top">
-                    <span>Tvoj plan</span>
-                    <span>Start saradnje</span>
-                  </div>
-                  <h3>Cilj na papiru, put na tvom boardu.</h3>
-                  <p>
-                    Od prvog dana znaš <strong class="hl">šta gradimo u narednih 3 ili 6 meseci</strong> i kako podižemo opterećenje.
-                  </p>
-                  <div class="p-board-card tabular">
-                    <div class="p-board-row">
-                      <span>Merljiv cilj</span>
-                      <strong>Prvi zgib + prvi polumaraton</strong>
-                    </div>
-                    <div class="p-board-row">
-                      <span>Nedeljni ritam</span>
-                      <strong>Snaga i kondicija, po tvojoj nedelji</strong>
-                    </div>
-                    <div class="p-board-row">
-                      <span>Kad zagusti</span>
-                      <strong>Plan B od 25-30 min da ritam ostane</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="p-stage-pane" data-ppane="2">
-                  <div class="p-stage-top">
-                    <span>Nedeljni ritam</span>
-                    <span>Svaka nedelja</span>
-                  </div>
-                  <h3>Trening, hrana i suplementi kao jedan tim.</h3>
-                  <p>
-                    Znaš šta jedeš oko treninga, kako da preživiš restoran i <strong class="hl">koji suplementi stvarno imaju smisla</strong>.
-                  </p>
-                  <div class="p-artifact-grid">
-                    <div class="p-artifact-card">
-                      <strong>Snaga + kondicija</strong>
-                      <span>Jedno pojačava drugo i ne otimaju se za tvoju energiju.</span>
-                    </div>
-                    <div class="p-artifact-card">
-                      <strong>Pravi obroci</strong>
-                      <span>Jednostavno i brzo, da ti kuhinja ne postane drugi posao.</span>
-                    </div>
-                    <div class="p-artifact-card">
-                      <strong>Suplementi po nalazu</strong>
-                      <span>Ništa ti ne prodajemo i ne nasedamo na marketinške trikove. Samo ono što ima smisla i što je nauka dokazala.</span>
-                    </div>
-                    <div class="p-artifact-card">
-                      <strong>Putovanja uključena</strong>
-                      <span>Hotelski trening i smernice čim kreneš.</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="p-stage-pane" data-ppane="3">
-                  <div class="p-stage-top">
-                    <span>Stalno praćenje</span>
-                    <span>Praćenje uživo</span>
-                  </div>
-                  <h3>Svake nedelje gledamo brojke i reagujemo odmah.</h3>
-                  <p>
-                    Jednom nedeljno 5 minuta izveštaja u aplikaciji. Ako nešto iskoči, pišeš nam odmah. Poziv kad god zatreba, i <strong class="hl">držimo te odgovornom</strong> da napredak ne stane.
-                  </p>
-                  <div class="p-board-card">
-                    <div class="p-board-row">
-                      <span>Tvoj izveštaj</span>
-                      <strong>5 min u aplikaciji (san, energija, trening)</strong>
-                    </div>
-                    <div class="p-board-row">
-                      <span>Naš odgovor</span>
-                      <strong>Konkretne korekcije od Natalije i Anđele</strong>
-                    </div>
-                    <div class="p-board-row">
-                      <span>U toku nedelje</span>
-                      <strong>Direktna poruka za bol, put ili gužvu</strong>
-                    </div>
-                    <div class="p-board-row">
-                      <span>Poziv</span>
-                      <strong>Kad god zatreba, i držimo te odgovornom</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="p-stage-controls">
-                  <button class="p-ctrl-btn" type="button" id="p-prev">← Prethodni</button>
-                  <div class="p-dots" aria-hidden="true">
-                    <button class="p-dot active" type="button" data-pstep="0" tabindex="-1"></button>
-                    <button class="p-dot" type="button" data-pstep="1" tabindex="-1"></button>
-                    <button class="p-dot" type="button" data-pstep="2" tabindex="-1"></button>
-                    <button class="p-dot" type="button" data-pstep="3" tabindex="-1"></button>
-                  </div>
-                  <button class="p-ctrl-btn" type="button" id="p-next">Sledeći korak →</button>
-                </div>
-              </div>
-            </div>
+        <!-- Process: vertical flow, all four steps visible -->
+        <ol class="pf" aria-label="Koraci saradnje">
+          <li class="pf-step">
+            <span class="pf-num" aria-hidden="true">01</span>
+            <article class="pf-card">
+              <div class="pf-top"><span class="pf-kicker">Upoznavanje</span><span class="pf-when">Pre prvog treninga</span></div>
+              <h3>Ne pišemo vežbe dok ne vidimo celu sliku.</h3>
+              <p>Treninzi, ishrana, stari bolovi, nalazi, ciklus i brojke sa sata. <strong class="hl">Prvo cela slika</strong>, pa ciljevi i plan.</p>
+              <ul class="pf-list"><li><b>Trening i bolovi</b><span>Koleno, tetive, leđa i realno vreme.</span></li><li><b>Nalazi i hormoni</b><span>IR, Hašimoto, ciklus i perimenopauza.</span></li><li><b>Sat i prsten</b><span>San, puls i oporavak u jasnim odlukama.</span></li><li><b>Stvaran ritam</b><span>Poslovni ručkovi, putovanja i gužva.</span></li></ul>
+            </article>
+          </li>
+          <li class="pf-step">
+            <span class="pf-num" aria-hidden="true">02</span>
+            <article class="pf-card">
+              <div class="pf-top"><span class="pf-kicker">Tvoj plan</span><span class="pf-when">Start saradnje</span></div>
+              <h3>Cilj na papiru, put na tvom boardu.</h3>
+              <p>Od prvog dana znaš <strong class="hl">šta gradimo u narednih 3 ili 6 meseci</strong> i kako podižemo opterećenje.</p>
+              <dl class="pf-board"><div><dt>Merljiv cilj</dt><dd>Prvi zgib + prvi polumaraton</dd></div><div><dt>Nedeljni ritam</dt><dd>Snaga i kondicija, po tvojoj nedelji</dd></div><div><dt>Kad zagusti</dt><dd>Plan B od 25-30 min da ritam ostane</dd></div></dl>
+            </article>
+          </li>
+          <li class="pf-step">
+            <span class="pf-num" aria-hidden="true">03</span>
+            <article class="pf-card">
+              <div class="pf-top"><span class="pf-kicker">Nedeljni ritam</span><span class="pf-when">Svaka nedelja</span></div>
+              <h3>Trening, hrana i suplementi kao jedan tim.</h3>
+              <p>Znaš šta jedeš oko treninga, kako da preživiš restoran i <strong class="hl">koji suplementi stvarno imaju smisla</strong>.</p>
+              <ul class="pf-list"><li><b>Snaga + kondicija</b><span>Jedno pojačava drugo i ne otimaju se za tvoju energiju.</span></li><li><b>Pravi obroci</b><span>Jednostavno i brzo, da ti kuhinja ne postane drugi posao.</span></li><li><b>Suplementi po nalazu</b><span>Ništa ti ne prodajemo i ne nasedamo na marketinške trikove. Samo ono što ima smisla i što je nauka dokazala.</span></li><li><b>Putovanja uključena</b><span>Hotelski trening i smernice čim kreneš.</span></li></ul>
+            </article>
+          </li>
+          <li class="pf-step">
+            <span class="pf-num" aria-hidden="true">04</span>
+            <article class="pf-card">
+              <div class="pf-top"><span class="pf-kicker">Stalno praćenje</span><span class="pf-when">Praćenje uživo</span></div>
+              <h3>Svake nedelje gledamo brojke i reagujemo odmah.</h3>
+              <p>Jednom nedeljno 5 minuta izveštaja u aplikaciji. Ako nešto iskoči, pišeš nam odmah. Poziv kad god zatreba, i <strong class="hl">držimo te odgovornom</strong> da napredak ne stane.</p>
+              <dl class="pf-board"><div><dt>Tvoj izveštaj</dt><dd>5 min u aplikaciji (san, energija, trening)</dd></div><div><dt>Naš odgovor</dt><dd>Konkretne korekcije od Natalije i Anđele</dd></div><div><dt>U toku nedelje</dt><dd>Direktna poruka za bol, put ili gužvu</dd></div><div><dt>Poziv</dt><dd>Kad god zatreba, i držimo te odgovornom</dd></div></dl>
+            </article>
+          </li>
+        </ol>
+        </div>
 
         <div class="fit-split" id="za-koga">
           <div class="fit-intro rv">
