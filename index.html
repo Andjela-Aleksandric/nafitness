@@ -6185,12 +6185,42 @@ background: #fbf7f3; color: #1f0d16;
 #vrh .screen-view { visibility: hidden; transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 0s linear 480ms; }
 #vrh .screen-view.active { visibility: visible; transition-delay: 0s; }
 #vrh .stage-phone-rig { will-change: transform; }
-.cinema-scroll-track { height: 340vh; }
-@media (max-width: 1023px) { .cinema-scroll-track { height: 300vh; } }
-@media (prefers-reduced-motion: reduce) { .cinema-scroll-track { height: auto; } }
+#vrh .cinema-scroll-track { height: auto; }
+#vrh .cinema-sticky { position: relative; top: auto; height: min(100vh, 860px); min-height: 700px; }
+#vrh .chap-btn { border-color: rgba(255,255,255,.18); color: #ebe0d9; }
+#vrh .chap-btn:hover { border-color: rgba(255,255,255,.4); }
+#vrh .chap-btn.active { background: #7dd3a0; border-color: #7dd3a0; color: #170910; }
+@media (max-width: 1023px) {
+#vrh .cinema-sticky { height: auto; min-height: 0; padding-bottom: 28px; }
+#vrh .cinema-chapters { display: flex; position: relative; left: auto; bottom: auto; justify-content: center; flex-wrap: wrap; padding: 4px 16px 0; }
+#vrh .chap-btn { padding: 11px 16px; font-size: .86rem; }
+}
 #vrh .tone-light .btn-accent { background: #5c1a33; border-color: #5c1a33; color: #fbf7f3; }
 #vrh .tone-light .btn-accent:hover { background: #742b48; border-color: #742b48; color: #fbf7f3; }
 #vrh .site-closing .closing-strip, #vrh .site-closing .closing-left { display: flex; justify-content: center; align-items: center; text-align: center; width: 100%; }
+@media (max-width: 1023px) {
+#vrh .cinema-grid { display: flex; flex-direction: column; height: auto; gap: 18px; padding-top: 8px; }
+#vrh .cinema-chapters { order: 0; }
+#vrh .story-panels { order: 1; }
+#vrh .stage-phone-layer { order: 2; height: 450px; flex: none; }
+}
+@media (max-width: 1023px) {
+#vrh .stage-phone-layer { height: 410px; place-items: start center; overflow: visible; }
+#vrh .stage-phone-rig { transform-origin: 50% 0; }
+#vrh .cinema-stage { overflow: hidden; }
+}
+#vrh .tone-light .p-board-card { background: #fbf7f3; border: 1px solid rgba(63,15,35,.12); }
+#vrh .tone-light .p-board-row { border-color: rgba(63,15,35,.1); }
+#vrh .tone-light .p-board-row span { color: #5e4a54; }
+#vrh .tone-light .p-board-row strong { color: #1f0d16; }
+:root { --mint: #7dd3a0; }
+#vrh .hero-turn-front .ht-dot, #vrh .ht-rows .ht-dot { background: var(--mint); box-shadow: 0 0 10px rgba(125,211,160,.45); }
+#vrh .hero-turn-back .ht-dot { background: var(--accent-light-ink); box-shadow: none; }
+#vrh .dark-sec .hpc-kicker { color: var(--mint); }
+#vrh .pa-tag { color: var(--mint); }
+#vrh .fit-list.yes li::before { color: var(--mint); }
+#vrh .fit-yes .fit-badge { background: var(--mint); border-color: var(--mint); color: #170910; }
+#vrh .plan-card.selected .plan-dot { border-color: var(--mint); background: var(--mint); }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -7936,8 +7966,10 @@ through its steps one by one (Sistem 180 pillars and process).
 Falls back to plain clicks when the block is taller than the screen
 or the visitor prefers reduced motion.
 ------------------------------------------------------------------------ */
+var NO_SCROLL_LOCK = true;
 function scrollySteps(el, count, onIndex) {
-if (!el || count < 2 || reducedMotion) return;
+/* Scroll no longer drives the steps: the user taps through them, scrolling stays free */
+if (!el || count < 2 || reducedMotion || NO_SCROLL_LOCK) return;
 var track = document.createElement("div");
 track.className = "scrolly-track";
 el.parentNode.insertBefore(track, el);
@@ -8969,7 +9001,7 @@ weekPhoneEl.style.transform =
 }
 }
 function updateCinemaTarget(immediate) {
-if (!track || !rig || reducedMotion) return;
+if (!track || !rig || reducedMotion || NO_SCROLL_LOCK) return;
 var isMobile = window.innerWidth < 1024;
 updateWeekPhoneScrollTilt();
 var rect = track.getBoundingClientRect();
@@ -9002,22 +9034,28 @@ callouts.classList.toggle("active", !isMobile && p > 0.06 && p < 0.24);
 }
 }
 var CHAPTER_TARGETS = [0.16, 0.42, 0.67, 0.91];
+/* The user picks the app screen with a tap; the phone glides to that pose */
+function poseForChapter(i, immediate) {
+if (!rig || reducedMotion) return;
+var isMobile = window.innerWidth < 1024;
+tgtPose = sampleKeyframes(CHAPTER_TARGETS[i], isMobile);
+if (immediate) {
+curPose = { px: tgtPose.px, py: tgtPose.py, rx: tgtPose.rx, ry: tgtPose.ry, rz: tgtPose.rz, sc: tgtPose.sc };
+applyPose(curPose);
+} else if (!springRunning) {
+springRunning = true;
+requestAnimationFrame(stepSpring);
+}
+if (callouts) callouts.classList.toggle("active", !isMobile && i === 0);
+}
 chapBtns.forEach(function (btn, i) {
 btn.addEventListener("click", function () {
-if (!track || reducedMotion) {
 setScene(i);
-return;
-}
-var isMobile = window.innerWidth < 1024;
-var stickyOffset = isMobile ? 64 : 0;
-var top = track.getBoundingClientRect().top + window.scrollY - stickyOffset;
-var scrollable = Math.max(1, track.offsetHeight - ((isMobile ? stableH : window.innerHeight) - stickyOffset));
-window.scrollTo({
-top: top + scrollable * CHAPTER_TARGETS[i],
-behavior: "smooth",
+poseForChapter(i, false);
 });
 });
-});
+poseForChapter(0, true);
+window.addEventListener("resize", function () { poseForChapter(currentScene || 0, true); });
 /* Interactive Set Checkboxes inside WorkoutLogger */
 var restReadout = $("#wl-rest-time");
 var restSeconds = 105;

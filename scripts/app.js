@@ -47,8 +47,10 @@ document.documentElement.classList.add("js");
      Falls back to plain clicks when the block is taller than the screen
      or the visitor prefers reduced motion.
      ------------------------------------------------------------------------ */
+  var NO_SCROLL_LOCK = true;
   function scrollySteps(el, count, onIndex) {
-    if (!el || count < 2 || reducedMotion) return;
+    /* Scroll no longer drives the steps: the user taps through them, scrolling stays free */
+    if (!el || count < 2 || reducedMotion || NO_SCROLL_LOCK) return;
     var track = document.createElement("div");
     track.className = "scrolly-track";
     el.parentNode.insertBefore(track, el);
@@ -1157,7 +1159,7 @@ document.documentElement.classList.add("js");
   }
 
   function updateCinemaTarget(immediate) {
-    if (!track || !rig || reducedMotion) return;
+    if (!track || !rig || reducedMotion || NO_SCROLL_LOCK) return;
     var isMobile = window.innerWidth < 1024;
     updateWeekPhoneScrollTilt();
 
@@ -1195,22 +1197,28 @@ document.documentElement.classList.add("js");
   }
 
   var CHAPTER_TARGETS = [0.16, 0.42, 0.67, 0.91];
+  /* The user picks the app screen with a tap; the phone glides to that pose */
+  function poseForChapter(i, immediate) {
+    if (!rig || reducedMotion) return;
+    var isMobile = window.innerWidth < 1024;
+    tgtPose = sampleKeyframes(CHAPTER_TARGETS[i], isMobile);
+    if (immediate) {
+      curPose = { px: tgtPose.px, py: tgtPose.py, rx: tgtPose.rx, ry: tgtPose.ry, rz: tgtPose.rz, sc: tgtPose.sc };
+      applyPose(curPose);
+    } else if (!springRunning) {
+      springRunning = true;
+      requestAnimationFrame(stepSpring);
+    }
+    if (callouts) callouts.classList.toggle("active", !isMobile && i === 0);
+  }
   chapBtns.forEach(function (btn, i) {
     btn.addEventListener("click", function () {
-      if (!track || reducedMotion) {
-        setScene(i);
-        return;
-      }
-      var isMobile = window.innerWidth < 1024;
-      var stickyOffset = isMobile ? 64 : 0;
-      var top = track.getBoundingClientRect().top + window.scrollY - stickyOffset;
-      var scrollable = Math.max(1, track.offsetHeight - ((isMobile ? stableH : window.innerHeight) - stickyOffset));
-      window.scrollTo({
-        top: top + scrollable * CHAPTER_TARGETS[i],
-        behavior: "smooth",
-      });
+      setScene(i);
+      poseForChapter(i, false);
     });
   });
+  poseForChapter(0, true);
+  window.addEventListener("resize", function () { poseForChapter(currentScene || 0, true); });
 
   /* Interactive Set Checkboxes inside WorkoutLogger */
   var restReadout = $("#wl-rest-time");
