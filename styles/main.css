@@ -7310,3 +7310,104 @@ strong.hl {
     aspect-ratio: 5 / 4;
   }
 }
+/* ===== Tone balance (Dec 13): light sections with one dark accent per page ===== */
+#vrh .tone-light {
+  --bg: #fbf7f3; --surface: #ffffff; --subtle: #f6efe8; --hover: #f1e7df;
+  --ink: #1f0d16; --ink-2: #3a2530; --muted: #5e4a54; --faint: #7d6d75;
+  --line: rgba(63, 15, 35, 0.12); --line-strong: rgba(63, 15, 35, 0.26);
+  --accent: #5c1a33; --accent-hover: #742b48; --accent-soft: rgba(92, 26, 51, 0.08);
+  background: #fbf7f3; color: #1f0d16;
+}
+#vrh .tone-light.tone-sand { background: #f5eee7; --bg: #f5eee7; }
+#vrh .tone-light .iphone-screen, #vrh .tone-light .iphone {
+  --bg: #170910; --surface: #1f0c16; --subtle: #29121d; --hover: #331a26;
+  --ink: #f8f1ec; --ink-2: #ebe0d9; --muted: #c6b4bb; --faint: #9a8791;
+  --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.28);
+  --accent: #edded4; --accent-soft: rgba(237,222,212,.14);
+}
+#vrh .tone-light :is(h1, h2, h3) em, #vrh .tone-light .kicker { color: #5c1a33; }
+#vrh .tone-light strong.hl { color: #1f0d16; }
+#vrh .tone-light :is(.lead, .about-hero-note, p) { color: var(--l-muted); }
+#vrh .tone-light :is(h1, h2, h3, summary, .about-promise) { color: #1f0d16; }
+/* Process */
+#vrh .tone-light .p-step-btn { background: #fff; border-color: var(--line); color: var(--ink); }
+#vrh .tone-light .p-step-btn:hover { background: #fff; border-color: rgba(92,26,51,.3); }
+#vrh .tone-light .p-step-btn.active { background: #fff; border-color: #5c1a33; box-shadow: 0 22px 44px -30px rgba(92,26,51,.45); }
+#vrh .tone-light .p-step-dot { background: rgba(92,26,51,.14); border-color: rgba(92,26,51,.3); }
+#vrh .tone-light .p-step-btn.active .p-step-dot, #vrh .tone-light .p-step-btn:hover .p-step-dot { background: #5c1a33; border-color: #5c1a33; box-shadow: none; }
+#vrh .tone-light .p-step-meta strong { color: #1f0d16; }
+#vrh .tone-light .p-step-meta span, #vrh .tone-light .p-step-arrow { color: var(--l-muted); }
+#vrh .tone-light .process-stage { background: #fff; border-color: var(--line); box-shadow: 0 30px 60px -44px rgba(63,15,35,.35); }
+#vrh .tone-light .process-stage::before { display: none; }
+#vrh .tone-light .process-stage :is(h3, strong) { color: #1f0d16; }
+#vrh .tone-light .p-artifact-card { background: #fbf7f3; border-color: var(--line); }
+#vrh .tone-light .p-artifact-card :is(strong, b) { color: #1f0d16; }
+#vrh .tone-light .p-ctrl-btn { color: #1f0d16; border-color: var(--line-strong); background: transparent; }
+#vrh .tone-light .p-ctrl-btn:hover { border-color: #5c1a33; }
+#vrh .tone-light .p-dot { background: rgba(92,26,51,.2); }
+#vrh .tone-light .p-dot.active, #vrh .tone-light .p-dot[aria-current="true"] { background: #5c1a33; }
+/* Fit: one dark accent card */
+#vrh .tone-light .fit-split { border-color: transparent; }
+#vrh .tone-light .fit-yes { background: #1f0c16; border-color: rgba(214,165,133,.45); color: #f8f1ec; }
+#vrh .tone-light .fit-yes :is(p, li, span, strong) { color: #ebe0d9; }
+#vrh .tone-light .fit-yes .fit-badge { color: #1f0c16; }
+#vrh .tone-light .fit-no { background: #fff; border-color: var(--line); }
+#vrh .tone-light .fit-no:hover { background: #fff; border-color: var(--line-strong); }
+#vrh .tone-light .fit-no :is(li, p) { color: var(--l-muted); }
+#vrh .tone-light .fit-no .fit-badge { color: #5e4a54; border-color: var(--line-strong); }
+/* App week facts */
+#vrh .tone-light .week-facts { border-color: var(--line); }
+#vrh .tone-light .week-facts div { background: #fff; border-color: var(--line); }
+#vrh .tone-light .week-facts strong { color: #1f0d16; }
+#vrh .tone-light .week-facts span { color: var(--l-muted); }
+/* O nama */
+#vrh .tone-light.about-dark .duo-card { background: #fff; border-color: var(--line); color: #1f0d16; }
+#vrh .tone-light.about-dark .duo-card:hover { border-color: rgba(92,26,51,.3); box-shadow: 0 30px 60px -40px rgba(63,15,35,.35); }
+#vrh .tone-light .duo-card :is(h3, strong) { color: #1f0d16; }
+#vrh .tone-light .duo-role { color: #5c1a33; }
+#vrh .tone-light :is(.duo-bio, .duo-card li) { color: var(--l-muted); }
+#vrh .tone-light.about-dark .duo-live-bar { background: #fff; border-color: var(--line); }
+#vrh .tone-light.about-dark :is(.duo-live-kicker, .duo-live-kicker strong) { color: #1f0d16; }
+#vrh .tone-light.about-dark .angle-btn { border-color: var(--line-strong); color: #3a2530; }
+#vrh .tone-light.about-dark .angle-btn:hover { border-color: #5c1a33; }
+#vrh .tone-light.about-dark .angle-btn.active { background: #5c1a33; border-color: #5c1a33; color: #fbf7f3; }
+#vrh .tone-light .duo-live-cell { background: #fbf7f3; border-color: var(--line); }
+#vrh .tone-light .duo-live-cell p { color: #3a2530; }
+#vrh .tone-light .duo-cell-label { color: #5c1a33; }
+#vrh .tone-light .about-film { box-shadow: 0 40px 80px -50px rgba(23,9,16,.55); }
+/* Bridge + FAQ */
+#vrh .tone-light .btn-dark-ghost { color: #1f0d16; border-color: var(--line-strong); background: transparent; }
+#vrh .tone-light .btn-dark-ghost:hover { border-color: #5c1a33; }
+#vrh .tone-light .faq-wrap { border-color: var(--line); }
+#vrh .tone-light details { border-color: var(--line); }
+#vrh .tone-light .faq-plus { color: #5c1a33; border-color: var(--line-strong); }
+#vrh .tone-light details p { color: var(--l-muted); }
+/* Footer: logo only */
+#vrh .site-closing .closing-strip { justify-content: center; border-top: 1px solid rgba(63,15,35,.1); }
+#vrh .site-closing .closing-left { justify-content: center; align-items: center; }
+/* Phone films: vertical 4:5 cut */
+@media (max-width: 700px) {
+  #vrh .film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/film-poster-m.jpg"); }
+  #vrh .about-film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/o-nama-poster-m.jpg"); }
+  #vrh .film-video, #vrh .about-film-video { object-fit: cover; width: 100%; height: 100%; }
+}
+@media (min-width: 701px) {
+  #vrh .film { aspect-ratio: 1920 / 816; }
+  #vrh .about-film { aspect-ratio: 5 / 4; }
+}
+/* O nama: the third field stays white and stands out with a burgundy line */
+#vrh .tone-light.about-dark .duo-live-outcome { background: #ffffff; border: 1px solid #5c1a33; color: #1f0d16; }
+#vrh .tone-light.about-dark .duo-live-outcome :is(p, strong) { color: #1f0d16; }
+#vrh .tone-light.about-dark .duo-live-outcome .duo-cell-label { color: #5c1a33; }
+#vrh .tone-light.about-dark .duo-live-cell:not(.duo-live-outcome) { background: #f5eee7; border-color: transparent; }
+/* Smoother app stage: hidden screens are not painted, the phone moves on its own layer */
+#vrh .screen-view { visibility: hidden; transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 0s linear 480ms; }
+#vrh .screen-view.active { visibility: visible; transition-delay: 0s; }
+#vrh .stage-phone-rig { will-change: transform; }
+/* Shorter pinned app stage: less "stuck" scrolling */
+.cinema-scroll-track { height: 340vh; }
+@media (max-width: 1023px) { .cinema-scroll-track { height: 300vh; } }
+@media (prefers-reduced-motion: reduce) { .cinema-scroll-track { height: auto; } }
+#vrh .tone-light .btn-accent { background: #5c1a33; border-color: #5c1a33; color: #fbf7f3; }
+#vrh .tone-light .btn-accent:hover { background: #742b48; border-color: #742b48; color: #fbf7f3; }
+#vrh .site-closing .closing-strip, #vrh .site-closing .closing-left { display: flex; justify-content: center; align-items: center; text-align: center; width: 100%; }

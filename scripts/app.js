@@ -70,7 +70,7 @@ document.documentElement.classList.add("js");
       if (!h) return;
       var navH = 84;
       if (h > vh - navH - 16) return;
-      var stepLen = Math.max(260, Math.round(vh * 0.6));
+      var stepLen = Math.max(220, Math.round(vh * 0.45));
       track.style.height = h + (count - 1) * stepLen + "px";
       el.style.top = Math.max(navH, Math.round((vh - h) / 2 + navH / 3)) + "px";
       track.classList.add("is-on");
@@ -913,16 +913,16 @@ document.documentElement.classList.add("js");
 
   function updateChrome() {
     var doc = document.documentElement;
+    /* All reads first, then writes, so scrolling never forces an extra layout */
     var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-    if (prog) {
-      prog.style.transform = "scaleX(" + clamp(window.scrollY / maxScroll, 0, 1) + ")";
-    }
-
     var navProbeY = 37;
     var onDark = darkSections.some(function (sec) {
       var r = sec.getBoundingClientRect();
       return r.height > 0 && r.top <= navProbeY && r.bottom >= navProbeY;
     });
+    if (prog) {
+      prog.style.transform = "scaleX(" + clamp(window.scrollY / maxScroll, 0, 1) + ")";
+    }
     if (nav) nav.classList.toggle("on-dark", onDark);
     if (prog) prog.classList.toggle("on-dark", onDark);
   }
@@ -1110,12 +1110,13 @@ document.documentElement.classList.add("js");
 
   function applyPose(pose) {
     if (!rig) return;
-    rig.style.setProperty("--px", pose.px.toFixed(2) + "px");
-    rig.style.setProperty("--py", pose.py.toFixed(2) + "px");
-    rig.style.setProperty("--rx", pose.rx.toFixed(2) + "deg");
-    rig.style.setProperty("--ry", pose.ry.toFixed(2) + "deg");
-    rig.style.setProperty("--rz", pose.rz.toFixed(2) + "deg");
-    rig.style.setProperty("--sc", pose.sc.toFixed(4));
+    /* Direct transform: custom properties would restyle the whole phone every frame */
+    rig.style.transform =
+      "translate3d(" + pose.px.toFixed(2) + "px," + pose.py.toFixed(2) + "px,0)" +
+      " rotateX(" + pose.rx.toFixed(2) + "deg)" +
+      " rotateY(" + pose.ry.toFixed(2) + "deg)" +
+      " rotateZ(" + pose.rz.toFixed(2) + "deg)" +
+      " scale(" + pose.sc.toFixed(4) + ")";
   }
 
   function stepSpring() {
@@ -1256,8 +1257,8 @@ document.documentElement.classList.add("js");
     rafPending = true;
     requestAnimationFrame(function () {
       rafPending = false;
-      updateChrome();
       updateCinemaTarget(false);
+      updateChrome();
     });
   }
 
@@ -1279,6 +1280,30 @@ document.documentElement.classList.add("js");
     pushHistory: false,
     scrollToId: window.location.hash === "#kako" ? "#kako" : "",
   });
+
+  /* Phone posters + O nama film plays only while visible */
+  var phoneMq = window.matchMedia ? window.matchMedia("(max-width: 700px)") : null;
+  $$("video[data-poster-m]").forEach(function (v) {
+    if (phoneMq && phoneMq.matches) v.setAttribute("poster", v.getAttribute("data-poster-m"));
+  });
+  var aboutFilm = $(".about-film-video");
+  if (aboutFilm) {
+    aboutFilm.removeAttribute("autoplay");
+    var aboutReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window && !aboutReduced) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            aboutFilm.preload = "auto";
+            var pr = aboutFilm.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          } else if (!aboutFilm.paused) {
+            aboutFilm.pause();
+          }
+        });
+      }, { threshold: 0.3 }).observe(aboutFilm);
+    }
+  }
 
   /* ------------------------------------------------------------------------
      9. Hero VSL Player

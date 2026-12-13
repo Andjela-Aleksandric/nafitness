@@ -6101,6 +6101,96 @@ grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 aspect-ratio: 5 / 4;
 }
 }
+#vrh .tone-light {
+--bg: #fbf7f3; --surface: #ffffff; --subtle: #f6efe8; --hover: #f1e7df;
+--ink: #1f0d16; --ink-2: #3a2530; --muted: #5e4a54; --faint: #7d6d75;
+--line: rgba(63, 15, 35, 0.12); --line-strong: rgba(63, 15, 35, 0.26);
+--accent: #5c1a33; --accent-hover: #742b48; --accent-soft: rgba(92, 26, 51, 0.08);
+background: #fbf7f3; color: #1f0d16;
+}
+#vrh .tone-light.tone-sand { background: #f5eee7; --bg: #f5eee7; }
+#vrh .tone-light .iphone-screen, #vrh .tone-light .iphone {
+--bg: #170910; --surface: #1f0c16; --subtle: #29121d; --hover: #331a26;
+--ink: #f8f1ec; --ink-2: #ebe0d9; --muted: #c6b4bb; --faint: #9a8791;
+--line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.28);
+--accent: #edded4; --accent-soft: rgba(237,222,212,.14);
+}
+#vrh .tone-light :is(h1, h2, h3) em, #vrh .tone-light .kicker { color: #5c1a33; }
+#vrh .tone-light strong.hl { color: #1f0d16; }
+#vrh .tone-light :is(.lead, .about-hero-note, p) { color: var(--l-muted); }
+#vrh .tone-light :is(h1, h2, h3, summary, .about-promise) { color: #1f0d16; }
+#vrh .tone-light .p-step-btn { background: #fff; border-color: var(--line); color: var(--ink); }
+#vrh .tone-light .p-step-btn:hover { background: #fff; border-color: rgba(92,26,51,.3); }
+#vrh .tone-light .p-step-btn.active { background: #fff; border-color: #5c1a33; box-shadow: 0 22px 44px -30px rgba(92,26,51,.45); }
+#vrh .tone-light .p-step-dot { background: rgba(92,26,51,.14); border-color: rgba(92,26,51,.3); }
+#vrh .tone-light .p-step-btn.active .p-step-dot, #vrh .tone-light .p-step-btn:hover .p-step-dot { background: #5c1a33; border-color: #5c1a33; box-shadow: none; }
+#vrh .tone-light .p-step-meta strong { color: #1f0d16; }
+#vrh .tone-light .p-step-meta span, #vrh .tone-light .p-step-arrow { color: var(--l-muted); }
+#vrh .tone-light .process-stage { background: #fff; border-color: var(--line); box-shadow: 0 30px 60px -44px rgba(63,15,35,.35); }
+#vrh .tone-light .process-stage::before { display: none; }
+#vrh .tone-light .process-stage :is(h3, strong) { color: #1f0d16; }
+#vrh .tone-light .p-artifact-card { background: #fbf7f3; border-color: var(--line); }
+#vrh .tone-light .p-artifact-card :is(strong, b) { color: #1f0d16; }
+#vrh .tone-light .p-ctrl-btn { color: #1f0d16; border-color: var(--line-strong); background: transparent; }
+#vrh .tone-light .p-ctrl-btn:hover { border-color: #5c1a33; }
+#vrh .tone-light .p-dot { background: rgba(92,26,51,.2); }
+#vrh .tone-light .p-dot.active, #vrh .tone-light .p-dot[aria-current="true"] { background: #5c1a33; }
+#vrh .tone-light .fit-split { border-color: transparent; }
+#vrh .tone-light .fit-yes { background: #1f0c16; border-color: rgba(214,165,133,.45); color: #f8f1ec; }
+#vrh .tone-light .fit-yes :is(p, li, span, strong) { color: #ebe0d9; }
+#vrh .tone-light .fit-yes .fit-badge { color: #1f0c16; }
+#vrh .tone-light .fit-no { background: #fff; border-color: var(--line); }
+#vrh .tone-light .fit-no:hover { background: #fff; border-color: var(--line-strong); }
+#vrh .tone-light .fit-no :is(li, p) { color: var(--l-muted); }
+#vrh .tone-light .fit-no .fit-badge { color: #5e4a54; border-color: var(--line-strong); }
+#vrh .tone-light .week-facts { border-color: var(--line); }
+#vrh .tone-light .week-facts div { background: #fff; border-color: var(--line); }
+#vrh .tone-light .week-facts strong { color: #1f0d16; }
+#vrh .tone-light .week-facts span { color: var(--l-muted); }
+#vrh .tone-light.about-dark .duo-card { background: #fff; border-color: var(--line); color: #1f0d16; }
+#vrh .tone-light.about-dark .duo-card:hover { border-color: rgba(92,26,51,.3); box-shadow: 0 30px 60px -40px rgba(63,15,35,.35); }
+#vrh .tone-light .duo-card :is(h3, strong) { color: #1f0d16; }
+#vrh .tone-light .duo-role { color: #5c1a33; }
+#vrh .tone-light :is(.duo-bio, .duo-card li) { color: var(--l-muted); }
+#vrh .tone-light.about-dark .duo-live-bar { background: #fff; border-color: var(--line); }
+#vrh .tone-light.about-dark :is(.duo-live-kicker, .duo-live-kicker strong) { color: #1f0d16; }
+#vrh .tone-light.about-dark .angle-btn { border-color: var(--line-strong); color: #3a2530; }
+#vrh .tone-light.about-dark .angle-btn:hover { border-color: #5c1a33; }
+#vrh .tone-light.about-dark .angle-btn.active { background: #5c1a33; border-color: #5c1a33; color: #fbf7f3; }
+#vrh .tone-light .duo-live-cell { background: #fbf7f3; border-color: var(--line); }
+#vrh .tone-light .duo-live-cell p { color: #3a2530; }
+#vrh .tone-light .duo-cell-label { color: #5c1a33; }
+#vrh .tone-light .about-film { box-shadow: 0 40px 80px -50px rgba(23,9,16,.55); }
+#vrh .tone-light .btn-dark-ghost { color: #1f0d16; border-color: var(--line-strong); background: transparent; }
+#vrh .tone-light .btn-dark-ghost:hover { border-color: #5c1a33; }
+#vrh .tone-light .faq-wrap { border-color: var(--line); }
+#vrh .tone-light details { border-color: var(--line); }
+#vrh .tone-light .faq-plus { color: #5c1a33; border-color: var(--line-strong); }
+#vrh .tone-light details p { color: var(--l-muted); }
+#vrh .site-closing .closing-strip { justify-content: center; border-top: 1px solid rgba(63,15,35,.1); }
+#vrh .site-closing .closing-left { justify-content: center; align-items: center; }
+@media (max-width: 700px) {
+#vrh .film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/film-poster-m.jpg"); }
+#vrh .about-film { aspect-ratio: 4 / 5; background-image: url("./public/assets/img/o-nama-poster-m.jpg"); }
+#vrh .film-video, #vrh .about-film-video { object-fit: cover; width: 100%; height: 100%; }
+}
+@media (min-width: 701px) {
+#vrh .film { aspect-ratio: 1920 / 816; }
+#vrh .about-film { aspect-ratio: 5 / 4; }
+}
+#vrh .tone-light.about-dark .duo-live-outcome { background: #ffffff; border: 1px solid #5c1a33; color: #1f0d16; }
+#vrh .tone-light.about-dark .duo-live-outcome :is(p, strong) { color: #1f0d16; }
+#vrh .tone-light.about-dark .duo-live-outcome .duo-cell-label { color: #5c1a33; }
+#vrh .tone-light.about-dark .duo-live-cell:not(.duo-live-outcome) { background: #f5eee7; border-color: transparent; }
+#vrh .screen-view { visibility: hidden; transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 0s linear 480ms; }
+#vrh .screen-view.active { visibility: visible; transition-delay: 0s; }
+#vrh .stage-phone-rig { will-change: transform; }
+.cinema-scroll-track { height: 340vh; }
+@media (max-width: 1023px) { .cinema-scroll-track { height: 300vh; } }
+@media (prefers-reduced-motion: reduce) { .cinema-scroll-track { height: auto; } }
+#vrh .tone-light .btn-accent { background: #5c1a33; border-color: #5c1a33; color: #fbf7f3; }
+#vrh .tone-light .btn-accent:hover { background: #742b48; border-color: #742b48; color: #fbf7f3; }
+#vrh .site-closing .closing-strip, #vrh .site-closing .closing-left { display: flex; justify-content: center; align-items: center; text-align: center; width: 100%; }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -6342,9 +6432,9 @@ aspect-ratio: 5 / 4;
           </div>
           <figure class="film" id="vsl">
             <video class="film-video" id="film-video" muted loop playsinline preload="metadata"
-              poster="./public/assets/img/film-poster.jpg"
+              poster="./public/assets/img/film-poster.jpg" data-poster-m="./public/assets/img/film-poster-m.jpg"
               aria-label="Natalija i Anđela na treningu i trčanju">
-              <source src="./public/assets/video/sistem180-film.mp4" type="video/mp4">
+              <source src="./public/assets/video/sistem180-film-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="./public/assets/video/sistem180-film.mp4" type="video/mp4">
             </video>
             <button class="film-toggle" id="film-toggle" type="button" aria-label="Pauziraj video">
               <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
@@ -6711,7 +6801,7 @@ aspect-ratio: 5 / 4;
     </section>
 
     <!-- DARK PROCESS CONSOLE + TIMELINE + ZA KOGA JE -->
-    <section class="sec dark-sec sec-sheet" id="kako">
+    <section class="sec light-sec tone-light tone-sand sec-sheet" id="kako">
       <div class="wrap">
         <div class="sec-head rv">
           <span class="kicker">Kako radimo</span>
@@ -6946,7 +7036,7 @@ aspect-ratio: 5 / 4;
       </div>
     </section>
 
-    <section class="sec dark-sec sec-sheet" id="aplikacija">
+    <section class="sec light-sec tone-light tone-sand sec-sheet" id="aplikacija">
       <div class="wrap">
         <div class="week-intro-grid">
           <div class="week-intro-copy rv">
@@ -7461,7 +7551,7 @@ aspect-ratio: 5 / 4;
        Light Multi-Photo Editorial Spreads + Live 2-Angle Bar -> Dark Bridge
        ====================================================================== -->
   <div class="site-page" data-page="o-nama" hidden>
-    <section class="sec dark-sec page-lead-sec about-dark" id="o-nama">
+    <section class="sec light-sec tone-light page-lead-sec about-dark" id="o-nama">
       <div class="wrap">
         <div class="about-hero">
           <div class="about-hero-copy rv">
@@ -7475,10 +7565,10 @@ aspect-ratio: 5 / 4;
             </p>
           </div>
           <figure class="about-hero-photo about-film rv" style="--rv-d:90ms">
-            <video class="about-film-video" muted loop playsinline autoplay preload="metadata"
-              poster="./public/assets/img/o-nama-poster.jpg"
+            <video class="about-film-video" muted loop playsinline preload="metadata"
+              poster="./public/assets/img/o-nama-poster.jpg" data-poster-m="./public/assets/img/o-nama-poster-m.jpg"
               aria-label="Natalija i Anđela: sled, farmers walk, zgib, sklekovi i trčanje">
-              <source src="./public/assets/video/o-nama-film.mp4" type="video/mp4">
+              <source src="./public/assets/video/o-nama-film-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="./public/assets/video/o-nama-film.mp4" type="video/mp4">
             </video>
           </figure>
         </div>
@@ -7556,7 +7646,7 @@ aspect-ratio: 5 / 4;
       </div>
     </section>
 
-    <section class="page-bridge page-bridge-dark dark-sec sec-sheet">
+    <section class="page-bridge page-bridge-dark light-sec tone-light tone-sand sec-sheet">
       <div class="wrap page-bridge-inner rv">
         <div>
           <span class="kicker">Sledeća stranica</span>
@@ -7590,7 +7680,7 @@ aspect-ratio: 5 / 4;
       </div>
     </section>
 
-    <section class="sec dark-sec sec-sheet" id="pitanja">
+    <section class="sec light-sec tone-light tone-sand sec-sheet" id="pitanja">
       <div class="wrap">
         <div class="faq-wrap rv">
           <details class="faq-item">
@@ -7704,14 +7794,6 @@ aspect-ratio: 5 / 4;
             <svg class="brand-180" viewBox="14 18 300 104" aria-hidden="true"><path pathLength="1000" d="M 24 106 C 64 104, 96 68, 128 34 C 131 31, 132 34, 129 44 C 120 74, 112 96, 114 105 C 116 112, 125 109, 138 96 C 158 76, 186 58, 186 43 C 186 31, 174 26, 162 29 C 149 32, 145 44, 152 55 C 160 68, 190 80, 192 97 C 194 111, 180 118, 166 116 C 152 114, 146 102, 154 90 C 164 75, 192 54, 218 39 C 246 23, 294 28, 304 66 C 312 98, 286 118, 254 115 C 228 112, 214 94, 214 72"/></svg>
             <span>NA FITNESS</span>
           </a>
-          <span>© 2026 NA Fitness · Sa pažnjom kreirale Natalija i Anđela, za žene koje treniraju da bi trajale.</span>
-        </div>
-        <div class="closing-links">
-          <a href="#program" data-route="program">Sistem 180</a>
-          <a href="#aplikacija" data-route="aplikacija">Aplikacija</a>
-          <a href="#o-nama" data-route="o-nama">O nama</a>
-          <a href="#pitanja" data-route="pitanja">Pitanja</a>
-          <a href="https://instagram.com/nafitness.rs" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
     </div>
@@ -7876,7 +7958,7 @@ measuredVh = vh;
 if (!h) return;
 var navH = 84;
 if (h > vh - navH - 16) return;
-var stepLen = Math.max(260, Math.round(vh * 0.6));
+var stepLen = Math.max(220, Math.round(vh * 0.45));
 track.style.height = h + (count - 1) * stepLen + "px";
 el.style.top = Math.max(navH, Math.round((vh - h) / 2 + navH / 3)) + "px";
 track.classList.add("is-on");
@@ -8659,15 +8741,16 @@ window.addEventListener("popstate", syncPageFromUrl);
 window.addEventListener("hashchange", syncPageFromUrl);
 function updateChrome() {
 var doc = document.documentElement;
+/* All reads first, then writes, so scrolling never forces an extra layout */
 var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-if (prog) {
-prog.style.transform = "scaleX(" + clamp(window.scrollY / maxScroll, 0, 1) + ")";
-}
 var navProbeY = 37;
 var onDark = darkSections.some(function (sec) {
 var r = sec.getBoundingClientRect();
 return r.height > 0 && r.top <= navProbeY && r.bottom >= navProbeY;
 });
+if (prog) {
+prog.style.transform = "scaleX(" + clamp(window.scrollY / maxScroll, 0, 1) + ")";
+}
 if (nav) nav.classList.toggle("on-dark", onDark);
 if (prog) prog.classList.toggle("on-dark", onDark);
 }
@@ -8842,12 +8925,13 @@ sc: last.sc * baseScale,
 }
 function applyPose(pose) {
 if (!rig) return;
-rig.style.setProperty("--px", pose.px.toFixed(2) + "px");
-rig.style.setProperty("--py", pose.py.toFixed(2) + "px");
-rig.style.setProperty("--rx", pose.rx.toFixed(2) + "deg");
-rig.style.setProperty("--ry", pose.ry.toFixed(2) + "deg");
-rig.style.setProperty("--rz", pose.rz.toFixed(2) + "deg");
-rig.style.setProperty("--sc", pose.sc.toFixed(4));
+/* Direct transform: custom properties would restyle the whole phone every frame */
+rig.style.transform =
+"translate3d(" + pose.px.toFixed(2) + "px," + pose.py.toFixed(2) + "px,0)" +
+" rotateX(" + pose.rx.toFixed(2) + "deg)" +
+" rotateY(" + pose.ry.toFixed(2) + "deg)" +
+" rotateZ(" + pose.rz.toFixed(2) + "deg)" +
+" scale(" + pose.sc.toFixed(4) + ")";
 }
 function stepSpring() {
 var ease = 0.16;
@@ -8974,8 +9058,8 @@ if (rafPending) return;
 rafPending = true;
 requestAnimationFrame(function () {
 rafPending = false;
-updateChrome();
 updateCinemaTarget(false);
+updateChrome();
 });
 }
 window.addEventListener("scroll", onScroll, { passive: true });
@@ -8995,6 +9079,29 @@ activatePage(resolvePageFromLocation(), {
 pushHistory: false,
 scrollToId: window.location.hash === "#kako" ? "#kako" : "",
 });
+/* Phone posters + O nama film plays only while visible */
+var phoneMq = window.matchMedia ? window.matchMedia("(max-width: 700px)") : null;
+$$("video[data-poster-m]").forEach(function (v) {
+if (phoneMq && phoneMq.matches) v.setAttribute("poster", v.getAttribute("data-poster-m"));
+});
+var aboutFilm = $(".about-film-video");
+if (aboutFilm) {
+aboutFilm.removeAttribute("autoplay");
+var aboutReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("IntersectionObserver" in window && !aboutReduced) {
+new IntersectionObserver(function (entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting) {
+aboutFilm.preload = "auto";
+var pr = aboutFilm.play();
+if (pr && pr.catch) pr.catch(function () {});
+} else if (!aboutFilm.paused) {
+aboutFilm.pause();
+}
+});
+}, { threshold: 0.3 }).observe(aboutFilm);
+}
+}
 /* ------------------------------------------------------------------------
 9. Hero VSL Player
 ------------------------------------------------------------------------ */
