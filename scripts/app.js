@@ -1159,7 +1159,7 @@ document.documentElement.classList.add("js");
   }
 
   function updateCinemaTarget(immediate) {
-    if (!track || !rig || reducedMotion || NO_SCROLL_LOCK) return;
+    if (!track || !rig || reducedMotion) return;
     var isMobile = window.innerWidth < 1024;
     updateWeekPhoneScrollTilt();
 
@@ -1197,28 +1197,22 @@ document.documentElement.classList.add("js");
   }
 
   var CHAPTER_TARGETS = [0.16, 0.42, 0.67, 0.91];
-  /* The user picks the app screen with a tap; the phone glides to that pose */
-  function poseForChapter(i, immediate) {
-    if (!rig || reducedMotion) return;
-    var isMobile = window.innerWidth < 1024;
-    tgtPose = sampleKeyframes(CHAPTER_TARGETS[i], isMobile);
-    if (immediate) {
-      curPose = { px: tgtPose.px, py: tgtPose.py, rx: tgtPose.rx, ry: tgtPose.ry, rz: tgtPose.rz, sc: tgtPose.sc };
-      applyPose(curPose);
-    } else if (!springRunning) {
-      springRunning = true;
-      requestAnimationFrame(stepSpring);
-    }
-    if (callouts) callouts.classList.toggle("active", !isMobile && i === 0);
-  }
   chapBtns.forEach(function (btn, i) {
     btn.addEventListener("click", function () {
-      setScene(i);
-      poseForChapter(i, false);
+      if (!track || reducedMotion) {
+        setScene(i);
+        return;
+      }
+      var isMobile = window.innerWidth < 1024;
+      var stickyOffset = isMobile ? 64 : 0;
+      var top = track.getBoundingClientRect().top + window.scrollY - stickyOffset;
+      var scrollable = Math.max(1, track.offsetHeight - ((isMobile ? stableH : window.innerHeight) - stickyOffset));
+      window.scrollTo({
+        top: top + scrollable * CHAPTER_TARGETS[i],
+        behavior: "smooth",
+      });
     });
   });
-  poseForChapter(0, true);
-  window.addEventListener("resize", function () { poseForChapter(currentScene || 0, true); });
 
   /* Interactive Set Checkboxes inside WorkoutLogger */
   var restReadout = $("#wl-rest-time");
