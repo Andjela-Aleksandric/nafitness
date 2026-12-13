@@ -8407,3 +8407,4 @@ html { -webkit-tap-highlight-color: transparent; }
   #vrh .hero-grid .hero-visual { order: 2; }
   #vrh .hero-copy .hero-actions { order: 3; margin-top: 28px; justify-content: center; }
 }
+#vrh .duo-live-grid { touch-action: pan-y; }

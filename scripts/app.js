@@ -678,6 +678,29 @@ document.documentElement.classList.add("js");
   var angleRes = $("#angle-result");
 
   if (angleBtns.length && angleBoard) {
+    /* Swipe the situation board left/right to move between situations */
+    var agX = 0, agY = 0, agOn = false;
+    var angleStudio = $("#angle-studio") || angleBoard;
+    angleStudio.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1 || e.target.closest(".angle-tabs")) return;
+      agOn = true; agX = e.touches[0].clientX; agY = e.touches[0].clientY;
+    }, { passive: true });
+    angleStudio.addEventListener("touchend", function (e) {
+      if (!agOn) return;
+      agOn = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - agX, dy = t.clientY - agY;
+      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      var cur = 0;
+      angleBtns.forEach(function (b, i) { if (b.classList.contains("active")) cur = i; });
+      var nxt = (cur + (dx < 0 ? 1 : -1) + angleBtns.length) % angleBtns.length;
+      angleBtns[nxt].click();
+      var tabs = angleBtns[nxt].parentNode;
+      if (tabs && tabs.scrollWidth > tabs.clientWidth) {
+        tabs.scrollTo({ left: angleBtns[nxt].offsetLeft - (tabs.clientWidth - angleBtns[nxt].offsetWidth) / 2, behavior: "smooth" });
+      }
+    }, { passive: true });
+
     angleBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var idx = parseInt(btn.getAttribute("data-scenario") || "0", 10);
@@ -797,6 +820,15 @@ document.documentElement.classList.add("js");
       weekFacts.forEach(function (el) {
         el.classList.toggle("is-on", el.getAttribute("data-week-focus") === mode);
       });
+      if (mode && window.innerWidth < 1024) {
+        var wkTarget = weekPhone.querySelector(mode === "rings" ? ".rings-card" : mode === "planb" ? ".today-item" : ".wk-live");
+        if (wkTarget) {
+          var wkR = wkTarget.getBoundingClientRect();
+          if (wkR.bottom > window.innerHeight - 12 || wkR.top < 70) {
+            window.scrollBy({ top: wkR.top - (window.innerHeight - wkR.height) / 2, behavior: reducedMotion ? "auto" : "smooth" });
+          }
+        }
+      }
       if (mode === "rings" && !reducedMotion) {
         resetRings();
         requestAnimationFrame(function () { requestAnimationFrame(fillRings); });
