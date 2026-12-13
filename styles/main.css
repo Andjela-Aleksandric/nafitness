@@ -8139,3 +8139,18 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 600px) {
   #vrh .pf-board > div { grid-template-columns: 1fr; gap: 3px; }
 }
+
+/* Founder cards: rows line up across both cards (name, lead, pills, list) */
+@media (min-width: 760px) {
+  #vrh .duo-cards { grid-template-rows: auto auto auto 1fr; row-gap: 0; }
+  #vrh .duo-card.duo-card-v2 {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 16px;
+    align-content: start;
+  }
+  #vrh .duo-card-v2 .dc-creds { align-content: start; }
+  #vrh .duo-card-v2 .dc-focus { align-content: start; }
+}
+#vrh .duo-card.duo-card-v2:hover { transform: none; }
