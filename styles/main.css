@@ -8325,3 +8325,10 @@ html { -webkit-tap-highlight-color: transparent; }
   #vrh .tone-light.about-dark .duo-live-grid .duo-live-outcome { flex-wrap: wrap; gap: 8px 12px; padding: 16px 18px; }
   #vrh .tone-light.about-dark .duo-live-grid .duo-live-outcome p { flex: 1 1 100%; }
 }
+/* Situations: Anđela's voice card in warm champagne tint */
+#vrh .duo-live-grid .duo-live-cell:nth-child(2),
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:nth-child(2):not(.duo-live-outcome) { background: #f4e7db; border-color: rgba(214, 165, 133, 0.45) !important; }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2)::before { background: #c8926e; }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2) .duo-cell-label { color: #8a5634; }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2):hover,
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:nth-child(2):not(.duo-live-outcome):hover { background: #f7ece2; border-color: rgba(200, 146, 110, 0.6) !important; }

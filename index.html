@@ -6971,6 +6971,12 @@ background: rgba(214, 165, 133, 0.18); color: #e9c9b3; font: 700 0.9rem/1 var(--
 #vrh .tone-light.about-dark .duo-live-grid .duo-live-outcome { flex-wrap: wrap; gap: 8px 12px; padding: 16px 18px; }
 #vrh .tone-light.about-dark .duo-live-grid .duo-live-outcome p { flex: 1 1 100%; }
 }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2),
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:nth-child(2):not(.duo-live-outcome) { background: #f4e7db; border-color: rgba(214, 165, 133, 0.45) !important; }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2)::before { background: #c8926e; }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2) .duo-cell-label { color: #8a5634; }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2):hover,
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:nth-child(2):not(.duo-live-outcome):hover { background: #f7ece2; border-color: rgba(200, 146, 110, 0.6) !important; }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -9162,7 +9168,7 @@ natalija:
 andjela:
 "Spajam progresiju za prvi zgib sa pametnim ciklusom trčanja da jedno drugo pojačava umesto da te umara.",
 result:
-"U istoj sezoni radiš zgib bez gume i prolaziš cilj trke jača.",
+"U istoj sezoni radiš zgib bez gume i kroz cilj trke prolaziš brža i jača.",
 },
 ];
 var angleBtns = $$(".angle-btn");

@@ -667,7 +667,7 @@ document.documentElement.classList.add("js");
       andjela:
         "Spajam progresiju za prvi zgib sa pametnim ciklusom trčanja da jedno drugo pojačava umesto da te umara.",
       result:
-        "U istoj sezoni radiš zgib bez gume i prolaziš cilj trke jača.",
+        "U istoj sezoni radiš zgib bez gume i kroz cilj trke prolaziš brža i jača.",
     },
   ];
 
