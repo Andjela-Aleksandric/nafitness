@@ -7662,3 +7662,24 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 380px) {
   .brand .brand-name, .closing-mark .brand-name { font-size: 0.74rem; padding-left: 9px; letter-spacing: 0.03em; }
 }
+
+/* Small laptops: the phone sits too close to the callouts, so they would cover the screen */
+@media (max-width: 1279px) {
+  #vrh .callouts-layer { display: none; }
+}
+
+/* Tablets: O nama film spans the full column instead of hugging the left edge */
+@media (min-width: 601px) and (max-width: 1023px) {
+  #vrh .about-hero-photo.about-film { max-width: none; width: 100%; justify-self: stretch; }
+}
+
+/* Pillar tabs: all four visible on tablets, soft edge fade where the strip scrolls on phones */
+@media (min-width: 601px) and (max-width: 960px) {
+  #vrh .pa-rail { flex-wrap: wrap; overflow: visible; scroll-snap-type: none; }
+}
+@media (max-width: 600px) {
+  #vrh .pa-rail {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+}
