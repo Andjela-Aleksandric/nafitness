@@ -6616,6 +6616,77 @@ text-transform: uppercase;
 #vrh .story-panel p { font-size: 0.95rem; }
 }
 #vrh .pf-list li { align-content: start; }
+#vrh .week-facts {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 0;
+margin-top: 22px;
+padding: 0;
+border: 1px solid rgba(92, 26, 51, 0.1);
+border-radius: 18px;
+background: #fff;
+overflow: hidden;
+max-width: 560px;
+}
+#vrh .tone-light .week-facts div,
+#vrh .week-facts div {
+display: grid;
+align-content: start;
+gap: 4px;
+padding: 14px 16px;
+background: transparent;
+border: 0;
+border-radius: 0;
+box-shadow: none;
+transform: none;
+}
+#vrh .week-facts div + div { border-left: 1px solid rgba(92, 26, 51, 0.1); }
+#vrh .week-facts strong { font-size: 0.98rem; line-height: 1.2; }
+#vrh .week-facts span { font-size: 0.8rem; line-height: 1.4; }
+#vrh .week-facts div:hover { transform: none; box-shadow: none; }
+@media (max-width: 600px) {
+#vrh .week-facts div { padding: 12px 10px; }
+#vrh .week-facts strong { font-size: 0.9rem; }
+#vrh .week-facts span { font-size: 0.74rem; }
+}
+#vrh .pf { max-width: 680px; }
+#vrh .pf-step { padding-bottom: 14px; gap: clamp(14px, 2vw, 22px); grid-template-columns: 44px minmax(0, 1fr); }
+#vrh .pf::before { left: 21px; }
+#vrh .pf-num { width: 44px; height: 44px; font-size: 0.92rem; }
+#vrh .pf-card { padding: 20px 22px; border-radius: 20px; }
+#vrh .pf-top { margin-bottom: 10px; }
+#vrh .pf-card h3 { font-size: clamp(1.12rem, 1.6vw, 1.28rem); margin-bottom: 6px; }
+#vrh .pf-card > p { font-size: 0.92rem; line-height: 1.6; margin-bottom: 14px; }
+#vrh .pf-list { gap: 8px; }
+#vrh .pf-list li { padding: 11px 13px; border-radius: 13px; gap: 2px; }
+#vrh .pf-list b, #vrh .pf-board dd { font-size: 0.84rem; }
+#vrh .pf-list span { font-size: 0.78rem; line-height: 1.45; }
+#vrh .pf-board { padding: 2px 14px; border-radius: 13px; }
+#vrh .pf-board > div { padding: 10px 0; grid-template-columns: minmax(110px, 32%) minmax(0, 1fr); }
+#vrh .pf-board dt { font-size: 0.66rem; }
+#vrh .pf-step:nth-child(1) { --pf-tint: rgba(214, 165, 133, 0.16); --pf-dot: #d6a585; }
+#vrh .pf-step:nth-child(2) { --pf-tint: rgba(196, 120, 146, 0.11); --pf-dot: #b86a86; }
+#vrh .pf-step:nth-child(3) { --pf-tint: rgba(125, 211, 160, 0.14); --pf-dot: #5fb688; }
+#vrh .pf-step:nth-child(4) { --pf-tint: rgba(214, 165, 133, 0.12); --pf-dot: #5c1a33; }
+#vrh .pf-list li, #vrh .pf-board { background: var(--pf-tint); border-color: transparent; }
+#vrh .pf-list b { display: flex; align-items: center; gap: 7px; }
+#vrh .pf-list b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pf-dot); flex: none; }
+#vrh .pf-kicker { color: var(--pf-dot); }
+#vrh .pf-step:nth-child(1) .pf-kicker { color: #a8714f; }
+#vrh .pf-when { background: var(--pf-tint); }
+@media (max-width: 600px) {
+#vrh .pf::before { left: 15px; }
+#vrh .pf-step { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+#vrh .pf-num { width: 32px; height: 32px; font-size: 0.78rem; }
+#vrh .pf-card { padding: 16px 16px; }
+#vrh .pf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#vrh .pf-list li { padding: 10px 11px; }
+}
+#vrh .pf-step:nth-child(3) { --pf-dot: #3f9a6c; }
+@media (max-width: 600px) {
+#vrh .pf-list { grid-template-columns: 1fr; }
+#vrh .pf-list li { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -6765,7 +6836,7 @@ text-transform: uppercase;
                       </ul>
 
                       <div class="ht-foot">
-                        <span class="ht-meta">3 ili 6 meseci · 1-na-1 rad, napredak i jasan plan</span>
+                        <span class="ht-meta">1-na-1 rad · napredak i jasan plan</span>
                         <button class="ht-flip-btn" type="button" data-turn-toggle>
                           <span>Uporedi sa 0°</span>
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
@@ -6958,7 +7029,6 @@ text-transform: uppercase;
             </form>
 
             <div class="final-card-foot">
-              <span>Bez prodajnog pritiska</span>
               <a class="final-ig-link" href="https://instagram.com/nafitness.rs" target="_blank" rel="noopener">Piši nam na @nafitness.rs ↗</a>
             </div>
           </div>
@@ -7253,7 +7323,7 @@ text-transform: uppercase;
             <span class="pf-num" aria-hidden="true">02</span>
             <article class="pf-card">
               <div class="pf-top"><span class="pf-kicker">Tvoj plan</span><span class="pf-when">Start saradnje</span></div>
-              <h3>Cilj na papiru, put na tvom boardu.</h3>
+              <h3>Cilj na papiru, put iscrtan do detalja.</h3>
               <p>Od prvog dana znaš <strong class="hl">šta gradimo u narednih 3 ili 6 meseci</strong> i kako podižemo opterećenje.</p>
               <dl class="pf-board"><div><dt>Merljiv cilj</dt><dd>Prvi zgib + prvi polumaraton</dd></div><div><dt>Nedeljni ritam</dt><dd>Snaga i kondicija, po tvojoj nedelji</dd></div><div><dt>Kad zagusti</dt><dd>Plan B od 25-30 min da ritam ostane</dd></div></dl>
             </article>
@@ -7346,22 +7416,19 @@ text-transform: uppercase;
           <div class="week-intro-copy rv">
             <span class="kicker">Tvoja nedelja u jednom pogledu</span>
             <h2>Jedan ekran za trening, kondiciju <em>i ishranu.</em></h2>
-            <p class="lead">
-              Klikni dan na telefonu i vidi svoju nedelju.
-            </p>
 
             <div class="week-facts">
               <div>
                 <strong>Tri kruga</strong>
-                <span>Snaga, kondicija i ishrana u jednom pogledu.</span>
+                <span>Snaga, kondicija i ishrana.</span>
               </div>
               <div>
                 <strong>Plan B</strong>
-                <span>Kraća verzija od 25-30 min kad zagusti dan.</span>
+                <span>25-30 min kad zagusti dan.</span>
               </div>
               <div>
                 <strong>Živ pregled</strong>
-                <span>Obe gledamo tvoj profil i reagujemo odmah.</span>
+                <span>Obe vidimo tvoj dan i reagujemo.</span>
               </div>
             </div>
           </div>
@@ -7484,7 +7551,6 @@ text-transform: uppercase;
                   </div>
                 </div>
               </div>
-              <p class="demo-disclaimer" style="text-align:center">Prikaz interfejsa aplikacije Sistem 180 sa primerom nedeljnih podataka.</p>
             </div>
           </div>
         </div>
@@ -7530,7 +7596,6 @@ text-transform: uppercase;
                 <div class="big-metric">
                   <div class="big-metric-num tabular" id="big-1rm">72,5<span>kg</span></div>
                   <div class="big-metric-sub tabular">Procenjeni 1RM · Čučanj (+14,5 kg za 12 nedelja)</div>
-                  <div class="demo-disclaimer">Prikaz interfejsa aplikacije Sistem 180 sa primerom podataka.</div>
                 </div>
               </div>
             </div>
@@ -8074,7 +8139,6 @@ text-transform: uppercase;
             </form>
 
             <div class="final-card-foot">
-              <span>Bez prodajnog pritiska</span>
               <a class="final-ig-link" href="https://instagram.com/nafitness.rs" target="_blank" rel="noopener">Piši nam na @nafitness.rs ↗</a>
             </div>
           </div>

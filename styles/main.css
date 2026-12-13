@@ -7941,3 +7941,81 @@ html { -webkit-tap-highlight-color: transparent; }
 
 /* Step detail tiles: text always starts at the top, even when a neighbour is taller */
 #vrh .pf-list li { align-content: start; }
+
+/* App week facts: one compact strip, three cells side by side */
+#vrh .week-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 22px;
+  padding: 0;
+  border: 1px solid rgba(92, 26, 51, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+  max-width: 560px;
+}
+#vrh .tone-light .week-facts div,
+#vrh .week-facts div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 16px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+#vrh .week-facts div + div { border-left: 1px solid rgba(92, 26, 51, 0.1); }
+#vrh .week-facts strong { font-size: 0.98rem; line-height: 1.2; }
+#vrh .week-facts span { font-size: 0.8rem; line-height: 1.4; }
+#vrh .week-facts div:hover { transform: none; box-shadow: none; }
+@media (max-width: 600px) {
+  #vrh .week-facts div { padding: 12px 10px; }
+  #vrh .week-facts strong { font-size: 0.9rem; }
+  #vrh .week-facts span { font-size: 0.74rem; }
+}
+
+/* Kako radimo: tighter, smaller, with soft colour per step */
+#vrh .pf { max-width: 680px; }
+#vrh .pf-step { padding-bottom: 14px; gap: clamp(14px, 2vw, 22px); grid-template-columns: 44px minmax(0, 1fr); }
+#vrh .pf::before { left: 21px; }
+#vrh .pf-num { width: 44px; height: 44px; font-size: 0.92rem; }
+#vrh .pf-card { padding: 20px 22px; border-radius: 20px; }
+#vrh .pf-top { margin-bottom: 10px; }
+#vrh .pf-card h3 { font-size: clamp(1.12rem, 1.6vw, 1.28rem); margin-bottom: 6px; }
+#vrh .pf-card > p { font-size: 0.92rem; line-height: 1.6; margin-bottom: 14px; }
+#vrh .pf-list { gap: 8px; }
+#vrh .pf-list li { padding: 11px 13px; border-radius: 13px; gap: 2px; }
+#vrh .pf-list b, #vrh .pf-board dd { font-size: 0.84rem; }
+#vrh .pf-list span { font-size: 0.78rem; line-height: 1.45; }
+#vrh .pf-board { padding: 2px 14px; border-radius: 13px; }
+#vrh .pf-board > div { padding: 10px 0; grid-template-columns: minmax(110px, 32%) minmax(0, 1fr); }
+#vrh .pf-board dt { font-size: 0.66rem; }
+
+/* soft tint per step: champagne, blush, sage, champagne-rose */
+#vrh .pf-step:nth-child(1) { --pf-tint: rgba(214, 165, 133, 0.16); --pf-dot: #d6a585; }
+#vrh .pf-step:nth-child(2) { --pf-tint: rgba(196, 120, 146, 0.11); --pf-dot: #b86a86; }
+#vrh .pf-step:nth-child(3) { --pf-tint: rgba(125, 211, 160, 0.14); --pf-dot: #5fb688; }
+#vrh .pf-step:nth-child(4) { --pf-tint: rgba(214, 165, 133, 0.12); --pf-dot: #5c1a33; }
+#vrh .pf-list li, #vrh .pf-board { background: var(--pf-tint); border-color: transparent; }
+#vrh .pf-list b { display: flex; align-items: center; gap: 7px; }
+#vrh .pf-list b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pf-dot); flex: none; }
+#vrh .pf-kicker { color: var(--pf-dot); }
+#vrh .pf-step:nth-child(1) .pf-kicker { color: #a8714f; }
+#vrh .pf-when { background: var(--pf-tint); }
+
+@media (max-width: 600px) {
+  #vrh .pf::before { left: 15px; }
+  #vrh .pf-step { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+  #vrh .pf-num { width: 32px; height: 32px; font-size: 0.78rem; }
+  #vrh .pf-card { padding: 16px 16px; }
+  #vrh .pf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #vrh .pf-list li { padding: 10px 11px; }
+}
+#vrh .pf-step:nth-child(3) { --pf-dot: #3f9a6c; }
+@media (max-width: 600px) {
+  #vrh .pf-list { grid-template-columns: 1fr; }
+  #vrh .pf-list li { grid-template-columns: minmax(0, 1fr); }
+}
