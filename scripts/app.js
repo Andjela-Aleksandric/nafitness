@@ -643,13 +643,13 @@ document.documentElement.classList.add("js");
       andjela:
         "U aplikaciju stižu kratki treninzi od 25 min za hotelsku sobu ili salu, dovoljno da snaga i kondicija ne padnu.",
       result:
-        "Vraćaš se sa puta u ritmu, bez kretanja od nule.",
+        "Vraćaš se sa puta u formi, a ne na početku.",
     },
     {
       natalija:
         "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima. Marketinški trikovi ne prolaze.",
       andjela:
-        "Menjamo odnos teških i lakih dana, imamo jasan plan i ciljamo stimulus za kosti i mišiće 2-3× nedeljno, bez iscrpljivanja.",
+        "Menjamo odnos teških i lakih dana: 2-3 treninga nedeljno koja grade kosti i mišiće, a tebi ostavljaju snage za ostatak dana.",
       result:
         "Spavaš mirnije i budiš se bistrije glave.",
     },
