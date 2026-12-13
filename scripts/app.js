@@ -633,7 +633,7 @@ document.documentElement.classList.add("js");
       natalija:
         "Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
       andjela:
-        "Smanjujemo volumen brzih deonica, dodajemo snagu za kvadriceps, kukove i listove i podešavamo obim trčanja da zglob ojača.",
+        "Smanjujemo volumen brzih deonica, dodajemo volumen za kvadriceps, kukove i listove, povećavamo mobilnost i podešavamo obim trčanja.",
       result:
         "Osiguravamo da koleno prestane da bude tema svakog okupljanja.",
     },
