@@ -7940,3 +7940,6 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 1023px) {
   #vrh .story-panel p { font-size: 0.95rem; }
 }
+
+/* Step detail tiles: text always starts at the top, even when a neighbour is taller */
+#vrh .pf-list li { align-content: start; }
