@@ -7633,3 +7633,10 @@ html { -webkit-tap-highlight-color: transparent; }
 /* Home doors: the link (and its hover line) is only as long as its text */
 #vrh .hpc-link { align-self: flex-start; width: fit-content; border-top: 0; padding-top: 10px; }
 #vrh .film-sub { margin-top: 12px; }
+
+/* Highlight on the dark app stage: light ink + champagne underline */
+#vrh .story-panel strong.hl,
+#vrh .tone-light .story-panel strong.hl {
+  color: #fff;
+  background: linear-gradient(transparent 64%, rgba(214, 165, 133, 0.42) 64%);
+}
