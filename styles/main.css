@@ -7595,3 +7595,38 @@ html { -webkit-tap-highlight-color: transparent; }
 #vrh .sec-sheet.dark-sec, #vrh .cinema-stage {
   box-shadow: 0 -30px 60px -30px rgba(23, 9, 16, 0.35);
 }
+
+/* ==========================================================================
+   App on phones (Dec 13): no scroll-driven screens. A segmented control on
+   top and a swipe across the phone move between Snaga, Trčanje, Ishrana, Analitika.
+   ========================================================================== */
+@media (max-width: 1023px) {
+  #vrh .cinema-scroll-track { height: auto; }
+  #vrh .cinema-sticky { position: relative; top: auto; height: auto; min-height: 0; padding: 36px 0 44px; overflow: visible; display: block; }
+  #vrh .cinema-grid { display: flex; flex-direction: column; height: auto; gap: 20px; padding: 0 20px; }
+  #vrh .cinema-chapters {
+    order: 0; display: flex; position: relative; left: auto; bottom: auto;
+    gap: 4px; padding: 4px; margin: 0 auto; width: 100%; max-width: 420px;
+    border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  #vrh .chap-btn {
+    flex: 1 1 0; justify-content: center; padding: 11px 6px; font-size: 0.84rem;
+    border: 0; border-radius: 999px; color: #c6b4bb; background: transparent;
+    transition: background-color 360ms cubic-bezier(0.16, 1, 0.3, 1), color 260ms ease;
+  }
+  #vrh .chap-btn.active { background: #7dd3a0; color: #170910; }
+  #vrh .story-panels { order: 1; text-align: center; }
+  #vrh .story-panel { justify-items: center; }
+  #vrh .story-panel p { max-width: 34ch; margin-inline: auto; }
+  #vrh .stage-phone-layer { order: 2; height: 400px; place-items: start center; overflow: visible; perspective: none; touch-action: pan-y; }
+  #vrh .stage-phone-rig { transform-origin: 50% 0; transition: none; }
+  #vrh .cinema-stage { overflow: hidden; }
+  #vrh .screen-view { transform: translate3d(18px, 0, 0); transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 420ms; }
+  #vrh .screen-view.active { transform: none; transition-delay: 0s; }
+  #vrh .cinema-stage::after {
+    content: "Prevuci telefon za sledeći ekran";
+    display: block; text-align: center; margin: -18px auto 30px;
+    font: 500 0.78rem/1.4 var(--body); letter-spacing: 0.04em; color: #9a8791;
+  }
+  #vrh .callouts-layer { display: none; }
+}

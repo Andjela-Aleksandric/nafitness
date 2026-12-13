@@ -1158,8 +1158,19 @@ document.documentElement.classList.add("js");
     }
   }
 
+  /* Phones: the app is a tap/swipe carousel, scroll never drives it */
+  var appMq = window.matchMedia("(max-width: 1023px)");
+  function isAppTouchMode() { return appMq.matches; }
+  function flatPhonePose() {
+    if (!rig) return;
+    var sc = clamp((Math.max(560, window.innerHeight) - 300) / 636, 0.6, 0.78);
+    curPose = { px: 0, py: 0, rx: 0, ry: 0, rz: 0, sc: sc };
+    tgtPose = { px: 0, py: 0, rx: 0, ry: 0, rz: 0, sc: sc };
+    applyPose(curPose);
+  }
   function updateCinemaTarget(immediate) {
     if (!track || !rig || reducedMotion) return;
+    if (isAppTouchMode()) return;
     var isMobile = window.innerWidth < 1024;
     updateWeekPhoneScrollTilt();
 
@@ -1199,7 +1210,7 @@ document.documentElement.classList.add("js");
   var CHAPTER_TARGETS = [0.16, 0.42, 0.67, 0.91];
   chapBtns.forEach(function (btn, i) {
     btn.addEventListener("click", function () {
-      if (!track || reducedMotion) {
+      if (!track || reducedMotion || isAppTouchMode()) {
         setScene(i);
         return;
       }
@@ -1213,6 +1224,29 @@ document.documentElement.classList.add("js");
       });
     });
   });
+
+  /* Swipe across the app stage to move between screens (phones) */
+  if (cinemaStageEl) {
+    var swX = 0, swY = 0, swOn = false;
+    cinemaStageEl.addEventListener("touchstart", function (e) {
+      if (!isAppTouchMode() || e.touches.length !== 1) return;
+      swOn = true; swX = e.touches[0].clientX; swY = e.touches[0].clientY;
+    }, { passive: true });
+    cinemaStageEl.addEventListener("touchend", function (e) {
+      if (!swOn) return;
+      swOn = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - swX, dy = t.clientY - swY;
+      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      var n = chapBtns.length || 4;
+      setScene(clamp(currentScene + (dx < 0 ? 1 : -1), 0, n - 1));
+    }, { passive: true });
+  }
+  function syncAppMode() {
+    if (isAppTouchMode()) { flatPhonePose(); if (callouts) callouts.classList.remove("active"); }
+    else updateCinemaTarget(true);
+  }
+  if (appMq.addEventListener) appMq.addEventListener("change", syncAppMode);
 
   /* Interactive Set Checkboxes inside WorkoutLogger */
   var restReadout = $("#wl-rest-time");
@@ -1270,12 +1304,13 @@ document.documentElement.classList.add("js");
     function () {
       var real = syncStableViewport();
       updateChrome();
-      if (real || window.innerWidth >= 1024) updateCinemaTarget(true);
+      if (isAppTouchMode()) { if (real) flatPhonePose(); }
+      else updateCinemaTarget(true);
     },
     { passive: true }
   );
   updateChrome();
-  updateCinemaTarget(true);
+  syncAppMode();
 
   /* Activate initial page from URL path or hash */
   activatePage(resolvePageFromLocation(), {
