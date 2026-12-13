@@ -8136,3 +8136,6 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 640px) {
   #vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:not(.duo-live-outcome) + .duo-live-cell:not(.duo-live-outcome) { border-left: 0; border-top: 1px solid rgba(92, 26, 51, 0.1); }
 }
+@media (max-width: 600px) {
+  #vrh .pf-board > div { grid-template-columns: 1fr; gap: 3px; }
+}
