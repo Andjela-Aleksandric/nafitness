@@ -7777,15 +7777,15 @@ background: linear-gradient(90deg, #5c1a33, #9c5c72); transform: scaleX(0); tran
             <h2>Jedan ekran za trening, kondiciju <em>i ishranu.</em></h2>
 
             <div class="week-facts">
-              <div data-week-focus="rings" tabindex="0">
+              <div data-week-focus="rings" tabindex="0" role="button">
                 <strong>Tri kruga</strong>
                 <span>Snaga, kondicija i ishrana.</span>
               </div>
-              <div data-week-focus="planb" tabindex="0">
+              <div data-week-focus="planb" tabindex="0" role="button">
                 <strong>Plan B</strong>
                 <span>25-30 min kad zagusti dan.</span>
               </div>
-              <div data-week-focus="live" tabindex="0">
+              <div data-week-focus="live" tabindex="0" role="button">
                 <strong>Živ pregled</strong>
                 <span>Obe vidimo tvoj dan i reagujemo.</span>
               </div>
@@ -7811,7 +7811,6 @@ background: linear-gradient(90deg, #5c1a33, #9c5c72); transform: scaleX(0); tran
                         <div class="app-eyebrow">Sistem 180 · Nedelja 4</div>
                         <div class="app-h">Tvoja nedelja</div>
                       </div>
-                      <span class="app-eyebrow" style="color:var(--accent)">1-na-1</span>
                     </div>
 
                     <div class="app-week-strip" role="group" aria-label="Dani u nedelji">
@@ -7847,7 +7846,7 @@ background: linear-gradient(90deg, #5c1a33, #9c5c72); transform: scaleX(0); tran
                         </li>
                         <li>
                           <span class="r-swatch" style="background:#9fc1a8"></span>
-                          <div><span class="r-label">Ishrana</span><span class="r-val">125 g P</span></div>
+                          <div><span class="r-label">Ishrana</span><span class="r-val">3 obroka</span></div>
                           <span class="r-pct">88%</span>
                         </li>
                       </ul>
@@ -7881,8 +7880,8 @@ background: linear-gradient(90deg, #5c1a33, #9c5c72); transform: scaleX(0); tran
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg>
                         </div>
                         <div>
-                          <div class="today-title">Ishrana i proteini</div>
-                          <div class="today-sub">125 g proteina · 1.950 kcal</div>
+                          <div class="today-title">Ishrana</div>
+                          <div class="today-sub">3 obroka · 1.950 kcal</div>
                           <div class="mini-bar"><i style="width:88%"></i></div>
                         </div>
                         <span style="font-size:10px;font-weight:700;color:var(--success)">88%</span>
@@ -8229,19 +8228,19 @@ background: linear-gradient(90deg, #5c1a33, #9c5c72); transform: scaleX(0); tran
                     </div>
 
                     <div class="app-bottom-nav" aria-hidden="true">
-                      <div class="app-nav-it stage-nav-it on">
+                      <div class="app-nav-it stage-nav-it">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+                        <span>Danas</span>
+                      </div>
+                      <div class="app-nav-it stage-nav-it on" data-nav-scenes="0,1">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 6.5v11M17.5 6.5v11M6.5 12h11"/></svg>
                         <span>Treninzi</span>
                       </div>
-                      <div class="app-nav-it stage-nav-it">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c3-1 6-2 7-5s-4-2-4-5c0-2 3-3 8-4"/></svg>
-                        <span>Trčanje</span>
-                      </div>
-                      <div class="app-nav-it stage-nav-it">
+                      <div class="app-nav-it stage-nav-it" data-nav-scenes="2">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg>
                         <span>Ishrana</span>
                       </div>
-                      <div class="app-nav-it stage-nav-it">
+                      <div class="app-nav-it stage-nav-it" data-nav-scenes="3">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M6 15l4-4 3 3 5-7"/></svg>
                         <span>Napredak</span>
                       </div>
@@ -9401,19 +9400,20 @@ requestAnimationFrame(function () { requestAnimationFrame(fillRings); });
 };
 var weekCur = "";
 var weekPtr = 0;
+var weekPtrType = "";
 weekFacts.forEach(function (el) {
 var mode = el.getAttribute("data-week-focus");
 el.addEventListener("pointerenter", function (e) {
 if (e.pointerType !== "mouse") return;
 weekCur = mode; setWeekFocus(mode);
 });
-el.addEventListener("pointerdown", function () { weekPtr = Date.now(); });
+el.addEventListener("pointerdown", function (e) { weekPtr = Date.now(); weekPtrType = e.pointerType || "touch"; });
 el.addEventListener("focus", function () {
 if (Date.now() - weekPtr < 600) return;
 weekCur = mode; setWeekFocus(mode);
 });
-el.addEventListener("click", function (e) {
-if (e.pointerType === "mouse") return;
+el.addEventListener("click", function () {
+if (weekPtrType === "mouse" && Date.now() - weekPtr < 1500) return;
 weekCur = weekCur === mode ? "" : mode;
 setWeekFocus(weekCur);
 });
@@ -9669,8 +9669,9 @@ chapBtns.forEach(function (btn, i) {
 btn.classList.toggle("active", i === index);
 btn.setAttribute("aria-current", i === index ? "step" : "false");
 });
-phoneNavItems.forEach(function (it, i) {
-it.classList.toggle("on", i === index);
+phoneNavItems.forEach(function (it) {
+var sc = (it.getAttribute("data-nav-scenes") || "").split(",");
+it.classList.toggle("on", sc.indexOf(String(index)) !== -1);
 });
 if (index === 3) {
 animateBigMetric();

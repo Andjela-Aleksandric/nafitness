@@ -836,19 +836,20 @@ document.documentElement.classList.add("js");
     };
     var weekCur = "";
     var weekPtr = 0;
+    var weekPtrType = "";
     weekFacts.forEach(function (el) {
       var mode = el.getAttribute("data-week-focus");
       el.addEventListener("pointerenter", function (e) {
         if (e.pointerType !== "mouse") return;
         weekCur = mode; setWeekFocus(mode);
       });
-      el.addEventListener("pointerdown", function () { weekPtr = Date.now(); });
+      el.addEventListener("pointerdown", function (e) { weekPtr = Date.now(); weekPtrType = e.pointerType || "touch"; });
       el.addEventListener("focus", function () {
         if (Date.now() - weekPtr < 600) return;
         weekCur = mode; setWeekFocus(mode);
       });
-      el.addEventListener("click", function (e) {
-        if (e.pointerType === "mouse") return;
+      el.addEventListener("click", function () {
+        if (weekPtrType === "mouse" && Date.now() - weekPtr < 1500) return;
         weekCur = weekCur === mode ? "" : mode;
         setWeekFocus(weekCur);
       });
@@ -1128,8 +1129,9 @@ document.documentElement.classList.add("js");
       btn.classList.toggle("active", i === index);
       btn.setAttribute("aria-current", i === index ? "step" : "false");
     });
-    phoneNavItems.forEach(function (it, i) {
-      it.classList.toggle("on", i === index);
+    phoneNavItems.forEach(function (it) {
+      var sc = (it.getAttribute("data-nav-scenes") || "").split(",");
+      it.classList.toggle("on", sc.indexOf(String(index)) !== -1);
     });
     if (index === 3) {
       animateBigMetric();
