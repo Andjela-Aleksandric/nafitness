@@ -6185,7 +6185,7 @@ background: #fbf7f3; color: #1f0d16;
 #vrh .screen-view { visibility: hidden; transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 0s linear 480ms; }
 #vrh .screen-view.active { visibility: visible; transition-delay: 0s; }
 #vrh .stage-phone-rig { will-change: transform; }
-.cinema-scroll-track { height: 340vh; }
+.cinema-scroll-track { height: 370vh; }
 @media (max-width: 1023px) { .cinema-scroll-track { height: 300vh; } }
 @media (prefers-reduced-motion: reduce) { .cinema-scroll-track { height: auto; } }
 #vrh .chap-btn { border-color: rgba(255,255,255,.18); color: #ebe0d9; }
@@ -6977,6 +6977,67 @@ background: rgba(214, 165, 133, 0.18); color: #e9c9b3; font: 700 0.9rem/1 var(--
 #vrh .duo-live-grid .duo-live-cell:nth-child(2) .duo-cell-label { color: #8a5634; }
 #vrh .duo-live-grid .duo-live-cell:nth-child(2):hover,
 #vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:nth-child(2):not(.duo-live-outcome):hover { background: #f7ece2; border-color: rgba(200, 146, 110, 0.6) !important; }
+#vrh .week-facts [data-week-focus] { cursor: pointer; position: relative; transition: background-color 240ms ease; outline: none; }
+#vrh .week-facts [data-week-focus]::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 6px; height: 2px; border-radius: 2px; background: #5c1a33; transform: scaleX(0); transform-origin: left; transition: transform 280ms ease; }
+#vrh .week-facts [data-week-focus].is-on { background: rgba(92, 26, 51, 0.05); }
+#vrh .week-facts [data-week-focus].is-on strong { color: #5c1a33; }
+#vrh .week-facts [data-week-focus].is-on::after { transform: scaleX(1); }
+#vrh .week-facts [data-week-focus]:focus-visible { box-shadow: inset 0 0 0 2px rgba(92, 26, 51, 0.35); }
+#week-iphone .rings-card,
+#week-iphone .today-list,
+#week-iphone .app-week-strip { transition: opacity 280ms ease, box-shadow 280ms ease, transform 280ms ease; }
+#week-iphone.wk-on .rings-card,
+#week-iphone.wk-on .today-list,
+#week-iphone.wk-on .app-week-strip { opacity: 0.32; }
+#week-iphone.wk-rings .rings-card { opacity: 1; box-shadow: 0 0 0 1.5px #d6a585, 0 12px 28px -14px rgba(214, 165, 133, 0.7); transform: scale(1.02); }
+#week-iphone.wk-planb .today-list { opacity: 1; }
+#week-iphone.wk-planb .today-item:not(:first-child) { opacity: 0.35; }
+#week-iphone.wk-planb .today-item:first-child { box-shadow: 0 0 0 1.5px #d6a585; }
+#week-iphone .wk-b { display: none; }
+#week-iphone.wk-planb .wk-a { display: none; }
+#week-iphone.wk-planb .wk-b { display: inline; animation: wkIn 320ms ease both; }
+#week-iphone.wk-live .app-week-strip { opacity: 1; }
+#week-iphone .wk-live {
+position: absolute; left: 12px; right: 12px; top: 46%; z-index: 5;
+display: flex; gap: 10px; align-items: flex-start;
+padding: 12px 13px; border-radius: 16px;
+background: #fbf7f3; color: #1f0d16;
+box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+opacity: 0; transform: translateY(12px) scale(0.97); pointer-events: none;
+transition: opacity 300ms ease, transform 300ms ease;
+}
+#week-iphone.wk-live .wk-live { opacity: 1; transform: none; }
+#week-iphone .wk-live-av { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #5c1a33; color: #fbf7f3; }
+#week-iphone .wk-live b { display: block; font: 700 11px/1.3 var(--body); color: #5c1a33; margin-bottom: 2px; }
+#week-iphone .wk-live span:not(.wk-live-av) { display: block; font: 500 11.5px/1.4 var(--body); color: #3a2530; }
+@keyframes wkIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+#week-iphone .wk-live, #week-iphone .rings-card { transition: none; }
+#week-iphone.wk-planb .wk-b { animation: none; }
+}
+#vrh .duo-live-grid .duo-live-cell:nth-child(2),
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:nth-child(2):not(.duo-live-outcome) { background: #f6edee; border-color: rgba(156, 92, 114, 0.22) !important; }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2)::before { background: #9c5c72; }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2) .duo-cell-label { color: #8a4a62; }
+#vrh .duo-live-grid .duo-live-cell:nth-child(2):hover,
+#vrh .tone-light.about-dark .duo-live-grid .duo-live-cell:nth-child(2):not(.duo-live-outcome):hover { background: #faf3f4; border-color: rgba(156, 92, 114, 0.38) !important; }
+@media (hover: hover) {
+#vrh .duo-card.duo-card-v2 { position: relative; transition: transform 320ms ease, box-shadow 320ms ease, border-color 320ms ease; }
+#vrh .duo-card.duo-card-v2::before {
+content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 3px; border-radius: 0 0 3px 3px;
+background: linear-gradient(90deg, #5c1a33, #9c5c72); transform: scaleX(0); transform-origin: left; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+#vrh .duo-card.duo-card-v2:hover { transform: translate3d(0, -4px, 0); border-color: rgba(92, 26, 51, 0.18); box-shadow: 0 28px 50px -32px rgba(40, 12, 26, 0.5); }
+#vrh .duo-card.duo-card-v2:hover::before { transform: scaleX(1); }
+#vrh .duo-card-v2 h3 { transition: color 260ms ease; }
+#vrh .duo-card.duo-card-v2:hover h3 { color: #5c1a33; }
+#vrh .dc-creds li { transition: background-color 220ms ease, color 220ms ease, transform 220ms ease; }
+#vrh .dc-creds li:hover { background: #5c1a33; color: #fbf7f3; transform: translate3d(0, -1px, 0); }
+#vrh .dc-focus li::before { transition: background-color 240ms ease, transform 240ms ease; }
+#vrh .dc-focus li strong { transition: color 240ms ease; }
+#vrh .dc-focus li:hover::before { background-color: rgba(214, 165, 133, 0.5); transform: scale(1.12); }
+#vrh .dc-focus li:hover strong { color: #5c1a33; }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -7707,15 +7768,15 @@ background: rgba(214, 165, 133, 0.18); color: #e9c9b3; font: 700 0.9rem/1 var(--
             <h2>Jedan ekran za trening, kondiciju <em>i ishranu.</em></h2>
 
             <div class="week-facts">
-              <div>
+              <div data-week-focus="rings" tabindex="0">
                 <strong>Tri kruga</strong>
                 <span>Snaga, kondicija i ishrana.</span>
               </div>
-              <div>
+              <div data-week-focus="planb" tabindex="0">
                 <strong>Plan B</strong>
                 <span>25-30 min kad zagusti dan.</span>
               </div>
-              <div>
+              <div data-week-focus="live" tabindex="0">
                 <strong>Živ pregled</strong>
                 <span>Obe vidimo tvoj dan i reagujemo.</span>
               </div>
@@ -7789,8 +7850,8 @@ background: rgba(214, 165, 133, 0.18); color: #e9c9b3; font: 700 0.9rem/1 var(--
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6.5 6.5v11M17.5 6.5v11M6.5 12h11"/></svg>
                         </div>
                         <div>
-                          <div class="today-title">Snaga A · Donji deo</div>
-                          <div class="today-sub">45 min · Čučanj i RDL</div>
+                          <div class="today-title"><span class="wk-a">Snaga A · Donji deo</span><span class="wk-b">Plan B · Celo telo</span></div>
+                          <div class="today-sub"><span class="wk-a">45 min · Čučanj i RDL</span><span class="wk-b">25 min · kad zagusti dan</span></div>
                         </div>
                         <span style="font-size:10px;font-weight:700;color:var(--accent)">Kreni →</span>
                       </div>
@@ -7818,6 +7879,11 @@ background: rgba(214, 165, 133, 0.18); color: #e9c9b3; font: 700 0.9rem/1 var(--
                         <span style="font-size:10px;font-weight:700;color:var(--success)">88%</span>
                       </div>
                     </div>
+                  </div>
+
+                  <div class="wk-live" aria-hidden="true">
+                    <span class="wk-live-av"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+                    <div><b>Natalija i Anđela</b><span>Vidimo da si spavala 5 h. Danas lakši trening, ručak smo ti već složile.</span></div>
                   </div>
 
                   <div class="app-bottom-nav" aria-hidden="true">
@@ -9275,6 +9341,49 @@ ringIo.observe(ringsHost);
 } else {
 fillRings();
 }
+/* Week facts drive the phone beside them: hover, focus or tap */
+var weekPhone = $("#week-iphone");
+var weekFacts = $$("[data-week-focus]");
+if (weekPhone && weekFacts.length) {
+var weekModes = ["rings", "planb", "live"];
+var setWeekFocus = function (mode) {
+weekModes.forEach(function (m) {
+weekPhone.classList.toggle("wk-" + m, m === mode);
+});
+weekPhone.classList.toggle("wk-on", !!mode);
+weekFacts.forEach(function (el) {
+el.classList.toggle("is-on", el.getAttribute("data-week-focus") === mode);
+});
+if (mode === "rings" && !reducedMotion) {
+resetRings();
+requestAnimationFrame(function () { requestAnimationFrame(fillRings); });
+}
+};
+var weekCur = "";
+var weekPtr = 0;
+weekFacts.forEach(function (el) {
+var mode = el.getAttribute("data-week-focus");
+el.addEventListener("pointerenter", function (e) {
+if (e.pointerType !== "mouse") return;
+weekCur = mode; setWeekFocus(mode);
+});
+el.addEventListener("pointerdown", function () { weekPtr = Date.now(); });
+el.addEventListener("focus", function () {
+if (Date.now() - weekPtr < 600) return;
+weekCur = mode; setWeekFocus(mode);
+});
+el.addEventListener("click", function (e) {
+if (e.pointerType === "mouse") return;
+weekCur = weekCur === mode ? "" : mode;
+setWeekFocus(weekCur);
+});
+});
+var weekFactsWrap = weekFacts[0].parentNode;
+weekFactsWrap.addEventListener("pointerleave", function (e) {
+if (e.pointerType !== "mouse") return;
+weekCur = ""; setWeekFocus("");
+});
+}
 /* ------------------------------------------------------------------------
 7. Multi-Page Router, Light-First Navigation & Dark Section Detection
 ------------------------------------------------------------------------ */
@@ -9450,8 +9559,9 @@ var DESKTOP_KEYFRAMES = [
 { p: 0.34, px: -195, py: 0, rx: 8, ry: 17, rz: -2, sc: 1.02 },
 { p: 0.49, px: -195, py: 0, rx: 6, ry: 14, rz: 0, sc: 1.0 },
 { p: 0.6, px: 195, py: 0, rx: 8, ry: -17, rz: 2, sc: 1.02 },
-{ p: 0.74, px: 195, py: 0, rx: 6, ry: -14, rz: 0, sc: 1.0 },
-{ p: 0.85, px: -200, py: 0, rx: 6, ry: 15, rz: -1, sc: 1.01 },
+{ p: 0.72, px: 195, py: 0, rx: 6, ry: -14, rz: 0, sc: 1.0 },
+{ p: 0.81, px: -200, py: 0, rx: 6, ry: 15, rz: -1, sc: 1.01 },
+{ p: 0.9, px: -200, py: 0, rx: 4, ry: 12, rz: 0, sc: 1.0 },
 { p: 1.0, px: -200, py: 0, rx: 4, ry: 12, rz: 0, sc: 1.0 },
 ];
 /* Mobile scroll-driven 3D turning keyframes (centered phone rotates dynamically on scroll) */
@@ -9656,7 +9766,7 @@ applyPose(curPose);
 springRunning = true;
 requestAnimationFrame(stepSpring);
 }
-var sceneIdx = p < 0.27 ? 0 : p < 0.53 ? 1 : p < 0.78 ? 2 : 3;
+var sceneIdx = p < 0.27 ? 0 : p < 0.53 ? 1 : p < 0.76 ? 2 : 3;
 if (sceneIdx !== currentScene) {
 setScene(sceneIdx);
 }

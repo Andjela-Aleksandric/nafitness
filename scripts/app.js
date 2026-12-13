@@ -784,6 +784,50 @@ document.documentElement.classList.add("js");
     fillRings();
   }
 
+  /* Week facts drive the phone beside them: hover, focus or tap */
+  var weekPhone = $("#week-iphone");
+  var weekFacts = $$("[data-week-focus]");
+  if (weekPhone && weekFacts.length) {
+    var weekModes = ["rings", "planb", "live"];
+    var setWeekFocus = function (mode) {
+      weekModes.forEach(function (m) {
+        weekPhone.classList.toggle("wk-" + m, m === mode);
+      });
+      weekPhone.classList.toggle("wk-on", !!mode);
+      weekFacts.forEach(function (el) {
+        el.classList.toggle("is-on", el.getAttribute("data-week-focus") === mode);
+      });
+      if (mode === "rings" && !reducedMotion) {
+        resetRings();
+        requestAnimationFrame(function () { requestAnimationFrame(fillRings); });
+      }
+    };
+    var weekCur = "";
+    var weekPtr = 0;
+    weekFacts.forEach(function (el) {
+      var mode = el.getAttribute("data-week-focus");
+      el.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
+        weekCur = mode; setWeekFocus(mode);
+      });
+      el.addEventListener("pointerdown", function () { weekPtr = Date.now(); });
+      el.addEventListener("focus", function () {
+        if (Date.now() - weekPtr < 600) return;
+        weekCur = mode; setWeekFocus(mode);
+      });
+      el.addEventListener("click", function (e) {
+        if (e.pointerType === "mouse") return;
+        weekCur = weekCur === mode ? "" : mode;
+        setWeekFocus(weekCur);
+      });
+    });
+    var weekFactsWrap = weekFacts[0].parentNode;
+    weekFactsWrap.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse") return;
+      weekCur = ""; setWeekFocus("");
+    });
+  }
+
   /* ------------------------------------------------------------------------
      7. Multi-Page Router, Light-First Navigation & Dark Section Detection
      ------------------------------------------------------------------------ */
@@ -977,8 +1021,9 @@ document.documentElement.classList.add("js");
     { p: 0.34, px: -195, py: 0, rx: 8, ry: 17, rz: -2, sc: 1.02 },
     { p: 0.49, px: -195, py: 0, rx: 6, ry: 14, rz: 0, sc: 1.0 },
     { p: 0.6, px: 195, py: 0, rx: 8, ry: -17, rz: 2, sc: 1.02 },
-    { p: 0.74, px: 195, py: 0, rx: 6, ry: -14, rz: 0, sc: 1.0 },
-    { p: 0.85, px: -200, py: 0, rx: 6, ry: 15, rz: -1, sc: 1.01 },
+    { p: 0.72, px: 195, py: 0, rx: 6, ry: -14, rz: 0, sc: 1.0 },
+    { p: 0.81, px: -200, py: 0, rx: 6, ry: 15, rz: -1, sc: 1.01 },
+    { p: 0.9, px: -200, py: 0, rx: 4, ry: 12, rz: 0, sc: 1.0 },
     { p: 1.0, px: -200, py: 0, rx: 4, ry: 12, rz: 0, sc: 1.0 },
   ];
 
@@ -1199,7 +1244,7 @@ document.documentElement.classList.add("js");
       requestAnimationFrame(stepSpring);
     }
 
-    var sceneIdx = p < 0.27 ? 0 : p < 0.53 ? 1 : p < 0.78 ? 2 : 3;
+    var sceneIdx = p < 0.27 ? 0 : p < 0.53 ? 1 : p < 0.76 ? 2 : 3;
     if (sceneIdx !== currentScene) {
       setScene(sceneIdx);
     }
