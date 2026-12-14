@@ -945,6 +945,8 @@ document.documentElement.classList.add("js");
       }
     }
 
+    /* a page switch cancels any inertial scroll still running from the old page */
+    if (window.naLenis) window.naLenis.scrollTo(window.scrollY, { immediate: true, force: true });
     if (options.scrollToId) {
       var anchor = $(options.scrollToId);
       if (anchor) {
@@ -954,6 +956,7 @@ document.documentElement.classList.add("js");
       }
     } else if (!options.preserveScroll) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      if (window.naLenis) window.naLenis.scrollTo(0, { immediate: true, force: true });
     }
 
     requestAnimationFrame(function () {
