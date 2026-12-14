@@ -1760,3 +1760,209 @@ document.documentElement.classList.add("js");
     openModal();
   }
 })();
+
+/* ==========================================================================
+   Editorial motion layer (Dec 14)
+   - headings rise word by word from behind a mask as they enter
+   - one statement per page lights up word by word while you scroll past it
+   - nav links and buttons roll their label on hover
+   - soft inertial wheel scrolling on desktop (Lenis), never on touch
+   Everything is skipped when the visitor prefers reduced motion.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var root = document.getElementById("vrh");
+  if (!root) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var docEl = document.documentElement;
+  docEl.classList.add("na-motion");
+
+  function each(list, fn) {
+    Array.prototype.forEach.call(list, fn);
+  }
+
+  /* Wrap every word of an element (keeping <em>, <strong>, <br>) into spans */
+  function splitWords(el, outerCls, innerCls) {
+    var words = [];
+    function walk(node) {
+      var kids = Array.prototype.slice.call(node.childNodes);
+      kids.forEach(function (child) {
+        if (child.nodeType === 3) {
+          var parts = child.nodeValue.split(/(\s+)/);
+          if (parts.length === 1 && !parts[0]) return;
+          var frag = document.createDocumentFragment();
+          parts.forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+              return;
+            }
+            var outer = document.createElement("span");
+            outer.className = outerCls;
+            if (innerCls) {
+              var inner = document.createElement("span");
+              inner.className = innerCls;
+              inner.textContent = part;
+              outer.appendChild(inner);
+            } else {
+              outer.textContent = part;
+            }
+            frag.appendChild(outer);
+            words.push(outer);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1 && child.tagName !== "BR" && child.tagName !== "svg") {
+          walk(child);
+        }
+      });
+    }
+    walk(el);
+    return words;
+  }
+
+  /* 1. Word-by-word light-up while scrolling past a statement */
+  var lights = [];
+  each(root.querySelectorAll("[data-light]"), function (el) {
+    var words = splitWords(el, "lw");
+    if (!words.length) return;
+    el.classList.add("light-ready");
+    lights.push({ el: el, words: words, lit: 0 });
+  });
+
+  function updateLights() {
+    var vh = window.innerHeight;
+    lights.forEach(function (item) {
+      var r = item.el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2 || r.height === 0) return;
+      /* starts lighting when the line reaches 85% of the screen, done at 45% */
+      var start = vh * 0.85;
+      var end = vh * 0.45 - r.height * 0.5;
+      var p = (start - r.top) / (start - end);
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+      var n = Math.round(p * item.words.length);
+      if (n === item.lit) return;
+      for (var i = Math.min(n, item.lit); i < Math.max(n, item.lit); i++) {
+        item.words[i].classList.toggle("on", i < n);
+      }
+      item.lit = n;
+    });
+  }
+
+  /* 2. Headings rise word by word as they come into view */
+  var heads = [];
+  each(root.querySelectorAll("h1, h2"), function (h) {
+    if (h.hasAttribute("data-light") || h.closest(".cinema-stage, #prijava")) return;
+    var words = splitWords(h, "mw", "mw-i");
+    words.forEach(function (w, i) {
+      w.firstChild.style.transitionDelay = Math.min(i * 55, 650) + "ms";
+    });
+    h.classList.add("split-ready");
+    heads.push(h);
+  });
+  var headIo = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("split-in");
+          headIo.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0, rootMargin: "0px 0px -8% 0px" }
+  );
+  heads.forEach(function (h) {
+    headIo.observe(h);
+  });
+
+  /* 3. Rolling labels on hover (desktop only) */
+  if (fine) {
+    var rollTargets = document.querySelectorAll(".nav-links a, #vrh a.btn, #vrh .btn[type=submit], .nav-cta");
+    each(rollTargets, function (el) {
+      if (el.closest("#prijava") || el.querySelector(".roll")) return;
+      each(Array.prototype.slice.call(el.childNodes), function (node) {
+        if (node.nodeType !== 3 || !node.nodeValue.trim()) return;
+        var label = node.nodeValue.trim();
+        var roll = document.createElement("span");
+        roll.className = "roll";
+        var inner = document.createElement("span");
+        inner.className = "roll-i";
+        inner.setAttribute("data-t", label);
+        inner.textContent = label;
+        roll.appendChild(inner);
+        var lead = /^\s/.test(node.nodeValue) ? " " : "";
+        var tail = /\s$/.test(node.nodeValue) ? " " : "";
+        var frag = document.createDocumentFragment();
+        if (lead) frag.appendChild(document.createTextNode(lead));
+        frag.appendChild(roll);
+        if (tail) frag.appendChild(document.createTextNode(tail));
+        el.replaceChild(frag, node);
+      });
+      el.classList.add("has-roll");
+    });
+  }
+
+  /* 4. Scroll loop: one rAF per frame, only while something scrolls */
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      updateLights();
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("hashchange", function () {
+    setTimeout(onScroll, 60);
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-route]")) setTimeout(onScroll, 80);
+  });
+  onScroll();
+
+  /* 5. Soft inertial wheel scrolling on desktop */
+  if (fine) {
+    var startLenis = function () {
+      if (!window.Lenis || window.naLenis) return;
+      var lenis = new window.Lenis({
+        lerp: 0.11,
+        wheelMultiplier: 0.95,
+        smoothWheel: true,
+        syncTouch: false,
+        prevent: function (node) {
+          return !!(node.closest && node.closest("#prijava, #msheet, [data-lenis-prevent]"));
+        },
+      });
+      window.naLenis = lenis;
+      function raf(t) {
+        lenis.raf(t);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+      /* pause while the application form or mobile menu is open */
+      var lockTargets = [document.getElementById("prijava"), document.getElementById("msheet")];
+      var syncLock = function () {
+        var locked = lockTargets.some(function (n) {
+          return n && n.classList.contains("open");
+        });
+        if (locked) lenis.stop();
+        else lenis.start();
+      };
+      if ("MutationObserver" in window) {
+        var mo = new MutationObserver(syncLock);
+        lockTargets.forEach(function (n) {
+          if (n) mo.observe(n, { attributes: true, attributeFilter: ["class"] });
+        });
+      }
+    };
+    var s = document.createElement("script");
+    s.src = "./public/assets/js/lenis.min.js";
+    s.async = true;
+    s.onload = startLenis;
+    document.head.appendChild(s);
+  }
+})();

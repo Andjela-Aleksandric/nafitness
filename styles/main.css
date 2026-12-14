@@ -8408,3 +8408,62 @@ html { -webkit-tap-highlight-color: transparent; }
   #vrh .hero-copy .hero-actions { order: 3; margin-top: 28px; justify-content: center; }
 }
 #vrh .duo-live-grid { touch-action: pan-y; }
+
+/* ==========================================================================
+   Editorial motion layer (Dec 14): masked word rise on headings, scroll
+   light-up statement, rolling hover labels, inertial wheel scroll (Lenis).
+   Only transform + opacity animate. Off for prefers-reduced-motion (JS skips it).
+   ========================================================================== */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent], .lenis #prijava, .lenis #msheet { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Headings: each word rises from behind its own mask */
+.na-motion #vrh .split-ready .mw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0 0.14em;
+  margin: -0.06em 0 -0.14em;
+}
+.na-motion #vrh .split-ready .mw-i {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  transition: transform 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: transform;
+}
+.na-motion #vrh .split-ready.split-in .mw-i { transform: none; will-change: auto; }
+.na-motion #vrh .site-page:not(.active) .split-ready .mw-i { transition: none; }
+
+/* Statement that lights up word by word while scrolling */
+.na-motion #vrh .light-ready .lw {
+  opacity: 0.16;
+  transition: opacity 380ms linear;
+}
+.na-motion #vrh .light-ready .lw.on { opacity: 1; }
+
+/* Rolling labels: the text slides up and a copy rolls in from below */
+.has-roll .roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.12em 0;
+  margin: -0.12em 0;
+}
+.has-roll .roll-i {
+  position: relative;
+  display: inline-block;
+  transition: transform 560ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+.has-roll .roll-i::after {
+  content: attr(data-t);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.24em);
+  white-space: nowrap;
+}
+.has-roll:hover .roll-i,
+.has-roll:focus-visible .roll-i { transform: translate3d(0, calc(-100% - 0.24em), 0); }
