@@ -2162,7 +2162,7 @@ document.documentElement.classList.add("js");
       pfUpdate();
     }
     /* O nama: kartice uleću sa strane; na telefonu prevlačenje sa tačkama */
-    var duo = document.querySelector(".duo-cards");
+    var duo = document.querySelector(".tm-duo, .duo-cards");
     if (duo) {
       new IntersectionObserver(function (en, o) {
         if (en[0].isIntersecting) { duo.classList.add("is-in"); o.disconnect(); }

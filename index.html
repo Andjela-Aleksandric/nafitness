@@ -8818,6 +8818,66 @@ transition: transform 320ms var(--ease), border-color 320ms var(--ease);
 .s7-extra { padding-top: 12px; }
 .s7-extra li { font-size: 0.8rem; padding: 8px 11px; }
 }
+.tm-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(36px, 5vw, 64px); }
+.tm {
+display: grid;
+grid-template-rows: auto 1fr;
+border-radius: 30px;
+overflow: hidden;
+background: #fff;
+border: 1px solid rgba(63, 15, 35, 0.1);
+box-shadow: 0 34px 70px -50px rgba(63, 15, 35, 0.6);
+transition: transform 400ms var(--ease);
+}
+.tm:hover { transform: translateY(-4px); }
+.tm-top {
+position: relative;
+display: grid;
+gap: 18px;
+padding: clamp(24px, 3vw, 34px);
+background:
+radial-gradient(90% 80% at 100% 0%, rgba(214, 165, 133, 0.28), transparent 60%),
+linear-gradient(155deg, #34121f 0%, #1c0a14 75%);
+color: #fff;
+}
+.tm-a .tm-top { background: radial-gradient(90% 80% at 0% 0%, rgba(214, 165, 133, 0.28), transparent 60%), linear-gradient(205deg, #4a1a2e 0%, #1c0a14 75%); }
+.tm-role { font: 700 0.72rem/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+#vrh .tm-top h3 { margin: 8px 0 0; font: 500 clamp(2.6rem, 5vw, 3.6rem)/0.95 var(--display); color: #fff; }
+.tm-180 { position: absolute; top: clamp(22px, 3vw, 32px); right: clamp(22px, 3vw, 32px); font: 500 1.05rem/1 var(--display); color: rgba(214, 165, 133, 0.75); border: 1px solid rgba(214, 165, 133, 0.45); border-radius: 999px; padding: 6px 11px; transform: rotate(-8deg); }
+.tm-power { margin: 0; font: 400 1.12rem/1.4 var(--display); color: #f0e4e9; }
+.tm-power span { display: block; margin-bottom: 4px; font: 700 0.68rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: #7dd3a0; }
+#vrh .tm-top strong.hl { color: #fff; background: linear-gradient(transparent 64%, rgba(214, 165, 133, 0.45) 64%); }
+.tm-body { display: grid; grid-template-rows: auto auto 1fr auto; gap: 22px; padding: clamp(22px, 3vw, 32px); }
+#vrh .tm-quote { margin: 0; font: 500 1.22rem/1.3 var(--display); color: #5c1a33; }
+.tm-lbl { display: block; margin-bottom: 12px; font: 700 0.7rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--l-faint); }
+.tm-stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tm-stats li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+.tm-stats span { font-size: 0.9rem; color: #3a2530; }
+.tm-stats b { font: 500 1.1rem/1 var(--display); color: #1f0d16; }
+.tm-stats i { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: rgba(92, 26, 51, 0.08); overflow: hidden; }
+.tm-stats em { display: block; height: 100%; width: var(--v); border-radius: 6px; background: linear-gradient(90deg, #5c1a33, #a05a78); transform-origin: left; transform: scaleX(0); transition: transform 1400ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tm-stats li:last-child em { background: #b4505f; }
+.tm-stats li:last-child b { color: #b4505f; }
+.tm-duo.is-in .tm-stats em { transform: scaleX(1); }
+.tm-duo.is-in .tm-stats li:nth-child(2) em { transition-delay: 200ms; }
+.tm-duo.is-in .tm-stats li:nth-child(3) em { transition-delay: 400ms; }
+.no-js .tm-stats em, .tm-stats em { will-change: transform; }
+.tm-does { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: d; }
+.tm-does li { counter-increment: d; display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; }
+.tm-does li::before { content: counter(d); grid-row: 1 / 3; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(214, 165, 133, 0.22); color: #5c1a33; font: 600 0.82rem/1 var(--body); }
+.tm-does b { font: 600 0.98rem/1.3 var(--body); color: #1f0d16; }
+.tm-does span { font-size: 0.88rem; line-height: 1.4; color: var(--l-muted); }
+.tm-creds { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid rgba(63, 15, 35, 0.1); display: flex; flex-wrap: wrap; gap: 6px; }
+.tm-creds li { padding: 7px 12px; border-radius: 999px; background: #f5eee7; font: 600 0.8rem/1.2 var(--body); color: #3a2530; }
+@media (max-width: 760px) {
+.tm-duo { grid-template-columns: 1fr; }
+.tm-body { gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .tm-stats em { transform: none; transition: none; } }
+#vrh .tone-light .tm-top h3 { color: #fff !important; }
+#vrh .tone-light .tm-top .tm-power { color: #f0e4e9 !important; }
+#vrh .tone-light .tm-quote { color: #5c1a33 !important; }
+.tm-id { padding-right: 70px; }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -9835,47 +9895,34 @@ transition: transform 320ms var(--ease), border-color 320ms var(--ease);
           </figure>
         </div>
 
-        <div class="duo-cards pc-duo">
-          <article class="pc pc-n" tabindex="0" aria-label="Natalija, kartica">
-            <div class="pc-in">
-              <div class="pc-face pc-front">
-                <div class="pc-top"><span class="pc-role">Ishrana · Suplementi · Zdravlje</span><span class="pc-180">180</span></div>
-                <h3>Natalija</h3>
-                <p class="pc-power"><span>Supermoć</span>Pretvara tvoje nalaze u <strong class="hl">plan za ručak</strong>.</p>
-                <ul class="pc-stats"><li><span>Ishrana i nalazi</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Hormoni</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Tolerancija za salatu bez preliva</span><b class="tabular">0</b><i><em style="--v:0%"></em></i></li></ul>
-                <span class="pc-turn pc-more">Upoznaj bolje ↻</span>
-              </div>
-              <div class="pc-face pc-back">
-                <div class="pc-top"><span class="pc-role">Ishrana · Suplementi · Zdravlje</span><span class="pc-180">180</span></div>
-                <h3>Natalija</h3>
-                <p class="pc-lead">Ishrana kao stil života, ne dijeta i restrikcija. <strong class="hl">Život je realno prekratak za salatu bez preliva.</strong></p>
-                <ul class="pc-pills"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li><li>Hormoni i nalazi</li></ul>
-                <ul class="pc-focus pc-focus2"><li><strong>Ishrana po tvom ritmu</strong>Ukusna i jednostavna, pa kuhinja više nije drugi posao.</li><li><strong>Suplementi koje je nauka dokazala</strong>Ništa ti ne prodaje i ne naseda na marketinške trikove.</li><li><strong>Ciklus, perimenopauza, IR, Hašimoto i kandida</strong>Plan koji radi sa njima i vodi ka boljim nalazima.</li></ul>
-                <span class="pc-turn">Nazad ↻</span>
-              </div>
+        <div class="tm-duo">
+          <article class="tm tm-n">
+            <header class="tm-top">
+              <div class="tm-id"><span class="tm-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3></div>
+              <span class="tm-180" aria-hidden="true">180</span>
+              <p class="tm-power"><span>Supermoć</span>Pretvara tvoje nalaze u <strong class="hl">plan za ručak</strong>.</p>
+            </header>
+            <div class="tm-body">
+              <p class="tm-quote">„Život je realno prekratak za salatu bez preliva.“</p>
+              <div class="tm-block"><span class="tm-lbl">Statistika</span><ul class="tm-stats"><li><span>Ishrana i nalazi</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Hormoni</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Tolerancija za salatu bez preliva</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
+              <div class="tm-block"><span class="tm-lbl">Kod nje dobijaš</span><ol class="tm-does"><li><b>Ishranu po tvom ritmu</b><span>Ukusna i jednostavna, kuhinja nije drugi posao.</span></li><li><b>Suplemente koje je nauka dokazala</b><span>Bez marketinških trikova.</span></li><li><b>Plan za tvoje nalaze</b><span>Ciklus, perimenopauza, IR, Hašimoto i kandida.</span></li></ol></div>
+              <ul class="tm-creds"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li></ul>
             </div>
           </article>
-          <article class="pc pc-a" tabindex="0" aria-label="Anđela, kartica">
-            <div class="pc-in">
-              <div class="pc-face pc-front">
-                <div class="pc-top"><span class="pc-role">Snaga · Kondicija · Podaci</span><span class="pc-180">180</span></div>
-                <h3>Anđela</h3>
-                <p class="pc-power"><span>Supermoć</span>Pretvara brojke sa sata u <strong class="hl">jače noge</strong>.</p>
-                <ul class="pc-stats"><li><span>Programiranje snage</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Kilometri u nogama</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Strpljenje za „krećem od ponedeljka“</span><b class="tabular">0</b><i><em style="--v:0%"></em></i></li></ul>
-                <span class="pc-turn pc-more">Upoznaj bolje ↻</span>
-              </div>
-              <div class="pc-face pc-back">
-                <div class="pc-top"><span class="pc-role">Snaga · Kondicija · Podaci</span><span class="pc-180">180</span></div>
-                <h3>Anđela</h3>
-                <p class="pc-lead">Mlađe nikad nećemo biti, pa hajde da budemo <strong class="hl">jače i brže</strong>. Njen teren je programiranje treninga snage i kondicije.</p>
-                <ul class="pc-pills"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li><li>Stručnjak za podatke</li></ul>
-                <ul class="pc-focus pc-focus2"><li><strong>Snaga sa progresijom</strong>Jasan plan napretka i ciljevi.</li><li><strong>Kondicija koja traje</strong>Trčanje, triatlon, HYROX ili stepenice bez zadihivanja.</li><li><strong>San, puls i sat</strong>Prevedeni u jasne odluke i merljive ciljeve.</li></ul>
-                <span class="pc-turn">Nazad ↻</span>
-              </div>
+          <article class="tm tm-a">
+            <header class="tm-top">
+              <div class="tm-id"><span class="tm-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3></div>
+              <span class="tm-180" aria-hidden="true">180</span>
+              <p class="tm-power"><span>Supermoć</span>Pretvara brojke sa sata u <strong class="hl">jače noge</strong>.</p>
+            </header>
+            <div class="tm-body">
+              <p class="tm-quote">„Hajde da budemo jače i brže.“</p>
+              <div class="tm-block"><span class="tm-lbl">Statistika</span><ul class="tm-stats"><li><span>Programiranje snage</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Kilometri u nogama</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Strpljenje za „krećem od ponedeljka“</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
+              <div class="tm-block"><span class="tm-lbl">Kod nje dobijaš</span><ol class="tm-does"><li><b>Snagu sa progresijom</b><span>Jasan plan napretka i ciljevi.</span></li><li><b>Kondiciju koja traje</b><span>Trčanje, triatlon, HYROX ili stepenice.</span></li><li><b>Odluke iz brojki</b><span>San, puls i sat u merljivim ciljevima.</span></li></ol></div>
+              <ul class="tm-creds"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li></ul>
             </div>
           </article>
         </div>
-        <div class="duo-swipe-hint" aria-hidden="true"><i class="on"></i><i></i></div>
         <div class="about-promise2 rv">
           <p class="ap-big">Ako nas slušaš, napredak je siguran. <em>To ti obećavamo.</em></p>
           <p class="ap-small">Ako nas ne slušaš, i dalje smo tu. Samo malo glasnije.</p>
@@ -12185,7 +12232,7 @@ document.addEventListener("click", function () { setTimeout(pfUpdate, 80); });
 pfUpdate();
 }
 /* O nama: kartice uleću sa strane; na telefonu prevlačenje sa tačkama */
-var duo = document.querySelector(".duo-cards");
+var duo = document.querySelector(".tm-duo, .duo-cards");
 if (duo) {
 new IntersectionObserver(function (en, o) {
 if (en[0].isIntersecting) { duo.classList.add("is-in"); o.disconnect(); }
