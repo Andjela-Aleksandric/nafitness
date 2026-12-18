@@ -1882,7 +1882,7 @@ document.documentElement.classList.add("js");
 
   /* 3. Rolling labels on hover (desktop only) */
   if (fine) {
-    var rollTargets = document.querySelectorAll(".nav-links a, #vrh a.btn, #vrh .btn[type=submit], .nav-cta");
+    var rollTargets = document.querySelectorAll("#vrh a.btn, #vrh .btn[type=submit]");
     each(rollTargets, function (el) {
       if (el.closest("#prijava") || el.querySelector(".roll")) return;
       each(Array.prototype.slice.call(el.childNodes), function (node) {
@@ -1981,55 +1981,47 @@ document.documentElement.classList.add("js");
     });
   });
 
-  /* Početna: koraci u krugu. Blok stoji, a skrol vodi korak po korak (01 -> 04) i puni luk */
+  /* Početna: 4 koraka. Blok stoji, a skrol vozi karte s desna na levo (01 -> 04 -> Sistem 180) */
   (function () {
-    var track = document.getElementById("kp-track");
-    var sw = document.getElementById("steps-wrap");
-    if (!track || !sw) return;
-    var panes = Array.prototype.slice.call(sw.querySelectorAll(".kc-pane"));
-    var nodes = Array.prototype.slice.call(sw.querySelectorAll(".kc-node"));
-    var prog = document.getElementById("kc-prog");
-    var now = document.getElementById("kp-now");
+    var track = document.getElementById("hs-track");
+    var rail = document.getElementById("hs-rail");
+    if (!track || !rail) return;
+    var cards = Array.prototype.slice.call(rail.querySelectorAll(".hs-card[data-k]"));
+    var steps = Array.prototype.slice.call(track.querySelectorAll(".hs-step"));
+    var view = rail.parentNode;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var last = -1, ticking = false, pinned = !reduce;
+    var last = -1, ticking = false;
     function setIdx(i) {
       if (i === last) return;
       last = i;
-      panes.forEach(function (el, k) {
-        el.classList.toggle("is-active", k === i);
-        el.classList.toggle("is-done", k < i);
-      });
-      nodes.forEach(function (el, k) {
-        el.classList.toggle("is-active", k === i);
-        el.classList.toggle("is-done", k < i);
-      });
-      Array.prototype.forEach.call(sw.querySelectorAll(".kc-mobile-text p"), function (el, k) { el.classList.toggle("is-active", k === i); });
-      if (now) now.textContent = "0" + (i + 1);
-      sw.classList.toggle("loop-on", i >= 2);
+      cards.forEach(function (el, k) { el.classList.toggle("is-active", k === i); el.classList.toggle("is-done", k < i); });
+      steps.forEach(function (el, k) { el.classList.toggle("is-active", k === i); el.classList.toggle("is-done", k < i); });
     }
-    sw.classList.add("is-on");
-    if (!pinned) {
+    if (reduce) {
+      track.classList.add("hs-free");
       setIdx(0);
-      if (prog) prog.style.strokeDashoffset = "0";
-      nodes.forEach(function (el, k) { el.addEventListener("click", function () { setIdx(k); }); });
       return;
     }
-    track.classList.add("kp-on");
+    track.classList.add("hs-on");
     function span() { return track.offsetHeight - track.firstElementChild.offsetHeight; }
     function update() {
       ticking = false;
       var sp = span();
-      if (sp <= 0) { setIdx(panes.length - 1); return; }
-      var p = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / sp));
-      if (prog) prog.style.strokeDashoffset = (100 - (4 + p * 96)).toFixed(2);
-      setIdx(Math.min(panes.length - 1, Math.floor(p * panes.length * 0.999)));
+      var p = sp > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / sp)) : 1;
+      var dist = Math.max(0, rail.scrollWidth - view.clientWidth);
+      rail.style.transform = "translate3d(" + (-p * dist).toFixed(1) + "px,0,0)";
+      steps.forEach(function (el, k) {
+        var f = Math.min(1, Math.max(0, p * 4.4 - k));
+        el.style.setProperty("--f", f.toFixed(3));
+      });
+      setIdx(Math.min(cards.length - 1, Math.floor(p * 4.4 * 0.999)));
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
-    nodes.forEach(function (el, k) {
+    steps.forEach(function (el, k) {
       el.addEventListener("click", function () {
-        var y = track.getBoundingClientRect().top + window.scrollY + span() * ((k + 0.5) / panes.length);
+        var y = track.getBoundingClientRect().top + window.scrollY + span() * ((k + 0.5) / 4.4);
         if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
       });
     });
@@ -2072,10 +2064,70 @@ document.documentElement.classList.add("js");
     }
     window.addEventListener("load", centerFirst);
     centerFirst();
+    var zoom = document.getElementById("appx-zoom");
+    var zi = 0;
+    function showZoom(k) {
+      if (!zoom) return;
+      zi = (k + items.length) % items.length;
+      var it = items[zi];
+      document.getElementById("appx-zoom-img").src = it.querySelector("img").getAttribute("src");
+      document.getElementById("appx-zoom-img").alt = it.querySelector("img").alt;
+      document.getElementById("appx-zoom-n").textContent = "0" + (zi + 1) + " / 0" + items.length;
+      document.getElementById("appx-zoom-t").textContent = it.getAttribute("data-t");
+      document.getElementById("appx-zoom-p").textContent = it.getAttribute("data-p");
+      document.getElementById("appx-zoom-d").textContent = it.getAttribute("data-d");
+      zoom.classList.remove("swap");
+      void zoom.offsetWidth;
+      zoom.classList.add("swap");
+    }
+    function openZoom(k) {
+      if (!zoom) return;
+      showZoom(k);
+      zoom.hidden = false;
+      requestAnimationFrame(function () { zoom.classList.add("is-open"); });
+      document.documentElement.classList.add("appx-lock");
+      if (window.naLenis) window.naLenis.stop();
+      zoom.querySelector(".appx-zoom-x").focus({ preventScroll: true });
+    }
+    function closeZoom() {
+      if (!zoom || zoom.hidden) return;
+      zoom.classList.remove("is-open");
+      document.documentElement.classList.remove("appx-lock");
+      if (window.naLenis) window.naLenis.start();
+      setTimeout(function () { zoom.hidden = true; }, 320);
+      items[zi].focus({ preventScroll: true });
+    }
+    if (zoom) {
+      (document.getElementById("vrh") || document.body).appendChild(zoom);
+      zoom.querySelector(".appx-zoom-x").addEventListener("click", closeZoom);
+      zoom.querySelector(".appx-zoom-prev").addEventListener("click", function () { showZoom(zi - 1); });
+      zoom.querySelector(".appx-zoom-next").addEventListener("click", function () { showZoom(zi + 1); });
+      zoom.addEventListener("click", function (e) { if (e.target === zoom) closeZoom(); });
+      document.addEventListener("keydown", function (e) {
+        if (zoom.hidden) return;
+        if (e.key === "Escape") closeZoom();
+        else if (e.key === "ArrowRight") showZoom(zi + 1);
+        else if (e.key === "ArrowLeft") showZoom(zi - 1);
+      });
+      var sx = null;
+      zoom.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      zoom.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        sx = null;
+        if (Math.abs(dx) > 50) showZoom(zi + (dx < 0 ? 1 : -1));
+      });
+    }
     items.forEach(function (it, k) {
       it.addEventListener("click", function () {
-        if (window.innerWidth > 900) return;
-        row.scrollTo({ left: it.offsetLeft - (row.clientWidth - it.offsetWidth) / 2, behavior: "smooth" });
+        if (window.innerWidth <= 900 && k !== cur) {
+          row.scrollTo({ left: it.offsetLeft - (row.clientWidth - it.offsetWidth) / 2, behavior: "smooth" });
+          return;
+        }
+        openZoom(k);
+      });
+      it.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(k); }
       });
     });
   })();
@@ -2115,7 +2167,7 @@ document.documentElement.classList.add("js");
       new IntersectionObserver(function (en, o) {
         if (en[0].isIntersecting) { duo.classList.add("is-in"); o.disconnect(); }
       }, { threshold: 0.15 }).observe(duo);
-      var dDots = duo.querySelectorAll(".duo-swipe-hint i");
+      var dDots = document.querySelectorAll(".duo-swipe-hint i");
       var cards = duo.querySelectorAll(".pc");
       Array.prototype.forEach.call(cards, function (c) {
         function flip() { c.classList.toggle("is-flipped"); }
@@ -2206,4 +2258,13 @@ document.documentElement.classList.add("js");
       }, { threshold: 0.6 }).observe(list);
     }
   })();
+})();
+
+/* Sistem 180: tri pravila se okreću na klik */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".rule-in"), function (b) {
+    b.addEventListener("click", function () {
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    });
+  });
 })();
