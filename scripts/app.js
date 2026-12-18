@@ -2268,3 +2268,32 @@ document.documentElement.classList.add("js");
     });
   });
 })();
+
+/* Sistem 180: tabla ulazi deo po deo, pa se pravila sama okrenu jedno za drugim */
+(function () {
+  var page = document.querySelector('.site-page[data-page="program"]');
+  var s7 = document.querySelector(".s7");
+  if (!page || !s7) return;
+  var rules = Array.prototype.slice.call(document.querySelectorAll(".s7-rules .rule-in"));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var touched = false;
+  rules.forEach(function (b) { b.addEventListener("click", function () { touched = true; }); });
+  function run() {
+    if (page.hidden) { s7.classList.remove("s7-go"); return; }
+    s7.classList.remove("s7-go");
+    void s7.offsetWidth;
+    requestAnimationFrame(function () { s7.classList.add("s7-go"); });
+  }
+  new MutationObserver(run).observe(page, { attributes: true, attributeFilter: ["hidden"] });
+  run();
+  if (reduce || !("IntersectionObserver" in window) || !rules.length) return;
+  var box = document.querySelector(".s7-rules .rules");
+  var io = new IntersectionObserver(function (en) {
+    if (!en[0].isIntersecting || touched) return;
+    io.disconnect();
+    rules.forEach(function (b, i) {
+      setTimeout(function () { if (!touched) b.setAttribute("aria-pressed", "true"); }, 700 + i * 650);
+    });
+  }, { threshold: 0.55 });
+  io.observe(box);
+})();
