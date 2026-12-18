@@ -872,6 +872,7 @@ document.documentElement.classList.add("js");
 
   var ROUTE_META = {
     home: { hash: "", title: "Natalija & Anđela | Sistem 180" },
+    pregled: { hash: "#pregled", title: "Pregled saradnje | Natalija & Anđela" },
     program: { hash: "#program", title: "Sistem 180 | Natalija & Anđela" },
     aplikacija: { hash: "#aplikacija", title: "Aplikacija Sistem 180 | Natalija & Anđela" },
     "o-nama": { hash: "#o-nama", title: "O nama | Natalija & Anđela" },
@@ -881,6 +882,7 @@ document.documentElement.classList.add("js");
   function resolvePageFromLocation() {
     var h = (window.location.hash || "").toLowerCase();
     if (h === "#program" || h === "#kako" || h === "#za-koga") return "program";
+    if (h === "#pregled" || h === "#pocnimo") return "pregled";
     if (h === "#aplikacija") return "aplikacija";
     if (h === "#o-nama") return "o-nama";
     if (h === "#pitanja") return "pitanja";
@@ -1980,4 +1982,48 @@ document.documentElement.classList.add("js");
       else window.scrollTo({ top: y, behavior: "smooth" });
     });
   });
+
+  /* Početna: koraci saradnje ulaze jedan po jedan */
+  (function () {
+    var sw = document.getElementById("steps-wrap");
+    if (!sw) return;
+    if (!("IntersectionObserver" in window)) { sw.classList.add("is-on"); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { sw.classList.add("is-on"); io.disconnect(); }
+      });
+    }, { threshold: 0.25 });
+    io.observe(sw);
+  })();
+
+  /* Početna: klik na tab menja ekran aplikacije, sam se vrti dok ne klikneš */
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-app-tab]"));
+    var shots = document.querySelectorAll("#app-shots img");
+    if (!tabs.length || !shots.length) return;
+    var cur = 0, timer = null, userPicked = false, visible = false;
+    function show(i) {
+      cur = i;
+      tabs.forEach(function (t, k) {
+        t.classList.toggle("is-on", k === i);
+        t.setAttribute("aria-selected", k === i ? "true" : "false");
+      });
+      Array.prototype.forEach.call(shots, function (im, k) { im.classList.toggle("is-on", k === i); });
+    }
+    function tick() {
+      if (userPicked || !visible || document.hidden) return;
+      show((cur + 1) % tabs.length);
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener("click", function () {
+        userPicked = true;
+        show(k);
+        if (t.scrollIntoView && window.innerWidth <= 700) t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      });
+    });
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.4 }).observe(document.getElementById("app-shots"));
+      timer = setInterval(tick, 3600);
+    }
+  })();
 })();
