@@ -1981,48 +1981,55 @@ document.documentElement.classList.add("js");
     });
   });
 
-  /* Početna: blok sa koracima stoji, a skrol vodi korak po korak (01 -> 04) */
+  /* Početna: koraci u krugu. Blok stoji, a skrol vodi korak po korak (01 -> 04) i puni luk */
   (function () {
     var track = document.getElementById("kp-track");
     var sw = document.getElementById("steps-wrap");
     if (!track || !sw) return;
-    var steps = Array.prototype.slice.call(sw.querySelectorAll(".step4"));
-    var fill = sw.querySelector(".steps-rail i");
+    var panes = Array.prototype.slice.call(sw.querySelectorAll(".kc-pane"));
+    var nodes = Array.prototype.slice.call(sw.querySelectorAll(".kc-node"));
+    var prog = document.getElementById("kc-prog");
     var now = document.getElementById("kp-now");
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    sw.classList.add("is-on");
-    if (reduce || !steps.length) return;
-    track.classList.add("kp-on");
-    var last = -1, ticking = false;
+    var last = -1, ticking = false, pinned = !reduce;
     function setIdx(i) {
       if (i === last) return;
       last = i;
-      steps.forEach(function (el, k) {
+      panes.forEach(function (el, k) {
         el.classList.toggle("is-active", k === i);
         el.classList.toggle("is-done", k < i);
-        el.classList.toggle("is-next", k > i);
       });
+      nodes.forEach(function (el, k) {
+        el.classList.toggle("is-active", k === i);
+        el.classList.toggle("is-done", k < i);
+      });
+      Array.prototype.forEach.call(sw.querySelectorAll(".kc-mobile-text p"), function (el, k) { el.classList.toggle("is-active", k === i); });
       if (now) now.textContent = "0" + (i + 1);
       sw.classList.toggle("loop-on", i >= 2);
     }
+    sw.classList.add("is-on");
+    if (!pinned) {
+      setIdx(0);
+      if (prog) prog.style.strokeDashoffset = "0";
+      nodes.forEach(function (el, k) { el.addEventListener("click", function () { setIdx(k); }); });
+      return;
+    }
+    track.classList.add("kp-on");
+    function span() { return track.offsetHeight - track.firstElementChild.offsetHeight; }
     function update() {
       ticking = false;
-      var r = track.getBoundingClientRect();
-      var pin = track.firstElementChild;
-      var span = track.offsetHeight - pin.offsetHeight;
-      if (span <= 0) { setIdx(steps.length - 1); return; }
-      var p = Math.min(1, Math.max(0, -r.top / span));
-      if (fill) fill.style.transform = "scaleX(" + (0.08 + p * 0.92).toFixed(3) + ")";
-      setIdx(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+      var sp = span();
+      if (sp <= 0) { setIdx(panes.length - 1); return; }
+      var p = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / sp));
+      if (prog) prog.style.strokeDashoffset = (100 - (4 + p * 96)).toFixed(2);
+      setIdx(Math.min(panes.length - 1, Math.floor(p * panes.length * 0.999)));
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
-    steps.forEach(function (el, k) {
+    nodes.forEach(function (el, k) {
       el.addEventListener("click", function () {
-        var pin = track.firstElementChild;
-        var span = track.offsetHeight - pin.offsetHeight;
-        var y = track.getBoundingClientRect().top + window.scrollY + span * ((k + 0.5) / steps.length);
+        var y = track.getBoundingClientRect().top + window.scrollY + span() * ((k + 0.5) / panes.length);
         if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
       });
     });
@@ -2109,9 +2116,14 @@ document.documentElement.classList.add("js");
         if (en[0].isIntersecting) { duo.classList.add("is-in"); o.disconnect(); }
       }, { threshold: 0.15 }).observe(duo);
       var dDots = duo.querySelectorAll(".duo-swipe-hint i");
-      var cards = duo.querySelectorAll(".duo-card");
+      var cards = duo.querySelectorAll(".pc");
+      Array.prototype.forEach.call(cards, function (c) {
+        function flip() { c.classList.toggle("is-flipped"); }
+        c.addEventListener("click", flip);
+        c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+      });
       duo.addEventListener("scroll", function () {
-        var k = duo.scrollLeft > (cards[0].offsetWidth / 2) ? 1 : 0;
+        var k = cards[0] && duo.scrollLeft > (cards[0].offsetWidth / 2) ? 1 : 0;
         Array.prototype.forEach.call(dDots, function (d, i) { d.classList.toggle("on", i === k); });
       }, { passive: true });
     }
@@ -2129,6 +2141,69 @@ document.documentElement.classList.add("js");
         });
       }, { threshold: 0.1 });
       Array.prototype.forEach.call(faqs, function (f) { fo.observe(f); });
+    }
+  })();
+
+  /* Početna: boja pozadine prati sekciju na sredini ekrana; kartice "Šta dobijaš" se blago smanjuju kad ih sledeća prekrije */
+  (function () {
+    var home = document.querySelector(".home-flow");
+    if (!home) return;
+    var secs = Array.prototype.slice.call(home.querySelectorAll(":scope > section[data-tone]"));
+    var body = document.body, cur = "";
+    function setTone(t) {
+      if (t === cur) return;
+      cur = t;
+      body.classList.toggle("tone-sand", t === "sand");
+      body.classList.toggle("tone-plum", t === "plum");
+    }
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#gs-stack .gs-card"));
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    secs.forEach(function (s) { if (!s.classList.contains("hero") && s.id !== "koraci") s.classList.add("tone-pre"); });
+    var tk = false;
+    function update() {
+      tk = false;
+      if (home.hidden) { setTone(""); return; }
+      var vh = window.innerHeight, mid = vh * 0.5, tone = "";
+      secs.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.top <= mid && r.bottom > mid) tone = s.getAttribute("data-tone");
+        if (r.top < vh * 0.82) s.classList.remove("tone-pre");
+      });
+      setTone(tone === "ivory" ? "" : tone);
+      if (reduce) return;
+      for (var i = 0; i < cards.length - 1; i++) {
+        var a = cards[i].getBoundingClientRect(), b = cards[i + 1].getBoundingClientRect();
+        var d = Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height)));
+        cards[i].style.transform = d > 0 ? "scale(" + (1 - d * 0.05).toFixed(4) + ")" : "";
+        cards[i].style.opacity = d > 0 ? (1 - d * 0.35).toFixed(3) : "";
+      }
+    }
+    function req() { if (!tk) { tk = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    window.addEventListener("hashchange", function () { setTimeout(update, 50); });
+    document.addEventListener("click", function () { setTimeout(update, 60); });
+    update();
+  })();
+
+  /* Šta da (ne) očekuješ: prekidač NE -> DA; sam se prebaci kad sekcija stigne do sredine ekrana */
+  (function () {
+    var sw = document.getElementById("yn-switch"), list = document.getElementById("yn");
+    if (!sw || !list) return;
+    var touched = false;
+    function set(on) {
+      sw.setAttribute("aria-checked", on ? "true" : "false");
+      list.classList.toggle("is-yes", on);
+    }
+    sw.addEventListener("click", function () { touched = true; set(sw.getAttribute("aria-checked") !== "true"); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        en.forEach(function (e) {
+          if (touched) return;
+          if (e.isIntersecting) setTimeout(function () { if (!touched) set(true); }, 900);
+          else if (e.boundingClientRect.top > 0) set(false);
+        });
+      }, { threshold: 0.6 }).observe(list);
     }
   })();
 })();

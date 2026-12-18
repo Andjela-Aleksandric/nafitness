@@ -7823,6 +7823,492 @@ padding: 4px clamp(20px, 4vw, 44px) 16px;
 @media (prefers-reduced-motion: reduce) {
 #vrh .pf.js-lit .pf-step, .js .duo-cards .duo-card, .js .faq-wrap .faq-item { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+#kp-track .kp-pin > .wrap {
+display: grid;
+grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+align-items: center;
+gap: clamp(24px, 4vw, 64px);
+}
+#kp-track .kp-head { display: grid; gap: 4px; align-content: center; }
+#kp-track .kp-head .sec-head { margin-bottom: 8px; }
+#kp-track .kp-count { display: block; margin: 0; }
+.kc-hint { font: 600 0.82rem/1.3 var(--body); letter-spacing: 0.06em; color: var(--l-faint); text-transform: uppercase; margin-top: 14px; }
+.kc {
+position: relative;
+width: min(100%, 580px, calc(100vh - 190px));
+aspect-ratio: 1;
+margin: 0 auto;
+}
+.kc-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.kc-base { fill: none; stroke: rgba(92, 26, 51, 0.14); stroke-width: 1.2; }
+.kc-prog {
+fill: none;
+stroke: url(#arc-champagne);
+stroke-width: 2.6;
+stroke-linecap: round;
+stroke-dasharray: 100;
+stroke-dashoffset: 96;
+transform: rotate(-90deg);
+transform-origin: 100px 100px;
+}
+.kc-weekly {
+fill: none;
+stroke: #5c1a33;
+stroke-width: 1.1;
+stroke-dasharray: 2 3;
+opacity: 0;
+transition: opacity 500ms var(--ease);
+}
+.kc-node {
+position: absolute;
+z-index: 2;
+display: grid;
+justify-items: center;
+gap: 8px;
+padding: 0;
+border: 0;
+background: none;
+cursor: pointer;
+transform: translate(-50%, -50%);
+font: inherit;
+}
+.kc-n0 { left: 50%; top: 6%; }
+.kc-n1 { left: 94%; top: 50%; }
+.kc-n2 { left: 50%; top: 94%; }
+.kc-n3 { left: 6%; top: 50%; }
+.kc-node b {
+display: grid;
+place-items: center;
+width: 54px;
+height: 54px;
+border-radius: 50%;
+background: #fbf7f3;
+border: 1.5px solid rgba(92, 26, 51, 0.25);
+font: 500 1.1rem/1 var(--display);
+color: #5c1a33;
+transition: transform 500ms var(--ease-spring), background-color 400ms var(--ease), color 400ms var(--ease), border-color 400ms var(--ease), box-shadow 400ms var(--ease);
+}
+.kc-node span {
+position: absolute;
+white-space: nowrap;
+font: 650 0.86rem/1.2 var(--body);
+color: var(--l-muted);
+transition: color 400ms var(--ease);
+}
+.kc-n0 span { bottom: calc(100% + 10px); }
+.kc-n2 span { top: calc(100% + 10px); }
+.kc-n1 span { left: calc(100% + 12px); top: 50%; transform: translateY(-50%); }
+.kc-n3 span { right: calc(100% + 12px); top: 50%; transform: translateY(-50%); }
+.kc-node.is-done b { background: var(--gold); border-color: var(--gold); color: #1f0c16; }
+.kc-node.is-active b {
+background: #5c1a33;
+border-color: #5c1a33;
+color: #fff;
+transform: scale(1.22);
+box-shadow: 0 0 0 8px rgba(92, 26, 51, 0.1), 0 16px 30px -12px rgba(92, 26, 51, 0.6);
+}
+.kc-node.is-active span { color: #1f0d16; }
+.kc-node:hover b { border-color: #5c1a33; }
+.kc-center {
+position: absolute;
+inset: 19%;
+border-radius: 50%;
+background: #fff;
+box-shadow: 0 30px 70px -40px rgba(63, 15, 35, 0.55), inset 0 0 0 1px rgba(92, 26, 51, 0.08);
+display: grid;
+place-items: center;
+}
+.kc-pane {
+grid-area: 1 / 1;
+width: 78%;
+display: grid;
+justify-items: center;
+gap: 8px;
+text-align: center;
+opacity: 0;
+transform: translateY(18px) scale(0.97);
+transition: opacity 450ms var(--ease), transform 600ms var(--ease);
+pointer-events: none;
+}
+.kc-pane.is-done { transform: translateY(-18px) scale(0.97); }
+.kc-pane.is-active { opacity: 1; transform: none; pointer-events: auto; transition-delay: 120ms; }
+.kc-pane-n { font: 500 2rem/1 var(--display); color: var(--gold); }
+#vrh .kc-pane h3 { margin: 0; font: 500 clamp(1.3rem, 2vw, 1.65rem)/1.15 var(--display); color: #1f0d16; }
+#vrh .kc-pane p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--l-muted); }
+.kc-pane .step4-tags { justify-content: center; }
+.kc-pane .step4-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.kc-pane .step4-list li { display: inline-block; padding: 5px 10px; border-radius: 999px; background: rgba(92,26,51,.06); font-size: 0.82rem; }
+.kc-pane .step4-list li::before { content: "✓ "; }
+.kc-pane .step4-again { margin: 4px 0 0; padding: 0; border: 0; color: #5c1a33; justify-content: center; font-size: 0.84rem; }
+.kc-weekly-label {
+position: absolute;
+left: 2%;
+bottom: 4%;
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 6px 12px;
+border-radius: 999px;
+background: #fff;
+border: 1px dashed rgba(92, 26, 51, 0.4);
+font: 650 0.78rem/1 var(--body);
+color: #5c1a33;
+opacity: 0;
+transform: translateY(8px);
+transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+}
+.kc-weekly-label svg { width: 14px; height: 14px; }
+.steps-wrap.loop-on .kc-weekly-label { opacity: 1; transform: none; }
+.steps-wrap.loop-on .kc-weekly { opacity: 0.7; }
+.steps-wrap.loop-on .kc-weekly-label svg { animation: loopSpin 2.4s var(--ease) 1; }
+@media (max-width: 900px) {
+#kp-track .kp-pin > .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#kp-track .kp-head { grid-template-columns: 1fr auto; align-items: end; }
+#kp-track .kp-head .sec-head { margin: 0; }
+#kp-track .kp-head h2 { font-size: 1.6rem; }
+#kp-track .kp-count { font-size: 2.3rem; }
+.kc-hint { display: none; }
+.kc { width: min(76vw, calc(100vh - 380px), 360px); margin-top: 30px; }
+.kc-node b { width: 40px; height: 40px; font-size: 0.95rem; }
+.kc-node span { display: none; }
+.kc-center { inset: 22%; }
+.kc-pane { width: 70%; }
+.kc-pane > :not(.kc-pane-n):not(h3) { display: none; }
+.kc-pane-n { font-size: 1.4rem; }
+#vrh .kc-pane h3 { font-size: 1.05rem; }
+.kc-weekly-label { left: -4px; bottom: -6px; font-size: 0.72rem; padding: 5px 9px; }
+.kc-mobile-text { display: block; min-height: 92px; text-align: center; margin-top: 22px; }
+}
+@media (min-width: 901px) { .kc-mobile-text { display: none; } }
+.kc-mobile-text { position: relative; }
+.kc-mobile-text p {
+position: absolute;
+inset: 0 0 auto;
+margin: 0;
+font-size: 0.98rem;
+line-height: 1.5;
+color: var(--l-muted);
+opacity: 0;
+transform: translateY(10px);
+transition: opacity 400ms var(--ease), transform 500ms var(--ease);
+}
+.kc-mobile-text p.is-active { opacity: 1; transform: none; }
+.gs-head { margin-bottom: clamp(28px, 3vw, 40px); }
+.gs-stack { display: grid; gap: clamp(18px, 2.4vw, 28px); padding-bottom: 8px; }
+.gs-card {
+position: sticky;
+top: calc(100px + var(--k) * 16px);
+display: grid;
+grid-template-columns: 150px minmax(0, 1fr) minmax(0, 0.9fr);
+align-items: center;
+gap: clamp(20px, 3vw, 48px);
+min-height: 230px;
+padding: clamp(26px, 3vw, 44px);
+border-radius: 28px;
+border: 1px solid rgba(92, 26, 51, 0.1);
+box-shadow: 0 -10px 40px -24px rgba(63, 15, 35, 0.35), 0 30px 60px -44px rgba(63, 15, 35, 0.45);
+transform-origin: center top;
+will-change: transform;
+}
+.gs-c0 { background: #ffffff; }
+.gs-c1 { background: #f8efe8; }
+.gs-c2 { background: #f1e2d8; }
+.gs-c3 { background: linear-gradient(150deg, #34121f, #1c0a14); border-color: rgba(214, 165, 133, 0.35); }
+.gs-left { display: grid; gap: 14px; justify-items: start; }
+.gs-n { font: 500 clamp(3rem, 5vw, 4.4rem)/0.9 var(--display); color: var(--gold); }
+.gs-ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(92, 26, 51, 0.07); color: #5c1a33; }
+.gs-ic svg { width: 24px; height: 24px; }
+#vrh .gs-card h3 { margin: 0 0 10px; font: 500 clamp(1.6rem, 2.6vw, 2.3rem)/1.08 var(--display); color: #1f0d16; }
+#vrh .gs-card p { margin: 0; font-size: 1.04rem; line-height: 1.55; color: var(--l-muted); }
+.gs-chips { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; justify-items: start; }
+.gs-chips li {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 9px 14px;
+border-radius: 999px;
+background: rgba(255, 255, 255, 0.7);
+border: 1px solid rgba(92, 26, 51, 0.12);
+font: 600 0.88rem/1.2 var(--body);
+color: #3a2530;
+}
+.gs-chips li::before { content: "✓"; color: var(--gold); font-weight: 700; }
+#vrh .gs-c3 h3 { color: #fff; }
+#vrh .gs-c3 p { color: #d9c9cf; }
+#vrh .gs-c3 strong.hl { color: #fff; background: linear-gradient(transparent 64%, rgba(214, 165, 133, 0.42) 64%); }
+.gs-c3 .gs-ic { background: rgba(214, 165, 133, 0.16); color: var(--gold); }
+.gs-c3 .gs-chips li { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); color: #efe3e8; }
+.gs-extra {
+list-style: none;
+margin: clamp(36px, 4vw, 56px) 0 0;
+padding: 0;
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 10px 12px;
+}
+.gs-extra li {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 11px 18px;
+border-radius: 999px;
+background: #fff;
+border: 1px solid rgba(92, 26, 51, 0.14);
+font: 650 0.92rem/1.2 var(--body);
+color: #1f0d16;
+}
+.gs-extra li span { color: var(--gold); }
+@media (max-width: 900px) {
+.gs-card {
+grid-template-columns: minmax(0, 1fr);
+gap: 14px;
+min-height: 0;
+top: calc(78px + var(--k) * 12px);
+padding: 24px 22px;
+border-radius: 22px;
+}
+.gs-left { grid-auto-flow: column; align-items: center; justify-content: space-between; width: 100%; }
+.gs-n { font-size: 2.6rem; }
+.gs-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gs-chips li { padding: 7px 11px; font-size: 0.8rem; }
+}
+body { transition: background-color 900ms cubic-bezier(0.4, 0, 0.2, 1); }
+body.tone-sand { background-color: #f3e9e1; }
+body.tone-plum { background-color: #1a0a12; }
+#vrh .home-flow > section {
+background: transparent !important;
+box-shadow: none !important;
+border-radius: 0 !important;
+margin-top: 0 !important;
+transition: color 700ms var(--ease);
+}
+#vrh .home-flow > section::before { display: none !important; }
+#vrh .home-flow > .sec.sec-c { padding: clamp(90px, 11vw, 160px) 0; }
+#vrh .home-flow > .home-film-sec { padding: clamp(40px, 6vw, 90px) 0 clamp(90px, 11vw, 160px); }
+#vrh .home-flow > #koraci { padding: clamp(40px, 5vw, 70px) 0; }
+#vrh .home-flow > .hero { padding-bottom: clamp(70px, 8vw, 120px); }
+#vrh .home-flow .tone-light.tone-sand { background: transparent !important; }
+.js #vrh .home-flow > section:not(.hero):not(#koraci) > .wrap {
+opacity: 1;
+transform: none;
+}
+.js #vrh .home-flow > section.tone-pre > .wrap { opacity: 0.25; transform: translateY(40px) scale(0.985); }
+.js #vrh .home-flow > section > .wrap { transition: opacity 900ms var(--ease), transform 1000ms var(--ease); }
+html { background: #fbf7f3; }
+@media (prefers-reduced-motion: reduce) {
+body { transition: none; }
+.js #vrh .home-flow > section.tone-pre > .wrap { opacity: 1; transform: none; }
+}
+.yn-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 3.4vw, 44px); }
+.yn-head h2 { margin: 12px 0 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.04; }
+.yn-switch {
+display: inline-flex; align-items: center; gap: 14px;
+padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(92,26,51,.18);
+background: #fff; cursor: pointer; font: inherit;
+box-shadow: 0 16px 34px -24px rgba(63,15,35,.5);
+}
+.yn-lbl { font: 700 1rem/1 var(--display); letter-spacing: .08em; transition: color 400ms var(--ease), opacity 400ms; }
+.yn-lbl-no { color: #b4505f; }
+.yn-lbl-yes { color: rgba(31,13,22,.3); }
+.yn-track { position: relative; width: 74px; height: 38px; border-radius: 999px; background: #e9d6d9; transition: background-color 500ms var(--ease); }
+.yn-track i { position: absolute; top: 4px; left: 4px; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: 0 4px 10px rgba(63,15,35,.3); transition: transform 600ms var(--ease-spring); }
+.yn-on .yn-track, .yn-switch[aria-checked="true"] .yn-track { background: #7dd3a0; }
+.yn-switch[aria-checked="true"] .yn-track i { transform: translateX(36px); }
+.yn-switch[aria-checked="true"] .yn-lbl-no { color: rgba(31,13,22,.3); }
+.yn-switch[aria-checked="true"] .yn-lbl-yes { color: #2f8f5b; }
+.yn { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.yn-row {
+position: relative;
+display: grid;
+min-height: 96px;
+border-radius: 22px;
+overflow: hidden;
+perspective: 900px;
+}
+.yn-no, .yn-yes {
+grid-area: 1 / 1;
+display: flex; align-items: center; gap: 18px;
+padding: 20px clamp(20px, 3vw, 34px);
+border-radius: 22px;
+backface-visibility: hidden;
+transition: transform 700ms cubic-bezier(.2,.8,.2,1), opacity 500ms var(--ease);
+transition-delay: calc(var(--k) * 110ms);
+}
+.yn-no { background: #fff; border: 1px solid rgba(180,80,95,.22); }
+.yn-yes { background: linear-gradient(120deg, #1f0c16, #34121f); color: #fff; transform: rotateX(-90deg); opacity: 0; transform-origin: center top; }
+.yn-x, .yn-v { flex: 0 0 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; font-weight: 700; }
+.yn-x { background: rgba(180,80,95,.12); color: #b4505f; }
+.yn-v { background: #7dd3a0; color: #12301f; }
+.yn-no strong { display: block; font: 500 clamp(1.15rem, 1.8vw, 1.45rem)/1.2 var(--display); color: #1f0d16; text-decoration: line-through; text-decoration-color: rgba(180,80,95,0); text-decoration-thickness: 2px; transition: text-decoration-color 400ms; }
+.yn-no em { font-style: normal; font-size: 0.95rem; color: var(--l-muted); }
+.yn-yes div { font-size: clamp(1rem, 1.5vw, 1.15rem); color: #e8dce1; }
+.yn-yes strong { font: 500 clamp(1.15rem, 1.8vw, 1.45rem)/1.2 var(--display); color: #fff; background: linear-gradient(transparent 64%, rgba(125,211,160,.4) 64%); }
+.yn.is-yes .yn-no { transform: rotateX(90deg); opacity: 0; transform-origin: center bottom; }
+.yn.is-yes .yn-no strong { text-decoration-color: rgba(180,80,95,.8); }
+.yn.is-yes .yn-yes { transform: none; opacity: 1; }
+.yn-tip { margin: 16px 0 0; font-size: 0.85rem; color: var(--l-faint); text-align: center; }
+@media (max-width: 700px) {
+.yn-head { flex-direction: column; align-items: flex-start; }
+.yn-row { min-height: 108px; }
+.yn-no, .yn-yes { gap: 14px; padding: 16px 18px; }
+.yn-x, .yn-v { flex-basis: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .yn-no, .yn-yes { transition: none; } }
+#vrh .tone-light .gs-c3 h3 { color: #fff; }
+#vrh .tone-light .gs-c3 p { color: #d9c9cf; }
+.ht-zero-mark { color: rgba(180, 80, 95, 0.4); font-size: 3rem; }
+#vrh .hero-turn-back .ht-thesis b { color: #b4505f; background: linear-gradient(transparent 66%, rgba(180, 80, 95, 0.14) 66%); }
+.ht-tiles-zero li { position: relative; }
+.ht-tiles-zero li::after {
+content: "✕";
+position: absolute;
+top: 8px;
+right: 10px;
+font-size: 0.7rem;
+color: rgba(180, 80, 95, 0.6);
+}
+#vrh .hero-turn-back .ht-flip-btn {
+background: #7dd3a0;
+border-color: #7dd3a0;
+color: #12301f;
+font-weight: 700;
+animation: zeroPulse 2.2s ease-in-out infinite;
+}
+@keyframes zeroPulse {
+0%, 100% { box-shadow: 0 0 0 0 rgba(125, 211, 160, 0.55); }
+50% { box-shadow: 0 0 0 10px rgba(125, 211, 160, 0); }
+}
+.turn-switch-btn[data-turn-set="180"].active { box-shadow: inset 0 0 0 1px rgba(125, 211, 160, 0.5); }
+.turn-switch-btn[data-turn-set="180"]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #7dd3a0; vertical-align: 1px; }
+@media (prefers-reduced-motion: reduce) { #vrh .hero-turn-back .ht-flip-btn { animation: none; } }
+#vrh .pc-duo { gap: clamp(16px, 2.4vw, 30px); }
+.pc { perspective: 1400px; cursor: pointer; outline: none; }
+.pc-in {
+position: relative;
+display: grid;
+transform-style: preserve-3d;
+transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+min-height: 430px;
+}
+.pc.is-flipped .pc-in { transform: rotateY(180deg); }
+.pc:hover .pc-in { transform: translateY(-6px) rotateX(2deg); }
+.pc.is-flipped:hover .pc-in { transform: rotateY(180deg) translateY(-6px); }
+.pc-face {
+grid-area: 1 / 1;
+display: flex;
+flex-direction: column;
+gap: 16px;
+padding: clamp(24px, 3vw, 36px);
+border-radius: 28px;
+backface-visibility: hidden;
+-webkit-backface-visibility: hidden;
+overflow: hidden;
+position: relative;
+}
+.pc-front {
+background:
+radial-gradient(90% 60% at 100% 0%, rgba(214, 165, 133, 0.3), transparent 60%),
+linear-gradient(155deg, #34121f 0%, #1c0a14 70%);
+color: #fff;
+border: 1px solid rgba(214, 165, 133, 0.4);
+box-shadow: 0 40px 70px -44px rgba(63, 15, 35, 0.8);
+}
+.pc-a .pc-front {
+background:
+radial-gradient(90% 60% at 0% 0%, rgba(214, 165, 133, 0.3), transparent 60%),
+linear-gradient(205deg, #4a1a2e 0%, #1c0a14 70%);
+}
+.pc-back {
+transform: rotateY(180deg);
+background: #fff;
+border: 1px solid rgba(92, 26, 51, 0.16);
+box-shadow: 0 40px 70px -44px rgba(63, 15, 35, 0.5);
+}
+.pc-top { display: flex; justify-content: space-between; align-items: center; }
+.pc-role { font: 700 0.72rem/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.pc-180 { font: 500 1.1rem/1 var(--display); color: rgba(214, 165, 133, 0.6); border: 1px solid rgba(214, 165, 133, 0.4); border-radius: 999px; padding: 5px 10px; }
+#vrh .pc-front h3 { margin: 4px 0 0; font: 500 clamp(2.6rem, 5vw, 3.8rem)/0.95 var(--display); color: #fff; }
+.pc-power { margin: 0; font: 400 1.12rem/1.4 var(--display); color: #f0e4e9; }
+.pc-power span { display: block; margin-bottom: 4px; font: 700 0.68rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: #7dd3a0; }
+#vrh .pc-front strong.hl { color: #fff; background: linear-gradient(transparent 64%, rgba(214, 165, 133, 0.45) 64%); }
+.pc-stats { list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 12px; }
+.pc-stats li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+.pc-stats span { font-size: 0.88rem; color: #d9c9cf; }
+.pc-stats b { font: 500 1.1rem/1 var(--display); color: #fff; }
+.pc-stats i { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.pc-stats em {
+display: block;
+height: 100%;
+width: var(--v);
+border-radius: 6px;
+background: linear-gradient(90deg, #d6a585, #f0c9ae);
+transform-origin: left;
+transform: scaleX(0);
+transition: transform 1400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pc-stats li:last-child em { width: 4%; background: #b4505f; }
+.pc-stats li:last-child b { color: #e58a98; }
+.pc-duo.is-in .pc-stats em { transform: scaleX(1); }
+.pc-duo.is-in .pc-stats li:nth-child(2) em { transition-delay: 200ms; }
+.pc-duo.is-in .pc-stats li:nth-child(3) em { transition-delay: 400ms; }
+.pc-turn { font: 650 0.78rem/1 var(--body); letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.55); align-self: flex-end; }
+.pc-back .pc-turn { color: var(--l-faint); margin-top: auto; }
+#vrh .pc-back h3 { margin: 0; font: 500 2rem/1 var(--display); color: #1f0d16; }
+.pc-pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-pills li { padding: 7px 12px; border-radius: 999px; background: #f5eee7; font: 600 0.82rem/1.2 var(--body); color: #3a2530; }
+.pc-focus { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pc-focus li { display: grid; grid-template-columns: 22px 1fr; font: 600 0.96rem/1.4 var(--body); color: #1f0d16; }
+.pc-focus li::before { content: "✓"; color: var(--gold); }
+@media (max-width: 759px) { .pc-in { min-height: 400px; } #vrh .pc-duo .pc { flex: 0 0 86%; scroll-snap-align: center; } }
+.js .pc-duo .pc { opacity: 0; transform: translateY(30px); transition: opacity 800ms var(--ease), transform 900ms var(--ease); }
+.js .pc-duo .pc-a { transition-delay: 140ms; }
+.js .pc-duo.is-in .pc { opacity: 1; transform: none; }
+#vrh .duo-live-grid { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 760px; margin: 0 auto; }
+#vrh .duo-live-cell {
+position: relative;
+max-width: 82%;
+padding: 14px 18px;
+border-radius: 20px 20px 20px 6px;
+background: #fff;
+border: 1px solid rgba(92, 26, 51, 0.12);
+box-shadow: 0 14px 30px -24px rgba(63, 15, 35, 0.5);
+}
+#vrh .duo-live-cell:nth-child(2) {
+justify-self: end;
+border-radius: 20px 20px 6px 20px;
+background: #5c1a33;
+border-color: #5c1a33;
+}
+#vrh .duo-live-cell:nth-child(2) p { color: #f3e7ec; }
+#vrh .duo-live-cell:nth-child(2) .duo-cell-label { color: var(--gold); }
+#vrh .duo-live-cell.duo-live-outcome {
+justify-self: center;
+max-width: 100%;
+border-radius: 999px;
+background: #7dd3a0;
+border-color: #7dd3a0;
+text-align: center;
+}
+#vrh .duo-live-outcome p { color: #12301f; font-weight: 650; }
+#vrh .duo-live-outcome .duo-cell-label { color: #1f5a3a; }
+#vrh .duo-live-grid.swapping .duo-live-cell { opacity: 0; transform: translateY(8px); }
+#vrh .duo-live-cell { transition: opacity 300ms var(--ease), transform 400ms var(--ease); }
+#vrh .duo-live-cell:nth-child(2) { transition-delay: 120ms; }
+#vrh .duo-live-cell.duo-live-outcome { transition-delay: 240ms; }
+@media (max-width: 700px) { #vrh .duo-live-cell { max-width: 92%; } #vrh .duo-live-cell.duo-live-outcome { border-radius: 18px; } }
+.ht-zero-mark { font: 500 1.35rem/1 var(--body); width: 128px; color: rgba(180, 80, 95, 0.55); white-space: nowrap; }
+#vrh .tone-light .pc-front h3 { color: #fff; }
+#vrh .tone-light .pc-front .pc-power { color: #f0e4e9; }
+#vrh .tone-light .pc-back h3 { color: #1f0d16; }
+#vrh .tone-light .duo-live-cell:nth-child(2) { background: #5c1a33 !important; border-color: #5c1a33 !important; }
+#vrh .tone-light .duo-live-cell:nth-child(2) p { color: #f3e7ec !important; }
+#vrh .tone-light .duo-live-cell:nth-child(2) .duo-cell-label { color: var(--gold) !important; }
+#vrh .tone-light .duo-live-cell:first-child { background: #fff !important; }
+#vrh .tone-light .duo-live-outcome { background: #7dd3a0 !important; border-color: #7dd3a0 !important; }
+#vrh .tone-light .duo-live-outcome p { color: #12301f !important; }
+#vrh .tone-light .duo-live-outcome .duo-cell-label { color: #1f5a3a !important; }
+@media (max-width: 900px) { .kc-weekly-label { left: -10px; bottom: 13%; } }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -7895,8 +8381,8 @@ padding: 4px clamp(20px, 4vw, 44px) 16px;
        PAGE 1: POČETNA (/)
        Light Hero + Dark Curated Paths + Light Saradnja & Booking
        ====================================================================== -->
-  <div class="site-page active" data-page="home">
-    <section class="hero light-sec">
+  <div class="site-page active home-flow" data-page="home">
+    <section class="hero light-sec" data-tone="ivory">
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
@@ -7975,31 +8461,31 @@ padding: 4px clamp(20px, 4vw, 44px) 16px;
                       </div>
 
                       <div class="ht-emblem-row ht-zero-row">
-                        <span class="ht-zero-mark" aria-hidden="true">?</span>
-                        <p class="ht-thesis">Trud je tu, <b>plan nije</b>. A ni rezultat.</p>
+                        <span class="ht-zero-mark" aria-hidden="true">¯\_(ツ)_/¯</span>
+                        <p class="ht-thesis">Trud je tu. <b>Plan je na godišnjem.</b></p>
                       </div>
 
                       <ul class="ht-tiles ht-tiles-zero">
                         <li>
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
-                          <strong>Snaga</strong><span>ista bučica mesecima</span>
+                          <strong>Snaga</strong><span>ista bučica od prošlog leta</span>
                         </li>
                         <li>
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
-                          <strong>Kondicija</strong><span>koleno šalje mejlove</span>
+                          <strong>Kondicija</strong><span>treći sprat = mali Everest</span>
                         </li>
                         <li>
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg>
-                          <strong>Ishrana i suplementacija</strong><span>nagađanje i reklame</span>
+                          <strong>Ishrana i suplementacija</strong><span>salata, pa čokoladica u 16h</span>
                         </li>
                         <li>
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></svg>
-                          <strong>Praćenje</strong><span>niko ne gleda brojke</span>
+                          <strong>Praćenje</strong><span>sat sve zna, ti ne</span>
                         </li>
                       </ul>
 
                       <div class="ht-foot">
-                        <span class="ht-meta">Bez plana · Improvizacija</span>
+                        <span class="ht-meta">Poznato? Okreni karticu.</span>
                         <button class="ht-flip-btn ht-flip-btn-dark" type="button" data-turn-toggle>
                           <span>Okreni za 180°</span>
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
@@ -8016,7 +8502,7 @@ padding: 4px clamp(20px, 4vw, 44px) 16px;
     </section>
 
     <!-- KAKO IZGLEDA SARADNJA: 4 koraka -->
-    <section class="sec sec-c light-sec tone-light tone-sand sec-sheet" id="koraci" aria-label="Kako izgleda saradnja">
+    <section class="sec sec-c light-sec tone-light tone-sand sec-sheet" id="koraci" data-tone="sand" aria-label="Kako izgleda saradnja">
       <div class="kp-track" id="kp-track">
       <div class="kp-pin">
       <div class="wrap">
@@ -8026,83 +8512,123 @@ padding: 4px clamp(20px, 4vw, 44px) 16px;
             <h2>Četiri koraka. <em>Jasno od prvog dana.</em></h2>
           </div>
           <div class="kp-count tabular" aria-hidden="true"><b id="kp-now">01</b><span>/ 04</span></div>
+          <p class="kc-hint">Skroluj i prođi kroz korake ↓</p>
         </div>
 
-        <div class="steps-wrap" id="steps-wrap">
-        <div class="steps-rail" aria-hidden="true"><i></i></div>
-        <ol class="steps4" aria-label="Koraci saradnje">
-          <li class="step4">
-            <span class="step4-n" aria-hidden="true">01</span>
-            <h3>Uvodni razgovor</h3>
+        <div class="steps-wrap kc-wrap" id="steps-wrap">
+          <div class="kc" id="kc">
+            <svg class="kc-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="88" class="kc-base"/>
+              <path class="kc-weekly" d="M 100 188 A 88 88 0 0 1 12 100"/>
+              <circle cx="100" cy="100" r="88" class="kc-prog" id="kc-prog" pathLength="100"/>
+            </svg>
+            <button class="kc-node kc-n0" type="button" data-k="0" aria-label="Korak 1: Uvodni razgovor"><b>01</b><span>Uvodni razgovor</span></button>
+            <button class="kc-node kc-n1" type="button" data-k="1" aria-label="Korak 2: Tvoj plan"><b>02</b><span>Tvoj plan</span></button>
+            <button class="kc-node kc-n2" type="button" data-k="2" aria-label="Korak 3: Nedeljni izveštaj"><b>03</b><span>Nedeljni izveštaj</span></button>
+            <button class="kc-node kc-n3" type="button" data-k="3" aria-label="Korak 4: Stalno praćenje"><b>04</b><span>Stalno praćenje</span></button>
+            <div class="kc-center">
+              <div class="kc-pane" data-k="0">
+                <span class="kc-pane-n">01</span>
+                <h3>Uvodni razgovor</h3>
             <p>Pričamo o tvojim <strong class="hl">ciljevima</strong>, trenutnom stanju i početnom planu.</p>
-          </li>
-          <li class="step4">
-            <span class="step4-n" aria-hidden="true">02</span>
-            <h3>Tvoj plan</h3>
+              </div>
+              <div class="kc-pane" data-k="1">
+                <span class="kc-pane-n">02</span>
+                <h3>Tvoj plan</h3>
             <p>Postavljamo <strong class="hl">merljiv cilj</strong> i nedeljni ritam:</p>
             <ul class="step4-tags"><li>Trening</li><li>Kondicija</li><li>Ishrana</li><li>Suplementacija</li></ul>
-          </li>
-          <li class="step4">
-            <span class="step4-n" aria-hidden="true">03</span>
-            <h3>Nedeljni izveštaj</h3>
+              </div>
+              <div class="kc-pane" data-k="2">
+                <span class="kc-pane-n">03</span>
+                <h3>Nedeljni izveštaj</h3>
             <p>Svake nedelje <strong class="hl">podešavamo plan</strong> prema onome što si uradila:</p>
             <ul class="step4-list"><li>nova trčanja</li><li>nove kilaže za snagu</li><li>ishrana po potrebi</li></ul>
-          </li>
-          <li class="step4 step4-loop">
-            <span class="step4-n" aria-hidden="true">04</span>
-            <h3>Stalno praćenje</h3>
+              </div>
+              <div class="kc-pane kc-pane-loop" data-k="3">
+                <span class="kc-pane-n">04</span>
+                <h3>Stalno praćenje</h3>
             <p>Ti javljaš, mi reagujemo. <strong class="hl">Povratna sprega</strong> koja ne staje.</p>
             <span class="step4-again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/></svg>Poruka ili poziv kad god zatreba</span>
-          </li>
-        </ol>
-        <div class="steps-loop" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/></svg>Koraci 3 i 4 se ponavljaju svake nedelje</span></div>
+              </div>
+            </div>
+            <span class="kc-weekly-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/></svg>3 i 4 svake nedelje</span>
+          </div>
+          <div class="kc-mobile-text" aria-hidden="true">
+            <p class="is-active">Pričamo o tvojim <strong class="hl">ciljevima</strong>, trenutnom stanju i početnom planu.</p>
+            <p>Merljiv cilj i nedeljni ritam: <strong class="hl">trening, kondicija, ishrana, suplementacija</strong>.</p>
+            <p>Svake nedelje podešavamo plan: <strong class="hl">nova trčanja, nove kilaže, ishrana po potrebi</strong>.</p>
+            <p>Ti javljaš, mi reagujemo. <strong class="hl">Poruka ili poziv kad god zatreba.</strong></p>
+          </div>
         </div>
       </div>
       </div>
       </div>
     </section>
 
-    <!-- SISTEM 180: šta je uključeno -->
-    <section class="sec sec-c light-sec tone-light sec-sheet" id="ukljuceno" aria-label="Šta je uključeno u Sistem 180">
+    <!-- SISTEM 180: šta dobijaš (kartice se slažu na skrol) -->
+    <section class="sec sec-c light-sec tone-light" id="ukljuceno" data-tone="ivory" aria-label="Šta dobijaš u Sistemu 180">
       <div class="wrap">
-        <div class="sec-head rv">
+        <div class="sec-head gs-head rv">
           <span class="kicker"><b class="k-num">02</b>Šta dobijaš</span>
-          <h2>Sve u jednom planu.</h2>
+          <h2>Četiri stuba. <em>Jedan plan.</em></h2>
         </div>
-
-        <div class="incl-grid">
-          <article class="incl-card rv">
-            <h3>Snaga bez bola</h3>
-            <p><strong class="hl">Kilaža raste po planu</strong>. Kolena, leđa i ramena rade za tebe.</p>
+        <div class="gs-stack" id="gs-stack">
+          <article class="gs-card gs-c0" style="--k:0">
+            <div class="gs-left">
+              <span class="gs-n">01</span>
+              <span class="gs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>
+            </div>
+            <div class="gs-mid">
+              <h3>Snaga bez bola</h3>
+              <p><strong class="hl">Kilaža raste po planu.</strong> Kolena, leđa i ramena rade za tebe.</p>
+            </div>
+            <ul class="gs-chips"><li>Plan progresije</li><li>Video za svaku vežbu</li><li>Kilaže u aplikaciji</li></ul>
           </article>
-          <article class="incl-card rv" style="--rv-d:60ms">
-            <h3>Kondicija koja traje</h3>
-            <p>Trčanje, bicikl, plivanje ili brzi hod, <strong class="hl">spojeno sa snagom</strong>.</p>
+          <article class="gs-card gs-c1" style="--k:1">
+            <div class="gs-left">
+              <span class="gs-n">02</span>
+              <span class="gs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+            </div>
+            <div class="gs-mid">
+              <h3>Kondicija koja traje</h3>
+              <p>Trčanje, bicikl, plivanje ili brzi hod, <strong class="hl">spojeno sa snagom</strong>.</p>
+            </div>
+            <ul class="gs-chips"><li>Zone pulsa</li><li>Sinhronizacija sa sata</li><li>Od stepenica do polumaratona</li></ul>
           </article>
-          <article class="incl-card rv" style="--rv-d:120ms">
-            <h3>Ishrana i hormoni</h3>
-            <p>Hrana kao <strong class="hl">stil života</strong>, po tvojim nalazima i ritmu.</p>
+          <article class="gs-card gs-c2" style="--k:2">
+            <div class="gs-left">
+              <span class="gs-n">03</span>
+              <span class="gs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg></span>
+            </div>
+            <div class="gs-mid">
+              <h3>Ishrana i hormoni</h3>
+              <p>Hrana kao <strong class="hl">stil života</strong>, po tvojim nalazima i ritmu.</p>
+            </div>
+            <ul class="gs-chips"><li>Ciklus i perimenopauza</li><li>IR, Hašimoto, kandida</li><li>Poslovni ručkovi</li></ul>
           </article>
-          <article class="incl-card rv" style="--rv-d:180ms">
-            <h3>Suplementacija</h3>
-            <p>Samo ono što <strong class="hl">ima smisla i što je nauka dokazala</strong>.</p>
+          <article class="gs-card gs-c3" style="--k:3">
+            <div class="gs-left">
+              <span class="gs-n">04</span>
+              <span class="gs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5a4.95 4.95 0 0 1 7 7l-7 7a4.95 4.95 0 0 1-7-7z"/><path d="M7 10l7 7"/></svg></span>
+            </div>
+            <div class="gs-mid">
+              <h3>Suplementacija</h3>
+              <p>Samo ono što <strong class="hl">ima smisla i što je nauka dokazala</strong>.</p>
+            </div>
+            <ul class="gs-chips"><li>Po nalazu</li><li>Jasne doze</li><li>Ništa ti ne prodajemo</li></ul>
           </article>
         </div>
-
-        <div class="incl-extra rv">
-          <span class="incl-extra-label">Uz to dobijaš</span>
-          <ul>
-            <li><strong>Aplikaciju</strong> sa celim planom</li>
-            <li><strong>Nedeljni izveštaj</strong> i korekcije</li>
-            <li><strong>Plan B</strong> za gužvu i putovanja</li>
-            <li><strong>Dva stručnjaka</strong>: Natalija za ishranu i zdravlje, Anđela za snagu i kondiciju</li>
-          </ul>
-        </div>
+        <ul class="gs-extra rv" aria-label="Uz to dobijaš">
+          <li><span>✓</span>Aplikacija sa celim planom</li>
+          <li><span>✓</span>Nedeljni izveštaj i korekcije</li>
+          <li><span>✓</span>Plan B za gužvu i putovanja</li>
+          <li><span>✓</span>Natalija i Anđela, dva stručnjaka</li>
+        </ul>
       </div>
     </section>
 
     <!-- FILM -->
-    <section class="sec sec-c light-sec tone-light home-film-sec">
+    <section class="sec sec-c light-sec tone-light home-film-sec" data-tone="ivory">
       <div class="wrap">
         <div class="hero-film-wrap rv">
           <div class="film-head">
@@ -8125,7 +8651,7 @@ padding: 4px clamp(20px, 4vw, 44px) 16px;
     </section>
 
     <!-- APLIKACIJA: svi ekrani odjednom -->
-    <section class="sec sec-c dark-sec sec-sheet home-app-sec" id="app-pocetna" aria-label="Aplikacija Sistem 180">
+    <section class="sec sec-c dark-sec sec-sheet home-app-sec" id="app-pocetna" data-tone="plum" aria-label="Aplikacija Sistem 180">
       <div class="wrap">
         <div class="appx-head rv">
           <span class="kicker"><b class="k-num">03</b>Aplikacija</span>
@@ -8160,36 +8686,369 @@ padding: 4px clamp(20px, 4vw, 44px) 16px;
       </div>
     </section>
 
-    <!-- ZA KOGA JE -->
-    <section class="sec sec-c light-sec tone-light tone-sand sec-sheet" id="za-tebe" aria-label="Za koga je Sistem 180">
-      <div class="wrap">
-        <div class="fit-split home-fit">
-          <div class="fit-intro rv">
-            <span class="kicker"><b class="k-num">04</b>Iskreno, unapred</span>
-            <h2>Šta da (ne) <em>očekuješ.</em></h2>
-          </div>
-          <div class="fit-card fit-yes rv">
-            <span class="fit-badge">Očekuj</span>
-            <ul class="fit-list yes">
-              <li><span><strong>Plan za tvoj stvaran raspored</strong>, sa sve gužvom i putovanjima.</span></li>
-              <li><span><strong>Nedeljni izveštaj</strong> i odgovor od nas dve.</span></li>
-              <li><span><strong>Merljiv napredak</strong>: kilaže, tempo, energija.</span></li>
-            </ul>
-          </div>
-          <div class="fit-card fit-no rv" style="--rv-d:100ms">
-            <span class="fit-badge">Ne očekuj</span>
-            <ul class="fit-list no">
-              <li><span><strong>Minus 10 kg za dve nedelje</strong>. To radi samo Photoshop.</span></li>
-              <li><span><strong>Gotov PDF</strong> pa snađi se.</span></li>
-              <li><span><strong>Zabrane i dijete</strong> koje traju do petka.</span></li>
-            </ul>
+    <!-- SCROLL-DRIVEN 3D PHONE CINEMA STAGE (100% Identical Original Animations) -->
+    <section class="cinema-stage" data-tone="plum" aria-label="Interaktivni prikaz modula aplikacije Sistem 180">
+      <div class="cinema-scroll-track" id="cinema-track">
+        <div class="cinema-sticky">
+          <div class="cinema-grid">
+            <div class="story-panels">
+              <div class="story-panel left active" data-panel="0">
+                <span class="kicker">Trening snage</span>
+                <h2>Ne nagađaš težine. <em>Kilaže te već čekaju, sve smo ti spremile.</em></h2>
+              </div>
+
+              <div class="story-panel right" data-panel="1">
+                <span class="kicker">Trčanje i kondicija</span>
+                <h2>Srce i noge <em>napokon u istom ritmu.</em></h2>
+              </div>
+
+              <div class="story-panel left" data-panel="2">
+                <span class="kicker">Ishrana za performans</span>
+                <h2>Treniraš kao profi sportista, a jedeš kao na kupus dijeti? <em>Ne kod nas.</em></h2>
+              </div>
+
+              <div class="story-panel right" data-panel="3">
+                <span class="kicker">Analitika i izveštaji</span>
+                <h2>Jasne brojke, merljiv napredak. <em>Ne mislimo da je bolje, znamo.</em></h2>
+              </div>
+            </div>
+
+            <div class="callouts-layer" id="stage-callouts" aria-hidden="true">
+              <div class="callout callout-1">
+                <strong>Prethodni trening na klik</strong>
+                <span>Odmah vidiš kilažu od prošlog puta.</span>
+              </div>
+              <div class="callout callout-2">
+                <strong>Tajmer i PR automatski</strong>
+                <span>Označiš seriju - odmor kreće sam.</span>
+              </div>
+            </div>
+
+            <div class="stage-phone-layer">
+              <div class="stage-phone-rig" id="phone-rig">
+                <div class="iphone">
+                  <div class="iphone-screen">
+                    <div class="ios-bar">
+                      <span class="tabular">09:41</span>
+                      <div class="ios-island" aria-hidden="true"></div>
+                      <div class="ios-icons" aria-hidden="true">
+                        <svg width="14" height="10" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7" width="2.5" height="5" rx="1"/><rect x="4" y="5" width="2.5" height="7" rx="1"/><rect x="8" y="2.5" width="2.5" height="9.5" rx="1"/><rect x="12" y="0" width="2.5" height="12" rx="1"/></svg>
+                        <svg width="18" height="10" viewBox="0 0 22 11" fill="none"><rect x="0.75" y="0.75" width="17.5" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="2.5" width="12.5" height="6" rx="1.2" fill="currentColor"/><path d="M20 3.5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      </div>
+                    </div>
+
+                    <!-- SCREEN 0: WorkoutLogger -->
+                    <div class="screen-view active" data-screen="0">
+                      <div class="wl-head">
+                        <div>
+                          <div class="app-eyebrow">Nedelja 4 · Snaga A</div>
+                          <div class="app-h">Donji deo</div>
+                        </div>
+                        <span class="wl-timer tabular">38:14</span>
+                      </div>
+
+                      <div class="wl-rest tabular">
+                        <span>Tajmer za odmor</span>
+                        <strong id="wl-rest-time">1:45</strong>
+                      </div>
+
+                      <div class="app-card">
+                        <div class="wl-ex-title">
+                          <h4>Čučanj sa šipkom</h4>
+                          <span class="wl-pr-flag">PR</span>
+                        </div>
+                        <div class="wl-meta">Odmor 2:00 · Tempo 3010 · Plan: 4× 6-8 · RIR 2</div>
+
+                        <div class="wl-table tabular">
+                          <div class="wl-cols">
+                            <span style="text-align:center">Ser.</span>
+                            <span>Prethodno</span>
+                            <span style="text-align:center">kg</span>
+                            <span style="text-align:center">Pon.</span>
+                            <span></span>
+                          </div>
+
+                          <div class="wl-row done">
+                            <span class="wl-set-num warm">W</span>
+                            <span class="wl-prev">40 kg × 8</span>
+                            <span class="wl-cell">40</span>
+                            <span class="wl-cell">8</span>
+                            <button class="wl-chk on" type="button" aria-pressed="true" aria-label="Zagrevanje urađeno">
+                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+                            </button>
+                          </div>
+
+                          <div class="wl-row done">
+                            <span class="wl-set-num">1</span>
+                            <span class="wl-prev">60 kg × 8</span>
+                            <span class="wl-cell">60</span>
+                            <span class="wl-cell">8</span>
+                            <button class="wl-chk on" type="button" aria-pressed="true" aria-label="Serija 1 urađena">
+                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+                            </button>
+                          </div>
+
+                          <div class="wl-row done pr">
+                            <span class="wl-set-num" style="color:var(--accent)">★</span>
+                            <span class="wl-prev">60 kg × 8</span>
+                            <span class="wl-cell">62,5</span>
+                            <span class="wl-cell">8</span>
+                            <button class="wl-chk on" type="button" aria-pressed="true" aria-label="Serija 2 lični rekord urađena">
+                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+                            </button>
+                          </div>
+
+                          <div class="wl-row">
+                            <span class="wl-set-num">3</span>
+                            <span class="wl-prev">60 kg × 7</span>
+                            <span class="wl-cell">62,5</span>
+                            <span class="wl-cell">8</span>
+                            <button class="wl-chk" type="button" aria-pressed="false" aria-label="Označi seriju 3 kao urađenu">
+                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+                            </button>
+                          </div>
+
+                          <div class="wl-row">
+                            <span class="wl-set-num">4</span>
+                            <span class="wl-prev">57,5 kg × 8</span>
+                            <span class="wl-cell">60</span>
+                            <span class="wl-cell">8</span>
+                            <button class="wl-chk" type="button" aria-pressed="false" aria-label="Označi seriju 4 kao urađenu">
+                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="app-card-subtle">
+                        <div style="font-size:11px;font-weight:700;color:var(--ink)">Rumunsko mrtvo dizanje</div>
+                        <div style="font-size:10px;color:var(--muted);margin-top:2px">Sledeća vežba · 3× 8-10 · Odmor 1:30</div>
+                      </div>
+                    </div>
+
+                    <!-- SCREEN 1: RunningView -->
+                    <div class="screen-view" data-screen="1">
+                      <div class="app-top-row">
+                        <div>
+                          <div class="app-eyebrow">Kondicija · Nedelja 4</div>
+                          <div class="app-h">Trčanje i zone</div>
+                        </div>
+                        <span class="wl-timer tabular">Zona 3</span>
+                      </div>
+
+                      <div class="run-stats tabular">
+                        <div class="run-stat">
+                          <span>Ova nedelja</span>
+                          <strong>22,4 km</strong>
+                        </div>
+                        <div class="run-stat">
+                          <span>Prosečan tempo</span>
+                          <strong>5:38 <small style="font-size:10px;color:var(--muted)">/km</small></strong>
+                        </div>
+                      </div>
+
+                      <div class="app-card">
+                        <div class="app-eyebrow">Četvrtak · Tempo trčanje</div>
+                        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-top:2px">50 min · tempo u Zoni 3</div>
+                        <ul class="seg-list tabular">
+                          <li><span>1. Zagrevanje</span><div>10 min · niža Zona 2 · <strong>osećaj 3-4/10</strong></div></li>
+                          <li><span>2. Glavni deo</span><div>30 min · Zona 3 · <strong>osećaj 6-7/10</strong></div></li>
+                          <li><span>3. Hlađenje</span><div>10 min · niža Zona 2 · <strong>osećaj 3-4/10</strong></div></li>
+                        </ul>
+                      </div>
+
+                      <div class="app-card-subtle">
+                        <div style="font-size:11px;font-weight:700;color:var(--ink)">Subota · Dugo trčanje · 12 km</div>
+                        <div style="font-size:10px;color:var(--muted);margin-top:2px">Poslednja 2 km u tempu polumaratona</div>
+                      </div>
+
+                      <div class="gpx-note">
+                        <span><b>GPX / FIT</b> sinhronizacija sa sata</span>
+                        <span style="color:var(--accent)">Učitano ✓</span>
+                      </div>
+                    </div>
+
+                    <!-- SCREEN 2: NutritionView -->
+                    <div class="screen-view" data-screen="2">
+                      <div class="app-top-row">
+                        <div>
+                          <div class="app-eyebrow">Ishrana · Dan treninga</div>
+                          <div class="app-h">Tvoj dnevni cilj</div>
+                        </div>
+                        <span style="font-size:10.5px;color:var(--success);font-weight:700">88%</span>
+                      </div>
+
+                      <div class="macro-grid tabular">
+                        <div class="macro-box">
+                          <div class="macro-top"><span>Kalorije</span><b>Cilj</b></div>
+                          <div class="macro-val">1.950 <span>kcal</span></div>
+                          <div class="mini-bar"><i style="width:88%"></i></div>
+                        </div>
+                        <div class="macro-box">
+                          <div class="macro-top"><span>Proteini</span><b>96%</b></div>
+                          <div class="macro-val">125 <span>/ 130 g</span></div>
+                          <div class="mini-bar"><i style="width:96%"></i></div>
+                        </div>
+                        <div class="macro-box">
+                          <div class="macro-top"><span>Ugljeni hidrati</span><b>86%</b></div>
+                          <div class="macro-val">210 <span>/ 245 g</span></div>
+                          <div class="mini-bar"><i style="width:86%;background:#b9c9d8"></i></div>
+                        </div>
+                        <div class="macro-box">
+                          <div class="macro-top"><span>Masti</span><b>92%</b></div>
+                          <div class="macro-val">62 <span>/ 67 g</span></div>
+                          <div class="mini-bar"><i style="width:92%;background:#9fc1a8"></i></div>
+                        </div>
+                      </div>
+
+                      <div class="meal-list tabular">
+                        <div class="meal-row">
+                          <div>
+                            <strong>Doručak · Posle treninga</strong>
+                            <span>Jaja, tortilja, spanać i grčki jogurt</span>
+                          </div>
+                          <span class="meal-kcal">42 g P</span>
+                        </div>
+                        <div class="meal-row">
+                          <div>
+                            <strong>Ručak · Poslovni dan</strong>
+                            <span>Losos, kinoa, rukola i maslinovo ulje</span>
+                          </div>
+                          <span class="meal-kcal">45 g P</span>
+                        </div>
+                        <div class="meal-row">
+                          <div>
+                            <strong>Večera · Podrška snu</strong>
+                            <span>Ćuretina, pečeno povrće i batat</span>
+                          </div>
+                          <span class="meal-kcal">38 g P</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- SCREEN 3: ProgressView -->
+                    <div class="screen-view" data-screen="3">
+                      <div class="app-top-row">
+                        <div>
+                          <div class="app-eyebrow">Analitika · 12 nedelja</div>
+                          <div class="app-h">Napredak</div>
+                        </div>
+                        <span style="font-size:10.5px;color:var(--accent);font-weight:700">+24%</span>
+                      </div>
+
+                      <div class="ana-chart-box">
+                        <div class="app-top-row">
+                          <span style="font-size:10.5px;color:var(--muted)">Čučanj · radna težina</span>
+                          <strong class="tabular" style="font-size:12px;color:var(--accent)">62,5 kg × 8</strong>
+                        </div>
+                        <svg viewBox="0 0 240 86" fill="none">
+                          <defs>
+                            <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0" stop-color="#d6a585" stop-opacity="0.34"/>
+                              <stop offset="1" stop-color="#d6a585" stop-opacity="0"/>
+                            </linearGradient>
+                          </defs>
+                          <line x1="0" y1="22" x2="240" y2="22" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+                          <line x1="0" y1="52" x2="240" y2="52" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+                          <path d="M6 70 C36 66 64 56 96 48 C132 39 170 28 232 14 L232 84 L6 84 Z" fill="url(#chart-fill)"/>
+                          <path id="prog-line-path" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" d="M6 70 C36 66 64 56 96 48 C132 39 170 28 232 14" stroke="#d6a585" stroke-width="2.4" stroke-linecap="round"/>
+                          <circle cx="232" cy="14" r="4" fill="#faf6f3" stroke="#d6a585" stroke-width="2"/>
+                        </svg>
+                      </div>
+
+                      <div class="pr-table tabular">
+                        <div class="pr-row">
+                          <strong>Čučanj sa šipkom</strong>
+                          <span>62,5 kg × 8 · PR</span>
+                        </div>
+                        <div class="pr-row">
+                          <strong>Rumunsko mrtvo dizanje</strong>
+                          <span>70 kg × 8 · PR</span>
+                        </div>
+                        <div class="pr-row">
+                          <strong>Zgib bez gume</strong>
+                          <span>3 ponavljanja</span>
+                        </div>
+                      </div>
+
+                      <div class="gpx-note">
+                        <span><b>Nedeljni izveštaj</b></span>
+                        <span style="color:var(--success)">Pregledano ✓</span>
+                      </div>
+                    </div>
+
+                    <div class="app-bottom-nav" aria-hidden="true">
+                      <div class="app-nav-it stage-nav-it">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+                        <span>Danas</span>
+                      </div>
+                      <div class="app-nav-it stage-nav-it on" data-nav-scenes="0,1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 6.5v11M17.5 6.5v11M6.5 12h11"/></svg>
+                        <span>Treninzi</span>
+                      </div>
+                      <div class="app-nav-it stage-nav-it" data-nav-scenes="2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg>
+                        <span>Ishrana</span>
+                      </div>
+                      <div class="app-nav-it stage-nav-it" data-nav-scenes="3">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M6 15l4-4 3 3 5-7"/></svg>
+                        <span>Napredak</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cinema-chapters" aria-label="Poglavlja aplikacije">
+              <button class="chap-btn active" type="button">Snaga</button>
+              <button class="chap-btn" type="button">Trčanje</button>
+              <button class="chap-btn" type="button">Ishrana</button>
+              <button class="chap-btn" type="button">Analitika</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ŠTA DA (NE) OČEKUJEŠ: prekidač NE -> DA -->
+    <section class="sec sec-c light-sec tone-light" id="za-tebe" data-tone="sand" aria-label="Šta da očekuješ">
+      <div class="wrap">
+        <div class="yn-head rv">
+          <div>
+            <span class="kicker"><b class="k-num">04</b>Iskreno, unapred</span>
+            <h2>Šta da (ne) <em>očekuješ.</em></h2>
+          </div>
+          <button class="yn-switch" id="yn-switch" type="button" role="switch" aria-checked="false">
+            <span class="yn-lbl yn-lbl-no">NE</span>
+            <span class="yn-track"><i></i></span>
+            <span class="yn-lbl yn-lbl-yes">DA</span>
+          </button>
+        </div>
+        <ol class="yn" id="yn">
+          <li class="yn-row" style="--k:0">
+            <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Minus 10 kg za dve nedelje.</strong><em>To radi samo Photoshop.</em></div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Merljiv napredak</strong> kilaže, tempo i energija rastu iz nedelje u nedelju.</div></div>
+          </li>
+          <li class="yn-row" style="--k:1">
+            <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Gotov PDF, pa snađi se.</strong><em>PDF ne odgovara na poruke.</em></div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Nedeljni izveštaj</strong> i odgovor od nas dve, svake nedelje.</div></div>
+          </li>
+          <li class="yn-row" style="--k:2">
+            <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Dijeta koja traje do petka.</strong><em>Salata nije obrok, salata je dekoracija.</em></div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Pravi obroci</strong> koje voliš, po tvom ritmu i nalazima.</div></div>
+          </li>
+          <li class="yn-row" style="--k:3">
+            <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Plan za idealnu nedelju.</strong><em>Takva ne postoji. Proverile smo.</em></div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Plan B od 25 minuta</strong> za gužvu, put i dan kad sve gori.</div></div>
+          </li>
+        </ol>
+        <p class="yn-tip">Prebaci prekidač ili samo skroluj, sam se okrene.</p>
+      </div>
+    </section>
+
     <!-- CTA -->
-    <section class="sec sec-c light-sec tone-light sec-sheet pregled-cta" id="pocnimo" aria-label="Zakaži uvodni poziv">
+    <section class="sec sec-c light-sec tone-light sec-sheet pregled-cta" id="pocnimo" data-tone="ivory" aria-label="Zakaži uvodni poziv">
       <div class="wrap pregled-cta-inner rv">
         <h2>Što da <em>ne počnemo?</em></h2>
         <p class="lead">Popuni kratku prijavu i izaberi termin za uvodni poziv od 30 minuta.</p>
@@ -8571,330 +9430,7 @@ padding: 4px clamp(20px, 4vw, 44px) 16px;
       </div>
     </section>
 
-    <!-- SCROLL-DRIVEN 3D PHONE CINEMA STAGE (100% Identical Original Animations) -->
-    <section class="cinema-stage" aria-label="Interaktivni prikaz modula aplikacije Sistem 180">
-      <div class="cinema-scroll-track" id="cinema-track">
-        <div class="cinema-sticky">
-          <div class="cinema-grid">
-            <div class="story-panels">
-              <div class="story-panel left active" data-panel="0">
-                <span class="kicker">Trening snage</span>
-                <h2>Ne nagađaš težine. <em>Kilaže te već čekaju, sve smo ti spremile.</em></h2>
-              </div>
 
-              <div class="story-panel right" data-panel="1">
-                <span class="kicker">Trčanje i kondicija</span>
-                <h2>Srce i noge <em>napokon u istom ritmu.</em></h2>
-              </div>
-
-              <div class="story-panel left" data-panel="2">
-                <span class="kicker">Ishrana za performans</span>
-                <h2>Treniraš kao profi sportista, a jedeš kao na kupus dijeti? <em>Ne kod nas.</em></h2>
-              </div>
-
-              <div class="story-panel right" data-panel="3">
-                <span class="kicker">Analitika i izveštaji</span>
-                <h2>Jasne brojke, merljiv napredak. <em>Ne mislimo da je bolje, znamo.</em></h2>
-              </div>
-            </div>
-
-            <div class="callouts-layer" id="stage-callouts" aria-hidden="true">
-              <div class="callout callout-1">
-                <strong>Prethodni trening na klik</strong>
-                <span>Odmah vidiš kilažu od prošlog puta.</span>
-              </div>
-              <div class="callout callout-2">
-                <strong>Tajmer i PR automatski</strong>
-                <span>Označiš seriju - odmor kreće sam.</span>
-              </div>
-            </div>
-
-            <div class="stage-phone-layer">
-              <div class="stage-phone-rig" id="phone-rig">
-                <div class="iphone">
-                  <div class="iphone-screen">
-                    <div class="ios-bar">
-                      <span class="tabular">09:41</span>
-                      <div class="ios-island" aria-hidden="true"></div>
-                      <div class="ios-icons" aria-hidden="true">
-                        <svg width="14" height="10" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7" width="2.5" height="5" rx="1"/><rect x="4" y="5" width="2.5" height="7" rx="1"/><rect x="8" y="2.5" width="2.5" height="9.5" rx="1"/><rect x="12" y="0" width="2.5" height="12" rx="1"/></svg>
-                        <svg width="18" height="10" viewBox="0 0 22 11" fill="none"><rect x="0.75" y="0.75" width="17.5" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="2.5" width="12.5" height="6" rx="1.2" fill="currentColor"/><path d="M20 3.5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                      </div>
-                    </div>
-
-                    <!-- SCREEN 0: WorkoutLogger -->
-                    <div class="screen-view active" data-screen="0">
-                      <div class="wl-head">
-                        <div>
-                          <div class="app-eyebrow">Nedelja 4 · Snaga A</div>
-                          <div class="app-h">Donji deo</div>
-                        </div>
-                        <span class="wl-timer tabular">38:14</span>
-                      </div>
-
-                      <div class="wl-rest tabular">
-                        <span>Tajmer za odmor</span>
-                        <strong id="wl-rest-time">1:45</strong>
-                      </div>
-
-                      <div class="app-card">
-                        <div class="wl-ex-title">
-                          <h4>Čučanj sa šipkom</h4>
-                          <span class="wl-pr-flag">PR</span>
-                        </div>
-                        <div class="wl-meta">Odmor 2:00 · Tempo 3010 · Plan: 4× 6-8 · RIR 2</div>
-
-                        <div class="wl-table tabular">
-                          <div class="wl-cols">
-                            <span style="text-align:center">Ser.</span>
-                            <span>Prethodno</span>
-                            <span style="text-align:center">kg</span>
-                            <span style="text-align:center">Pon.</span>
-                            <span></span>
-                          </div>
-
-                          <div class="wl-row done">
-                            <span class="wl-set-num warm">W</span>
-                            <span class="wl-prev">40 kg × 8</span>
-                            <span class="wl-cell">40</span>
-                            <span class="wl-cell">8</span>
-                            <button class="wl-chk on" type="button" aria-pressed="true" aria-label="Zagrevanje urađeno">
-                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                            </button>
-                          </div>
-
-                          <div class="wl-row done">
-                            <span class="wl-set-num">1</span>
-                            <span class="wl-prev">60 kg × 8</span>
-                            <span class="wl-cell">60</span>
-                            <span class="wl-cell">8</span>
-                            <button class="wl-chk on" type="button" aria-pressed="true" aria-label="Serija 1 urađena">
-                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                            </button>
-                          </div>
-
-                          <div class="wl-row done pr">
-                            <span class="wl-set-num" style="color:var(--accent)">★</span>
-                            <span class="wl-prev">60 kg × 8</span>
-                            <span class="wl-cell">62,5</span>
-                            <span class="wl-cell">8</span>
-                            <button class="wl-chk on" type="button" aria-pressed="true" aria-label="Serija 2 lični rekord urađena">
-                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                            </button>
-                          </div>
-
-                          <div class="wl-row">
-                            <span class="wl-set-num">3</span>
-                            <span class="wl-prev">60 kg × 7</span>
-                            <span class="wl-cell">62,5</span>
-                            <span class="wl-cell">8</span>
-                            <button class="wl-chk" type="button" aria-pressed="false" aria-label="Označi seriju 3 kao urađenu">
-                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                            </button>
-                          </div>
-
-                          <div class="wl-row">
-                            <span class="wl-set-num">4</span>
-                            <span class="wl-prev">57,5 kg × 8</span>
-                            <span class="wl-cell">60</span>
-                            <span class="wl-cell">8</span>
-                            <button class="wl-chk" type="button" aria-pressed="false" aria-label="Označi seriju 4 kao urađenu">
-                              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="app-card-subtle">
-                        <div style="font-size:11px;font-weight:700;color:var(--ink)">Rumunsko mrtvo dizanje</div>
-                        <div style="font-size:10px;color:var(--muted);margin-top:2px">Sledeća vežba · 3× 8-10 · Odmor 1:30</div>
-                      </div>
-                    </div>
-
-                    <!-- SCREEN 1: RunningView -->
-                    <div class="screen-view" data-screen="1">
-                      <div class="app-top-row">
-                        <div>
-                          <div class="app-eyebrow">Kondicija · Nedelja 4</div>
-                          <div class="app-h">Trčanje i zone</div>
-                        </div>
-                        <span class="wl-timer tabular">Zona 3</span>
-                      </div>
-
-                      <div class="run-stats tabular">
-                        <div class="run-stat">
-                          <span>Ova nedelja</span>
-                          <strong>22,4 km</strong>
-                        </div>
-                        <div class="run-stat">
-                          <span>Prosečan tempo</span>
-                          <strong>5:38 <small style="font-size:10px;color:var(--muted)">/km</small></strong>
-                        </div>
-                      </div>
-
-                      <div class="app-card">
-                        <div class="app-eyebrow">Četvrtak · Tempo trčanje</div>
-                        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-top:2px">50 min · tempo u Zoni 3</div>
-                        <ul class="seg-list tabular">
-                          <li><span>1. Zagrevanje</span><div>10 min · niža Zona 2 · <strong>osećaj 3-4/10</strong></div></li>
-                          <li><span>2. Glavni deo</span><div>30 min · Zona 3 · <strong>osećaj 6-7/10</strong></div></li>
-                          <li><span>3. Hlađenje</span><div>10 min · niža Zona 2 · <strong>osećaj 3-4/10</strong></div></li>
-                        </ul>
-                      </div>
-
-                      <div class="app-card-subtle">
-                        <div style="font-size:11px;font-weight:700;color:var(--ink)">Subota · Dugo trčanje · 12 km</div>
-                        <div style="font-size:10px;color:var(--muted);margin-top:2px">Poslednja 2 km u tempu polumaratona</div>
-                      </div>
-
-                      <div class="gpx-note">
-                        <span><b>GPX / FIT</b> sinhronizacija sa sata</span>
-                        <span style="color:var(--accent)">Učitano ✓</span>
-                      </div>
-                    </div>
-
-                    <!-- SCREEN 2: NutritionView -->
-                    <div class="screen-view" data-screen="2">
-                      <div class="app-top-row">
-                        <div>
-                          <div class="app-eyebrow">Ishrana · Dan treninga</div>
-                          <div class="app-h">Tvoj dnevni cilj</div>
-                        </div>
-                        <span style="font-size:10.5px;color:var(--success);font-weight:700">88%</span>
-                      </div>
-
-                      <div class="macro-grid tabular">
-                        <div class="macro-box">
-                          <div class="macro-top"><span>Kalorije</span><b>Cilj</b></div>
-                          <div class="macro-val">1.950 <span>kcal</span></div>
-                          <div class="mini-bar"><i style="width:88%"></i></div>
-                        </div>
-                        <div class="macro-box">
-                          <div class="macro-top"><span>Proteini</span><b>96%</b></div>
-                          <div class="macro-val">125 <span>/ 130 g</span></div>
-                          <div class="mini-bar"><i style="width:96%"></i></div>
-                        </div>
-                        <div class="macro-box">
-                          <div class="macro-top"><span>Ugljeni hidrati</span><b>86%</b></div>
-                          <div class="macro-val">210 <span>/ 245 g</span></div>
-                          <div class="mini-bar"><i style="width:86%;background:#b9c9d8"></i></div>
-                        </div>
-                        <div class="macro-box">
-                          <div class="macro-top"><span>Masti</span><b>92%</b></div>
-                          <div class="macro-val">62 <span>/ 67 g</span></div>
-                          <div class="mini-bar"><i style="width:92%;background:#9fc1a8"></i></div>
-                        </div>
-                      </div>
-
-                      <div class="meal-list tabular">
-                        <div class="meal-row">
-                          <div>
-                            <strong>Doručak · Posle treninga</strong>
-                            <span>Jaja, tortilja, spanać i grčki jogurt</span>
-                          </div>
-                          <span class="meal-kcal">42 g P</span>
-                        </div>
-                        <div class="meal-row">
-                          <div>
-                            <strong>Ručak · Poslovni dan</strong>
-                            <span>Losos, kinoa, rukola i maslinovo ulje</span>
-                          </div>
-                          <span class="meal-kcal">45 g P</span>
-                        </div>
-                        <div class="meal-row">
-                          <div>
-                            <strong>Večera · Podrška snu</strong>
-                            <span>Ćuretina, pečeno povrće i batat</span>
-                          </div>
-                          <span class="meal-kcal">38 g P</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- SCREEN 3: ProgressView -->
-                    <div class="screen-view" data-screen="3">
-                      <div class="app-top-row">
-                        <div>
-                          <div class="app-eyebrow">Analitika · 12 nedelja</div>
-                          <div class="app-h">Napredak</div>
-                        </div>
-                        <span style="font-size:10.5px;color:var(--accent);font-weight:700">+24%</span>
-                      </div>
-
-                      <div class="ana-chart-box">
-                        <div class="app-top-row">
-                          <span style="font-size:10.5px;color:var(--muted)">Čučanj · radna težina</span>
-                          <strong class="tabular" style="font-size:12px;color:var(--accent)">62,5 kg × 8</strong>
-                        </div>
-                        <svg viewBox="0 0 240 86" fill="none">
-                          <defs>
-                            <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0" stop-color="#d6a585" stop-opacity="0.34"/>
-                              <stop offset="1" stop-color="#d6a585" stop-opacity="0"/>
-                            </linearGradient>
-                          </defs>
-                          <line x1="0" y1="22" x2="240" y2="22" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
-                          <line x1="0" y1="52" x2="240" y2="52" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
-                          <path d="M6 70 C36 66 64 56 96 48 C132 39 170 28 232 14 L232 84 L6 84 Z" fill="url(#chart-fill)"/>
-                          <path id="prog-line-path" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" d="M6 70 C36 66 64 56 96 48 C132 39 170 28 232 14" stroke="#d6a585" stroke-width="2.4" stroke-linecap="round"/>
-                          <circle cx="232" cy="14" r="4" fill="#faf6f3" stroke="#d6a585" stroke-width="2"/>
-                        </svg>
-                      </div>
-
-                      <div class="pr-table tabular">
-                        <div class="pr-row">
-                          <strong>Čučanj sa šipkom</strong>
-                          <span>62,5 kg × 8 · PR</span>
-                        </div>
-                        <div class="pr-row">
-                          <strong>Rumunsko mrtvo dizanje</strong>
-                          <span>70 kg × 8 · PR</span>
-                        </div>
-                        <div class="pr-row">
-                          <strong>Zgib bez gume</strong>
-                          <span>3 ponavljanja</span>
-                        </div>
-                      </div>
-
-                      <div class="gpx-note">
-                        <span><b>Nedeljni izveštaj</b></span>
-                        <span style="color:var(--success)">Pregledano ✓</span>
-                      </div>
-                    </div>
-
-                    <div class="app-bottom-nav" aria-hidden="true">
-                      <div class="app-nav-it stage-nav-it">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
-                        <span>Danas</span>
-                      </div>
-                      <div class="app-nav-it stage-nav-it on" data-nav-scenes="0,1">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 6.5v11M17.5 6.5v11M6.5 12h11"/></svg>
-                        <span>Treninzi</span>
-                      </div>
-                      <div class="app-nav-it stage-nav-it" data-nav-scenes="2">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg>
-                        <span>Ishrana</span>
-                      </div>
-                      <div class="app-nav-it stage-nav-it" data-nav-scenes="3">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M6 15l4-4 3 3 5-7"/></svg>
-                        <span>Napredak</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="cinema-chapters" aria-label="Poglavlja aplikacije">
-              <button class="chap-btn active" type="button">Snaga</button>
-              <button class="chap-btn" type="button">Trčanje</button>
-              <button class="chap-btn" type="button">Ishrana</button>
-              <button class="chap-btn" type="button">Analitika</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="page-bridge light-sec sec-sheet">
       <div class="wrap page-bridge-inner rv">
@@ -8934,41 +9470,48 @@ padding: 4px clamp(20px, 4vw, 44px) 16px;
           </figure>
         </div>
 
-        <div class="duo-cards">
-          <article class="duo-card duo-card-v2 from-l">
-            <header class="dc-head">
-              <h3>Natalija</h3>
-              <p class="duo-role">Ishrana · Suplementi · Zdravlje</p>
-            </header>
-            <p class="dc-lead">Ishrana kao <strong class="hl">stil života, ne dijeta i restrikcija</strong>. Život je realno prekratak za salatu bez preliva.</p>
-            <ul class="dc-creds"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li><li>Hormoni i nalazi</li></ul>
-            <ul class="dc-focus">
-              <li><strong>Ishrana po tvom ritmu</strong></li>
-              <li><strong>Suplementi koje je nauka dokazala</strong></li>
-              <li><strong>Ciklus, perimenopauza, IR, Hašimoto i kandida</strong></li>
-            </ul>
+        <div class="duo-cards pc-duo">
+          <article class="pc pc-n" tabindex="0" aria-label="Natalija, kartica">
+            <div class="pc-in">
+              <div class="pc-face pc-front">
+                <div class="pc-top"><span class="pc-role">Ishrana · Suplementi · Zdravlje</span><span class="pc-180">180</span></div>
+                <h3>Natalija</h3>
+                <p class="pc-power"><span>Supermoć</span>Pretvara tvoje nalaze u <strong class="hl">plan za ručak</strong>.</p>
+                <ul class="pc-stats"><li><span>Ishrana i nalazi</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Hormoni</span><b class="tabular">96</b><i><em style="--v:96%"></em></i></li><li><span>Tolerancija za salatu bez preliva</span><b class="tabular">0</b><i><em style="--v:0%"></em></i></li></ul>
+                <span class="pc-turn">Okreni karticu ↻</span>
+              </div>
+              <div class="pc-face pc-back">
+                <h3>Natalija</h3>
+                <ul class="pc-pills"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li><li>Hormoni i nalazi</li></ul>
+                <ul class="pc-focus"><li>Ishrana kao stil života</li><li>Suplementi koje je nauka dokazala</li><li>Ciklus, perimenopauza, IR, Hašimoto i kandida</li></ul>
+                <span class="pc-turn">Nazad ↻</span>
+              </div>
+            </div>
           </article>
-          <article class="duo-card duo-card-v2 from-r">
-            <header class="dc-head">
-              <h3>Anđela</h3>
-              <p class="duo-role">Snaga · Kondicija · Podaci</p>
-            </header>
-            <p class="dc-lead">Mlađe nikad nećemo biti, pa hajde da budemo <strong class="hl">jače i brže</strong>. Njen teren je programiranje treninga snage i kondicije.</p>
-            <ul class="dc-creds"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li><li>Stručnjak za podatke</li></ul>
-            <ul class="dc-focus">
-              <li><strong>Snaga sa progresijom</strong></li>
-              <li><strong>Kondicija koja traje</strong></li>
-              <li><strong>San, puls i sat</strong></li>
-            </ul>
+          <article class="pc pc-a" tabindex="0" aria-label="Anđela, kartica">
+            <div class="pc-in">
+              <div class="pc-face pc-front">
+                <div class="pc-top"><span class="pc-role">Snaga · Kondicija · Podaci</span><span class="pc-180">180</span></div>
+                <h3>Anđela</h3>
+                <p class="pc-power"><span>Supermoć</span>Pretvara brojke sa sata u <strong class="hl">jače noge</strong>.</p>
+                <ul class="pc-stats"><li><span>Programiranje snage</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Kilometri u nogama</span><b class="tabular">97</b><i><em style="--v:97%"></em></i></li><li><span>Strpljenje za „krećem od ponedeljka“</span><b class="tabular">0</b><i><em style="--v:0%"></em></i></li></ul>
+                <span class="pc-turn">Okreni karticu ↻</span>
+              </div>
+              <div class="pc-face pc-back">
+                <h3>Anđela</h3>
+                <ul class="pc-pills"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li><li>Stručnjak za podatke</li></ul>
+                <ul class="pc-focus"><li>Snaga sa progresijom</li><li>Kondicija koja traje</li><li>San, puls i sat u jasnim odlukama</li></ul>
+                <span class="pc-turn">Nazad ↻</span>
+              </div>
+            </div>
           </article>
         </div>
-          <div class="duo-swipe-hint" aria-hidden="true"><i class="on"></i><i></i></div>
         <p class="about-promise rv"><strong class="hl">Ako nas slušaš, napredak je tu.</strong></p>
 
         <!-- Compact Live "Jedna situacija, dva ugla" Bar -->
         <div class="duo-live-bar rv" id="angle-studio">
           <div class="duo-live-head">
-            <span class="duo-live-kicker">Jedna situacija, dva ugla <strong>Kako radimo udvoje</strong></span>
+            <span class="duo-live-kicker">Jedna situacija, dva ugla <strong>Izaberi situaciju i vidi kako je rešavamo</strong></span>
             <div class="angle-tabs" role="tablist" aria-label="Izaberi situaciju">
               <button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Bol u kolenu</button>
               <button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Poslovni put</button>
@@ -11095,48 +11638,55 @@ if (window.naLenis) window.naLenis.scrollTo(y);
 else window.scrollTo({ top: y, behavior: "smooth" });
 });
 });
-/* Početna: blok sa koracima stoji, a skrol vodi korak po korak (01 -> 04) */
+/* Početna: koraci u krugu. Blok stoji, a skrol vodi korak po korak (01 -> 04) i puni luk */
 (function () {
 var track = document.getElementById("kp-track");
 var sw = document.getElementById("steps-wrap");
 if (!track || !sw) return;
-var steps = Array.prototype.slice.call(sw.querySelectorAll(".step4"));
-var fill = sw.querySelector(".steps-rail i");
+var panes = Array.prototype.slice.call(sw.querySelectorAll(".kc-pane"));
+var nodes = Array.prototype.slice.call(sw.querySelectorAll(".kc-node"));
+var prog = document.getElementById("kc-prog");
 var now = document.getElementById("kp-now");
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-sw.classList.add("is-on");
-if (reduce || !steps.length) return;
-track.classList.add("kp-on");
-var last = -1, ticking = false;
+var last = -1, ticking = false, pinned = !reduce;
 function setIdx(i) {
 if (i === last) return;
 last = i;
-steps.forEach(function (el, k) {
+panes.forEach(function (el, k) {
 el.classList.toggle("is-active", k === i);
 el.classList.toggle("is-done", k < i);
-el.classList.toggle("is-next", k > i);
 });
+nodes.forEach(function (el, k) {
+el.classList.toggle("is-active", k === i);
+el.classList.toggle("is-done", k < i);
+});
+Array.prototype.forEach.call(sw.querySelectorAll(".kc-mobile-text p"), function (el, k) { el.classList.toggle("is-active", k === i); });
 if (now) now.textContent = "0" + (i + 1);
 sw.classList.toggle("loop-on", i >= 2);
 }
+sw.classList.add("is-on");
+if (!pinned) {
+setIdx(0);
+if (prog) prog.style.strokeDashoffset = "0";
+nodes.forEach(function (el, k) { el.addEventListener("click", function () { setIdx(k); }); });
+return;
+}
+track.classList.add("kp-on");
+function span() { return track.offsetHeight - track.firstElementChild.offsetHeight; }
 function update() {
 ticking = false;
-var r = track.getBoundingClientRect();
-var pin = track.firstElementChild;
-var span = track.offsetHeight - pin.offsetHeight;
-if (span <= 0) { setIdx(steps.length - 1); return; }
-var p = Math.min(1, Math.max(0, -r.top / span));
-if (fill) fill.style.transform = "scaleX(" + (0.08 + p * 0.92).toFixed(3) + ")";
-setIdx(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+var sp = span();
+if (sp <= 0) { setIdx(panes.length - 1); return; }
+var p = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / sp));
+if (prog) prog.style.strokeDashoffset = (100 - (4 + p * 96)).toFixed(2);
+setIdx(Math.min(panes.length - 1, Math.floor(p * panes.length * 0.999)));
 }
 function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 window.addEventListener("scroll", req, { passive: true });
 window.addEventListener("resize", req);
-steps.forEach(function (el, k) {
+nodes.forEach(function (el, k) {
 el.addEventListener("click", function () {
-var pin = track.firstElementChild;
-var span = track.offsetHeight - pin.offsetHeight;
-var y = track.getBoundingClientRect().top + window.scrollY + span * ((k + 0.5) / steps.length);
+var y = track.getBoundingClientRect().top + window.scrollY + span() * ((k + 0.5) / panes.length);
 if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
 });
 });
@@ -11221,9 +11771,14 @@ new IntersectionObserver(function (en, o) {
 if (en[0].isIntersecting) { duo.classList.add("is-in"); o.disconnect(); }
 }, { threshold: 0.15 }).observe(duo);
 var dDots = duo.querySelectorAll(".duo-swipe-hint i");
-var cards = duo.querySelectorAll(".duo-card");
+var cards = duo.querySelectorAll(".pc");
+Array.prototype.forEach.call(cards, function (c) {
+function flip() { c.classList.toggle("is-flipped"); }
+c.addEventListener("click", flip);
+c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+});
 duo.addEventListener("scroll", function () {
-var k = duo.scrollLeft > (cards[0].offsetWidth / 2) ? 1 : 0;
+var k = cards[0] && duo.scrollLeft > (cards[0].offsetWidth / 2) ? 1 : 0;
 Array.prototype.forEach.call(dDots, function (d, i) { d.classList.toggle("on", i === k); });
 }, { passive: true });
 }
@@ -11241,6 +11796,67 @@ fo.unobserve(el);
 });
 }, { threshold: 0.1 });
 Array.prototype.forEach.call(faqs, function (f) { fo.observe(f); });
+}
+})();
+/* Početna: boja pozadine prati sekciju na sredini ekrana; kartice "Šta dobijaš" se blago smanjuju kad ih sledeća prekrije */
+(function () {
+var home = document.querySelector(".home-flow");
+if (!home) return;
+var secs = Array.prototype.slice.call(home.querySelectorAll(":scope > section[data-tone]"));
+var body = document.body, cur = "";
+function setTone(t) {
+if (t === cur) return;
+cur = t;
+body.classList.toggle("tone-sand", t === "sand");
+body.classList.toggle("tone-plum", t === "plum");
+}
+var cards = Array.prototype.slice.call(document.querySelectorAll("#gs-stack .gs-card"));
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+secs.forEach(function (s) { if (!s.classList.contains("hero") && s.id !== "koraci") s.classList.add("tone-pre"); });
+var tk = false;
+function update() {
+tk = false;
+if (home.hidden) { setTone(""); return; }
+var vh = window.innerHeight, mid = vh * 0.5, tone = "";
+secs.forEach(function (s) {
+var r = s.getBoundingClientRect();
+if (r.top <= mid && r.bottom > mid) tone = s.getAttribute("data-tone");
+if (r.top < vh * 0.82) s.classList.remove("tone-pre");
+});
+setTone(tone === "ivory" ? "" : tone);
+if (reduce) return;
+for (var i = 0; i < cards.length - 1; i++) {
+var a = cards[i].getBoundingClientRect(), b = cards[i + 1].getBoundingClientRect();
+var d = Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height)));
+cards[i].style.transform = d > 0 ? "scale(" + (1 - d * 0.05).toFixed(4) + ")" : "";
+cards[i].style.opacity = d > 0 ? (1 - d * 0.35).toFixed(3) : "";
+}
+}
+function req() { if (!tk) { tk = true; requestAnimationFrame(update); } }
+window.addEventListener("scroll", req, { passive: true });
+window.addEventListener("resize", req);
+window.addEventListener("hashchange", function () { setTimeout(update, 50); });
+document.addEventListener("click", function () { setTimeout(update, 60); });
+update();
+})();
+/* Šta da (ne) očekuješ: prekidač NE -> DA; sam se prebaci kad sekcija stigne do sredine ekrana */
+(function () {
+var sw = document.getElementById("yn-switch"), list = document.getElementById("yn");
+if (!sw || !list) return;
+var touched = false;
+function set(on) {
+sw.setAttribute("aria-checked", on ? "true" : "false");
+list.classList.toggle("is-yes", on);
+}
+sw.addEventListener("click", function () { touched = true; set(sw.getAttribute("aria-checked") !== "true"); });
+if ("IntersectionObserver" in window) {
+new IntersectionObserver(function (en) {
+en.forEach(function (e) {
+if (touched) return;
+if (e.isIntersecting) setTimeout(function () { if (!touched) set(true); }, 900);
+else if (e.boundingClientRect.top > 0) set(false);
+});
+}, { threshold: 0.6 }).observe(list);
 }
 })();
 })();
