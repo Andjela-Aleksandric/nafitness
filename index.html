@@ -7610,6 +7610,83 @@ padding: 2px 20px;
 .home-app-grid > * { min-width: 0; }
 @media (max-width: 700px) { .home-app-grid { grid-template-columns: minmax(0, 1fr); } }
 #vrh .hero { padding-bottom: clamp(48px, 6vw, 80px); }
+#ukljuceno { z-index: 3; }
+#pocnimo { z-index: 7; }
+.home-app-sec { z-index: 5; }
+#za-tebe { z-index: 6; }
+.home-film-sec { z-index: 4; }
+.kp-head {
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+gap: 24px;
+}
+.kp-count {
+display: none;
+font: 500 clamp(3rem, 6vw, 5.4rem)/0.9 var(--display);
+color: #5c1a33;
+margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+.kp-count span { font-size: 0.32em; color: var(--l-faint); margin-left: 6px; letter-spacing: 0.04em; }
+.kp-track.kp-on { height: calc(100vh + 180vh); }
+.kp-track.kp-on .kp-count { display: block; }
+.kp-track.kp-on > .kp-pin {
+position: sticky;
+top: 72px;
+height: calc(100vh - 72px);
+display: flex;
+align-items: center;
+}
+.kp-track.kp-on > .kp-pin > .wrap { width: 100%; }
+#koraci.sec-c { padding-top: clamp(24px, 3vw, 40px); padding-bottom: clamp(24px, 3vw, 40px); }
+#kp-track.kp-on .steps-rail i { transition: none; }
+#kp-track.kp-on .steps4 .step4 {
+opacity: 0.42;
+transform: scale(0.965);
+transition: opacity 520ms var(--ease), transform 620ms var(--ease), box-shadow 520ms var(--ease), border-color 520ms var(--ease), background-color 520ms var(--ease) !important;
+transition-delay: 0s !important;
+cursor: pointer;
+}
+#kp-track.kp-on .steps4 .step4.is-done { opacity: 0.78; transform: scale(0.985); }
+#kp-track.kp-on .steps4 .step4.is-active {
+opacity: 1;
+transform: translateY(-10px) scale(1.02);
+border-color: rgba(92, 26, 51, 0.5);
+box-shadow: 0 34px 60px -34px rgba(63, 15, 35, 0.55);
+}
+#kp-track.kp-on .steps4 .step4-loop.is-active { border-color: var(--gold); }
+#kp-track.kp-on .steps4 .step4.is-done .step4-n::after { content: " ✓"; font-size: 0.6em; color: #5c1a33; }
+#kp-track.kp-on .steps4 .step4:not(.is-active):hover { opacity: 0.9; }
+#kp-track.kp-on .steps4 .step4:not(:last-child)::after { transition: background-color 400ms var(--ease), transform 400ms var(--ease); background: rgba(92, 26, 51, 0.3); }
+#kp-track.kp-on .steps4 .step4.is-done::after { background: #5c1a33; transform: scale(1.1); }
+#kp-track.kp-on .steps-loop span { opacity: 0; transition: opacity 500ms var(--ease); transition-delay: 0s; }
+#kp-track.kp-on .steps-wrap.loop-on .steps-loop span { opacity: 1; }
+@media (max-width: 900px) {
+.kp-head { display: block; }
+.kp-track.kp-on .kp-count { font-size: 2.4rem; margin: -6px 0 12px; }
+.kp-track.kp-on > .kp-pin { top: 64px; height: calc(100vh - 64px); }
+.kp-track.kp-on > .kp-pin > .wrap { position: relative; }
+#kp-track.kp-on .steps4 {
+display: grid;
+grid-template-columns: 1fr;
+}
+#kp-track.kp-on .steps4 .step4 {
+grid-area: 1 / 1;
+min-height: 270px;
+opacity: 0;
+transform: translateY(46px) scale(0.96);
+pointer-events: none;
+}
+#kp-track.kp-on .steps4 .step4::after { display: none !important; }
+#kp-track.kp-on .steps4 .step4.is-done { opacity: 0; transform: translateY(-36px) scale(0.92); }
+#kp-track.kp-on .steps4 .step4.is-active { opacity: 1; transform: none; pointer-events: auto; }
+#kp-track.kp-on .steps-rail { display: block; margin-bottom: 14px; }
+#kp-track.kp-on .steps-loop { display: grid; grid-template-columns: 1fr; }
+#kp-track.kp-on .steps-loop span { grid-column: 1; }
+}
+@media (max-width: 900px) and (max-height: 700px) {
+.kp-on .sec-head h2 { font-size: 1.6rem; }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -7654,7 +7731,6 @@ padding: 2px 20px;
 
     <nav class="nav-links" aria-label="Glavna navigacija">
       <a href="#pocetna" data-route="home" class="active">Početna</a>
-      <a href="#pregled" data-route="pregled">Pregled saradnje</a>
       <a href="#program" data-route="program">Sistem 180</a>
       <a href="#aplikacija" data-route="aplikacija">Aplikacija</a>
       <a href="#o-nama" data-route="o-nama">O nama</a>
@@ -7672,7 +7748,6 @@ padding: 2px 20px;
 
 <div class="msheet" id="msheet" aria-label="Mobilna navigacija">
   <a href="#pocetna" data-route="home" class="active">Početna</a>
-  <a href="#pregled" data-route="pregled">Pregled saradnje</a>
   <a href="#program" data-route="program">Sistem 180</a>
   <a href="#aplikacija" data-route="aplikacija">Aplikacija</a>
   <a href="#o-nama" data-route="o-nama">O nama</a>
@@ -7697,7 +7772,7 @@ padding: 2px 20px;
               <strong class="hl">Snaga, kondicija i ishrana</strong> u jednom planu, krojenom po tebi. Vodimo te svake nedelje.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-dark btn-lg" href="#pregled" data-route="pregled">Želim više da saznam <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn-dark btn-lg" href="#koraci" data-scroll="#koraci">Želim više da saznam <span class="arr" aria-hidden="true">↓</span></a>
             </div>
           </div>
 
@@ -7817,56 +7892,17 @@ padding: 2px 20px;
       </div>
     </section>
 
-    <!-- FILM -->
-    <section class="sec sec-c light-sec tone-light home-film-sec">
-      <div class="wrap">
-        <div class="hero-film-wrap rv">
-          <div class="film-head">
-            <h2 data-light>Ne treniraš za izgled. Treniraš za <em>život u kom ti ništa više nije teško.</em></h2>
-            <p class="lead film-sub">A izgled? <strong class="hl">Stiže u paketu, to ti obećavamo.</strong></p>
-          </div>
-          <figure class="film" id="vsl">
-            <video class="film-video" id="film-video" muted loop playsinline preload="metadata"
-              poster="./public/assets/img/film-poster-hd.jpg" data-poster-m="./public/assets/img/film-poster-m-hd.jpg"
-              aria-label="Natalija i Anđela na treningu i trčanju">
-              <source src="./public/assets/video/sistem180-film-hd-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="./public/assets/video/sistem180-film-hd.mp4" type="video/mp4">
-            </video>
-            <button class="film-toggle" id="film-toggle" type="button" aria-label="Pauziraj video">
-              <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-              <svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </button>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- KRAJ POČETNE: jedno dugme dalje -->
-    <section class="home-next light-sec">
-      <div class="wrap home-next-inner rv">
-        <h2>Zanima te kako to <em>izgleda u praksi?</em></h2>
-        <a class="btn btn-dark btn-lg" href="#pregled" data-route="pregled">Želim više da saznam <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </section>
-  </div>
-
-  <!-- ======================================================================
-       PAGE: PREGLED SARADNJE (#pregled), funnel do poziva
-       ====================================================================== -->
-  <div class="site-page" data-page="pregled" hidden>
-    <section class="page-intro-light light-sec pregled-intro">
-      <div class="wrap">
-        <span class="kicker">Pregled saradnje</span>
-        <h1>Kako izgleda <em>rad sa nama.</em></h1>
-        <p class="lead">Online mentorstvo 1-na-1. <strong class="hl">Tri minuta čitanja</strong>, pa odlučiš.</p>
-      </div>
-    </section>
-
     <!-- KAKO IZGLEDA SARADNJA: 4 koraka -->
     <section class="sec sec-c light-sec tone-light tone-sand sec-sheet" id="koraci" aria-label="Kako izgleda saradnja">
+      <div class="kp-track" id="kp-track">
+      <div class="kp-pin">
       <div class="wrap">
-        <div class="sec-head rv">
-          <span class="kicker"><b class="k-num">01</b>Kako funkcioniše</span>
-          <h2>Četiri koraka. <em>Jasno od prvog dana.</em></h2>
+        <div class="kp-head">
+          <div class="sec-head">
+            <span class="kicker"><b class="k-num">01</b>Kako izgleda saradnja</span>
+            <h2>Četiri koraka. <em>Jasno od prvog dana.</em></h2>
+          </div>
+          <div class="kp-count tabular" aria-hidden="true"><b id="kp-now">01</b><span>/ 04</span></div>
         </div>
 
         <div class="steps-wrap" id="steps-wrap">
@@ -7898,6 +7934,8 @@ padding: 2px 20px;
         </ol>
         <div class="steps-loop" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/></svg>Koraci 3 i 4 se ponavljaju svake nedelje</span></div>
         </div>
+      </div>
+      </div>
       </div>
     </section>
 
@@ -7936,6 +7974,29 @@ padding: 2px 20px;
             <li><strong>Plan B</strong> za gužvu i putovanja</li>
             <li><strong>Dva stručnjaka</strong>: Natalija za ishranu i zdravlje, Anđela za snagu i kondiciju</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILM -->
+    <section class="sec sec-c light-sec tone-light home-film-sec">
+      <div class="wrap">
+        <div class="hero-film-wrap rv">
+          <div class="film-head">
+            <h2 data-light>Ne treniraš za izgled. Treniraš za <em>život u kom ti ništa više nije teško.</em></h2>
+            <p class="lead film-sub">A izgled? <strong class="hl">Stiže u paketu, to ti obećavamo.</strong></p>
+          </div>
+          <figure class="film" id="vsl">
+            <video class="film-video" id="film-video" muted loop playsinline preload="metadata"
+              poster="./public/assets/img/film-poster-hd.jpg" data-poster-m="./public/assets/img/film-poster-m-hd.jpg"
+              aria-label="Natalija i Anđela na treningu i trčanju">
+              <source src="./public/assets/video/sistem180-film-hd-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="./public/assets/video/sistem180-film-hd.mp4" type="video/mp4">
+            </video>
+            <button class="film-toggle" id="film-toggle" type="button" aria-label="Pauziraj video">
+              <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </button>
+          </figure>
         </div>
       </div>
     </section>
@@ -9874,7 +9935,6 @@ var sitePages = $$(".site-page");
 var routeLinks = $$("[data-route]");
 var ROUTE_META = {
 home: { hash: "", title: "Natalija & Anđela | Sistem 180" },
-pregled: { hash: "#pregled", title: "Pregled saradnje | Natalija & Anđela" },
 program: { hash: "#program", title: "Sistem 180 | Natalija & Anđela" },
 aplikacija: { hash: "#aplikacija", title: "Aplikacija Sistem 180 | Natalija & Anđela" },
 "o-nama": { hash: "#o-nama", title: "O nama | Natalija & Anđela" },
@@ -9883,7 +9943,6 @@ pitanja: { hash: "#pitanja", title: "Pitanja i saradnja | Natalija & Anđela" },
 function resolvePageFromLocation() {
 var h = (window.location.hash || "").toLowerCase();
 if (h === "#program" || h === "#kako" || h === "#za-koga") return "program";
-if (h === "#pregled" || h === "#pocnimo") return "pregled";
 if (h === "#aplikacija") return "aplikacija";
 if (h === "#o-nama") return "o-nama";
 if (h === "#pitanja") return "pitanja";
@@ -10904,17 +10963,52 @@ if (window.naLenis) window.naLenis.scrollTo(y);
 else window.scrollTo({ top: y, behavior: "smooth" });
 });
 });
-/* Početna: koraci saradnje ulaze jedan po jedan */
+/* Početna: blok sa koracima stoji, a skrol vodi korak po korak (01 -> 04) */
 (function () {
+var track = document.getElementById("kp-track");
 var sw = document.getElementById("steps-wrap");
-if (!sw) return;
-if (!("IntersectionObserver" in window)) { sw.classList.add("is-on"); return; }
-var io = new IntersectionObserver(function (entries) {
-entries.forEach(function (en) {
-if (en.isIntersecting) { sw.classList.add("is-on"); io.disconnect(); }
+if (!track || !sw) return;
+var steps = Array.prototype.slice.call(sw.querySelectorAll(".step4"));
+var fill = sw.querySelector(".steps-rail i");
+var now = document.getElementById("kp-now");
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+sw.classList.add("is-on");
+if (reduce || !steps.length) return;
+track.classList.add("kp-on");
+var last = -1, ticking = false;
+function setIdx(i) {
+if (i === last) return;
+last = i;
+steps.forEach(function (el, k) {
+el.classList.toggle("is-active", k === i);
+el.classList.toggle("is-done", k < i);
+el.classList.toggle("is-next", k > i);
 });
-}, { threshold: 0.25 });
-io.observe(sw);
+if (now) now.textContent = "0" + (i + 1);
+sw.classList.toggle("loop-on", i >= 2);
+}
+function update() {
+ticking = false;
+var r = track.getBoundingClientRect();
+var pin = track.firstElementChild;
+var span = track.offsetHeight - pin.offsetHeight;
+if (span <= 0) { setIdx(steps.length - 1); return; }
+var p = Math.min(1, Math.max(0, -r.top / span));
+if (fill) fill.style.transform = "scaleX(" + (0.08 + p * 0.92).toFixed(3) + ")";
+setIdx(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+}
+function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+window.addEventListener("scroll", req, { passive: true });
+window.addEventListener("resize", req);
+steps.forEach(function (el, k) {
+el.addEventListener("click", function () {
+var pin = track.firstElementChild;
+var span = track.offsetHeight - pin.offsetHeight;
+var y = track.getBoundingClientRect().top + window.scrollY + span * ((k + 0.5) / steps.length);
+if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
+});
+});
+update();
 })();
 /* Početna: klik na tab menja ekran aplikacije, sam se vrti dok ne klikneš */
 (function () {

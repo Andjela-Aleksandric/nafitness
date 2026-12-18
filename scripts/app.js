@@ -872,7 +872,6 @@ document.documentElement.classList.add("js");
 
   var ROUTE_META = {
     home: { hash: "", title: "Natalija & Anđela | Sistem 180" },
-    pregled: { hash: "#pregled", title: "Pregled saradnje | Natalija & Anđela" },
     program: { hash: "#program", title: "Sistem 180 | Natalija & Anđela" },
     aplikacija: { hash: "#aplikacija", title: "Aplikacija Sistem 180 | Natalija & Anđela" },
     "o-nama": { hash: "#o-nama", title: "O nama | Natalija & Anđela" },
@@ -882,7 +881,6 @@ document.documentElement.classList.add("js");
   function resolvePageFromLocation() {
     var h = (window.location.hash || "").toLowerCase();
     if (h === "#program" || h === "#kako" || h === "#za-koga") return "program";
-    if (h === "#pregled" || h === "#pocnimo") return "pregled";
     if (h === "#aplikacija") return "aplikacija";
     if (h === "#o-nama") return "o-nama";
     if (h === "#pitanja") return "pitanja";
@@ -1983,17 +1981,52 @@ document.documentElement.classList.add("js");
     });
   });
 
-  /* Početna: koraci saradnje ulaze jedan po jedan */
+  /* Početna: blok sa koracima stoji, a skrol vodi korak po korak (01 -> 04) */
   (function () {
+    var track = document.getElementById("kp-track");
     var sw = document.getElementById("steps-wrap");
-    if (!sw) return;
-    if (!("IntersectionObserver" in window)) { sw.classList.add("is-on"); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { sw.classList.add("is-on"); io.disconnect(); }
+    if (!track || !sw) return;
+    var steps = Array.prototype.slice.call(sw.querySelectorAll(".step4"));
+    var fill = sw.querySelector(".steps-rail i");
+    var now = document.getElementById("kp-now");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sw.classList.add("is-on");
+    if (reduce || !steps.length) return;
+    track.classList.add("kp-on");
+    var last = -1, ticking = false;
+    function setIdx(i) {
+      if (i === last) return;
+      last = i;
+      steps.forEach(function (el, k) {
+        el.classList.toggle("is-active", k === i);
+        el.classList.toggle("is-done", k < i);
+        el.classList.toggle("is-next", k > i);
       });
-    }, { threshold: 0.25 });
-    io.observe(sw);
+      if (now) now.textContent = "0" + (i + 1);
+      sw.classList.toggle("loop-on", i >= 2);
+    }
+    function update() {
+      ticking = false;
+      var r = track.getBoundingClientRect();
+      var pin = track.firstElementChild;
+      var span = track.offsetHeight - pin.offsetHeight;
+      if (span <= 0) { setIdx(steps.length - 1); return; }
+      var p = Math.min(1, Math.max(0, -r.top / span));
+      if (fill) fill.style.transform = "scaleX(" + (0.08 + p * 0.92).toFixed(3) + ")";
+      setIdx(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    steps.forEach(function (el, k) {
+      el.addEventListener("click", function () {
+        var pin = track.firstElementChild;
+        var span = track.offsetHeight - pin.offsetHeight;
+        var y = track.getBoundingClientRect().top + window.scrollY + span * ((k + 0.5) / steps.length);
+        if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
+      });
+    });
+    update();
   })();
 
   /* Početna: klik na tab menja ekran aplikacije, sam se vrti dok ne klikneš */
