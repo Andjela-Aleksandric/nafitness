@@ -7687,6 +7687,142 @@ pointer-events: none;
 @media (max-width: 900px) and (max-height: 700px) {
 .kp-on .sec-head h2 { font-size: 1.6rem; }
 }
+.ht-zero-mark {
+width: 128px;
+flex-shrink: 0;
+font: 500 3.4rem/1 var(--display);
+color: rgba(92, 26, 51, 0.28);
+text-align: center;
+}
+#vrh .hero-turn-back .ht-thesis { font-size: 1.14rem; line-height: 1.35; color: #3a2530; }
+#vrh .hero-turn-back .ht-thesis b { color: #1f0d16; font-weight: 500; background: linear-gradient(transparent 66%, rgba(92, 26, 51, 0.16) 66%); }
+.ht-tiles-zero li { background: rgba(63, 15, 35, 0.035); border-color: rgba(63, 15, 35, 0.1); }
+.ht-tiles-zero li:hover { border-color: rgba(63, 15, 35, 0.25); background: rgba(63, 15, 35, 0.05); }
+.ht-tiles-zero svg { background: rgba(63, 15, 35, 0.07); color: rgba(63, 15, 35, 0.55); }
+.ht-tiles-zero strong { color: #1f0d16; }
+.ht-tiles-zero span { color: var(--l-muted); }
+#vrh .hero-turn-back .ht-label { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.74rem; }
+#vrh .hero-turn-back .ht-deg { font: 500 2.1rem/1 var(--display); color: rgba(63, 15, 35, 0.35); }
+.appx-head { max-width: 640px; }
+.appx-head h2 { margin: 14px 0 12px; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.06; color: #fff; }
+.appx-head h2 em { color: var(--gold); }
+.appx-head .lead { color: var(--muted); margin: 0; }
+.appx { margin-top: clamp(32px, 4vw, 56px); }
+.appx-row {
+display: grid;
+grid-template-columns: repeat(5, minmax(0, 1fr));
+gap: clamp(14px, 2vw, 28px);
+max-width: 1320px;
+margin: 0 auto;
+padding: 0 clamp(20px, 4vw, 44px);
+}
+.appx-item { margin: 0; display: grid; gap: 16px; justify-items: center; text-align: center; }
+.appx-item img {
+width: 100%;
+max-width: 240px;
+height: auto;
+filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55));
+transition: transform 500ms var(--ease);
+}
+.appx-item:hover img { transform: translateY(-8px); }
+.appx-item figcaption { display: grid; gap: 2px; }
+.appx-item strong { font: 600 1.02rem/1.25 var(--body); color: #fff; }
+.appx-item span { font-size: 0.86rem; color: var(--muted); }
+.appx-dots { display: none; }
+.js .appx-item {
+--dx: calc((2 - var(--i)) * 100%);
+opacity: 0;
+transform: translate3d(var(--dx), 40px, 0) scale(0.86) rotate(calc((var(--i) - 2) * 4deg));
+transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 700ms var(--ease);
+transition-delay: calc(var(--i) * 70ms);
+}
+.js .appx-item:nth-child(3) { opacity: 1; z-index: 2; }
+.js .appx.is-open .appx-item { opacity: 1; transform: none; }
+.js .appx.is-open .appx-item:nth-child(odd):not(:nth-child(3)) { transform: translateY(26px); }
+.js .appx:not(.is-open) .appx-item figcaption { opacity: 0; }
+.appx-item figcaption { transition: opacity 600ms var(--ease) 700ms; }
+@media (max-width: 900px) {
+.appx-row {
+display: flex;
+grid-template-columns: none;
+overflow-x: auto;
+scroll-snap-type: x mandatory;
+scrollbar-width: none;
+gap: 16px;
+padding: 6px 18vw 20px;
+-webkit-overflow-scrolling: touch;
+}
+.appx-row::-webkit-scrollbar { display: none; }
+.appx-item { flex: 0 0 64vw; max-width: 280px; scroll-snap-align: center; }
+.js .appx-item, .js .appx.is-open .appx-item, .js .appx.is-open .appx-item:nth-child(odd):not(:nth-child(3)) {
+opacity: 1;
+transform: scale(0.9);
+transition: transform 400ms var(--ease), opacity 400ms var(--ease);
+transition-delay: 0s;
+}
+.js .appx-item:not(.is-cur) { opacity: 0.55; }
+.js .appx .appx-item.is-cur { transform: none; opacity: 1; }
+.js .appx:not(.is-open) .appx-item figcaption { opacity: 1; }
+.appx-dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+.appx-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.22); transition: background-color 300ms, width 300ms; }
+.appx-dots i.on { width: 22px; border-radius: 4px; background: var(--gold); }
+}
+@media (prefers-reduced-motion: reduce) {
+.js .appx-item { opacity: 1; transform: none; transition: none; }
+.js .appx:not(.is-open) .appx-item figcaption { opacity: 1; }
+}
+@media (max-width: 480px) {
+.ht-tiles li { grid-template-columns: 1fr; padding: 11px 12px; }
+.ht-tiles svg { display: none; }
+.ht-zero-mark { display: none; }
+}
+#vrh .pf .pf-fill {
+position: absolute;
+left: 27px;
+top: 28px;
+bottom: 40px;
+width: 2px;
+border-radius: 2px;
+background: linear-gradient(#5c1a33, var(--gold));
+transform-origin: top;
+transform: scaleY(0);
+list-style: none;
+pointer-events: none;
+}
+@media (max-width: 900px) { #vrh .pf .pf-fill { left: 17px; top: 18px; } }
+#vrh .pf.js-lit .pf-step {
+opacity: 0.38;
+transform: translateX(14px);
+transition: opacity 600ms var(--ease), transform 700ms var(--ease);
+}
+#vrh .pf.js-lit .pf-step.is-lit { opacity: 1; transform: none; }
+.js .duo-cards .duo-card.from-l { opacity: 0; transform: translateX(-40px); transition: opacity 800ms var(--ease), transform 900ms var(--ease); }
+.js .duo-cards .duo-card.from-r { opacity: 0; transform: translateX(40px); transition: opacity 800ms var(--ease) 120ms, transform 900ms var(--ease) 120ms; }
+.js .duo-cards.is-in .duo-card { opacity: 1; transform: none; }
+@media (max-width: 759px) {
+#vrh .duo-cards {
+display: flex;
+overflow-x: auto;
+scroll-snap-type: x mandatory;
+scrollbar-width: none;
+gap: 14px;
+margin: 0 calc(-1 * clamp(20px, 4vw, 44px));
+padding: 4px clamp(20px, 4vw, 44px) 16px;
+}
+#vrh .duo-cards::-webkit-scrollbar { display: none; }
+#vrh .duo-cards .duo-card { flex: 0 0 86%; scroll-snap-align: center; }
+.js .duo-cards .duo-card.from-l, .js .duo-cards .duo-card.from-r { transform: translateY(24px); }
+.js .duo-cards.is-in .duo-card { transform: none; }
+.duo-swipe-hint { display: flex; justify-content: center; gap: 8px; margin: 4px 0 18px; }
+.duo-swipe-hint i { width: 7px; height: 7px; border-radius: 50%; background: rgba(92,26,51,.22); transition: width 300ms, background-color 300ms; }
+.duo-swipe-hint i.on { width: 22px; border-radius: 4px; background: #5c1a33; }
+}
+@media (min-width: 760px) { .duo-swipe-hint { display: none; } }
+.js .faq-wrap .faq-item { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 700ms var(--ease); }
+.js .faq-wrap .faq-item.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+#vrh .pf.js-lit .pf-step, .js .duo-cards .duo-card, .js .faq-wrap .faq-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -7732,7 +7868,6 @@ pointer-events: none;
     <nav class="nav-links" aria-label="Glavna navigacija">
       <a href="#pocetna" data-route="home" class="active">Početna</a>
       <a href="#program" data-route="program">Sistem 180</a>
-      <a href="#aplikacija" data-route="aplikacija">Aplikacija</a>
       <a href="#o-nama" data-route="o-nama">O nama</a>
       <a href="#pitanja" data-route="pitanja">Pitanja</a>
     </nav>
@@ -7749,7 +7884,6 @@ pointer-events: none;
 <div class="msheet" id="msheet" aria-label="Mobilna navigacija">
   <a href="#pocetna" data-route="home" class="active">Početna</a>
   <a href="#program" data-route="program">Sistem 180</a>
-  <a href="#aplikacija" data-route="aplikacija">Aplikacija</a>
   <a href="#o-nama" data-route="o-nama">O nama</a>
   <a href="#pitanja" data-route="pitanja">Pitanja</a>
   <a class="btn btn-dark" href="#prijava" data-apply>Zakaži uvodni poziv <span class="arr" aria-hidden="true">→</span></a>
@@ -7816,16 +7950,16 @@ pointer-events: none;
                         </li>
                         <li>
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg>
-                          <strong>Ishrana</strong><span>po tvojim nalazima</span>
+                          <strong>Ishrana i suplementacija</strong><span>po tvojim nalazima</span>
                         </li>
                         <li>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-7"/></svg>
-                          <strong>Nedeljni izveštaj</strong><span>i korekcije plana</span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                          <strong>Stalno praćenje</strong><span>držimo te na oku</span>
                         </li>
                       </ul>
 
                       <div class="ht-foot">
-                        <span class="ht-meta">Natalija i Anđela · 3 ili 6 meseci</span>
+                        <span class="ht-meta">Natalija i Anđela · online 1-na-1</span>
                         <button class="ht-flip-btn" type="button" data-turn-toggle>
                           <span>Uporedi sa 0°</span>
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
@@ -7840,38 +7974,27 @@ pointer-events: none;
                         <span class="ht-deg tabular">0°</span>
                       </div>
 
-                      <div class="ht-zero-head">
-                        <strong>Trud je tu, plan nije. A ni rezultat.</strong>
+                      <div class="ht-emblem-row ht-zero-row">
+                        <span class="ht-zero-mark" aria-hidden="true">?</span>
+                        <p class="ht-thesis">Trud je tu, <b>plan nije</b>. A ni rezultat.</p>
                       </div>
 
-                      <ul class="ht-rows">
+                      <ul class="ht-tiles ht-tiles-zero">
                         <li>
-                          <span class="ht-dot" aria-hidden="true"></span>
-                          <div>
-                            <strong>Iste težine mesecima</strong>
-                            <span>Ista bučica već tri meseca. Imamo problem.</span>
-                          </div>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+                          <strong>Snaga</strong><span>ista bučica mesecima</span>
                         </li>
                         <li>
-                          <span class="ht-dot" aria-hidden="true"></span>
-                          <div>
-                            <strong>Koleno opet opominje</strong>
-                            <span>Bol ti šalje mejlove, a ti ga držiš u spamu.</span>
-                          </div>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+                          <strong>Kondicija</strong><span>koleno šalje mejlove</span>
                         </li>
                         <li>
-                          <span class="ht-dot" aria-hidden="true"></span>
-                          <div>
-                            <strong>Nagađanje oko hrane</strong>
-                            <span>Jedeš zdravo, ali ne znaš šta ti treba i kada.</span>
-                          </div>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg>
+                          <strong>Ishrana i suplementacija</strong><span>nagađanje i reklame</span>
                         </li>
                         <li>
-                          <span class="ht-dot" aria-hidden="true"></span>
-                          <div>
-                            <strong>Brojke bez odgovora</strong>
-                            <span>Više podataka od prosečne firme, a izveštaja nema.</span>
-                          </div>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></svg>
+                          <strong>Praćenje</strong><span>niko ne gleda brojke</span>
                         </li>
                       </ul>
 
@@ -8001,30 +8124,39 @@ pointer-events: none;
       </div>
     </section>
 
-    <!-- APLIKACIJA -->
-    <section class="sec sec-c dark-sec sec-sheet home-app-sec" aria-label="Aplikacija Sistem 180">
-      <div class="wrap home-app-grid">
-        <div class="home-app-copy rv">
+    <!-- APLIKACIJA: svi ekrani odjednom -->
+    <section class="sec sec-c dark-sec sec-sheet home-app-sec" id="app-pocetna" aria-label="Aplikacija Sistem 180">
+      <div class="wrap">
+        <div class="appx-head rv">
           <span class="kicker"><b class="k-num">03</b>Aplikacija</span>
           <h2>Ceo plan <em>u tvom džepu.</em></h2>
-          <p class="home-app-hint">Klikni i pogledaj ekran.</p>
-          <div class="app-tabs" role="tablist" aria-label="Ekrani aplikacije">
-            <button class="app-tab is-on" type="button" role="tab" aria-selected="true" data-app-tab="0"><strong>Danas</strong><span>Tvoja nedelja na jednom ekranu</span></button>
-            <button class="app-tab" type="button" role="tab" aria-selected="false" data-app-tab="1"><strong>Snaga</strong><span>Vežbe, serije i kilaže te čekaju</span></button>
-            <button class="app-tab" type="button" role="tab" aria-selected="false" data-app-tab="2"><strong>Kondicija</strong><span>Trčanje po zonama, sinhronizacija sa sata</span></button>
-            <button class="app-tab" type="button" role="tab" aria-selected="false" data-app-tab="3"><strong>Ishrana</strong><span>Dnevni cilj i pravi obroci</span></button>
-            <button class="app-tab" type="button" role="tab" aria-selected="false" data-app-tab="4"><strong>Napredak</strong><span>Rekordi i nedeljni izveštaj</span></button>
-          </div>
+          <p class="lead">Otvoriš i <strong class="hl">znaš šta danas radiš</strong>. Mi vidimo isto što i ti.</p>
         </div>
-        <div class="home-app-phone rv" style="--rv-d:90ms">
-          <div class="app-shots" id="app-shots">
-            <img class="is-on" src="./public/assets/img/app-danas.webp" width="642" height="1306" decoding="async" alt="Aplikacija, ekran Danas: nedelja, krugovi za snagu, trčanje i ishranu i današnji trening">
-            <img src="./public/assets/img/app-snaga.webp" width="640" height="1306" loading="lazy" decoding="async" alt="Aplikacija, ekran Snaga: čučanj sa šipkom, serije sa kilažama i tajmer za odmor">
-            <img src="./public/assets/img/app-kondicija.webp" width="640" height="1306" loading="lazy" decoding="async" alt="Aplikacija, ekran Kondicija: kilometri nedelje, tempo i trening po zonama">
-            <img src="./public/assets/img/app-ishrana.webp" width="640" height="1306" loading="lazy" decoding="async" alt="Aplikacija, ekran Ishrana: dnevni cilj i obroci">
-            <img src="./public/assets/img/app-napredak.webp" width="640" height="1306" loading="lazy" decoding="async" alt="Aplikacija, ekran Napredak: grafikon čučnja, rekordi i nedeljni izveštaj">
-          </div>
+      </div>
+      <div class="appx" id="appx">
+        <div class="appx-row" id="appx-row">
+            <figure class="appx-item" style="--i:0">
+              <img src="./public/assets/img/app-danas.webp" width="642" height="1306" loading="lazy" decoding="async" alt="Aplikacija, ekran Danas: nedelja, krugovi za snagu, trčanje i ishranu i današnji trening">
+              <figcaption><strong>Danas</strong><span>Cela nedelja na jednom ekranu</span></figcaption>
+            </figure>
+            <figure class="appx-item" style="--i:1">
+              <img src="./public/assets/img/app-snaga.webp" width="640" height="1306" loading="lazy" decoding="async" alt="Aplikacija, ekran Snaga: čučanj sa šipkom, serije sa kilažama i tajmer za odmor">
+              <figcaption><strong>Snaga</strong><span>Kilaže te već čekaju</span></figcaption>
+            </figure>
+            <figure class="appx-item" style="--i:2">
+              <img src="./public/assets/img/app-kondicija.webp" width="640" height="1306" loading="lazy" decoding="async" alt="Aplikacija, ekran Kondicija: kilometri nedelje, tempo i trening po zonama">
+              <figcaption><strong>Kondicija</strong><span>Zone, tempo i sat</span></figcaption>
+            </figure>
+            <figure class="appx-item" style="--i:3">
+              <img src="./public/assets/img/app-ishrana.webp" width="640" height="1306" loading="lazy" decoding="async" alt="Aplikacija, ekran Ishrana: dnevni cilj i obroci">
+              <figcaption><strong>Ishrana</strong><span>Dnevni cilj i pravi obroci</span></figcaption>
+            </figure>
+            <figure class="appx-item" style="--i:4">
+              <img src="./public/assets/img/app-napredak.webp" width="640" height="1306" loading="lazy" decoding="async" alt="Aplikacija, ekran Napredak: grafikon čučnja, rekordi i nedeljni izveštaj">
+              <figcaption><strong>Napredak</strong><span>Brojke ne lažu</span></figcaption>
+            </figure>
         </div>
+        <div class="appx-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
@@ -8258,10 +8390,10 @@ pointer-events: none;
       <div class="wrap page-bridge-inner rv">
         <div>
           <span class="kicker">Sledeća stranica</span>
-          <h2>Pogledaj kako sve ovo izgleda <em>u našoj aplikaciji.</em></h2>
+          <h2>Ko stoji iza <em>svakog plana?</em></h2>
         </div>
         <div class="page-bridge-actions">
-          <a class="btn btn-dark" href="#aplikacija" data-route="aplikacija">Otvori Aplikaciju <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-dark" href="#o-nama" data-route="o-nama">Upoznaj nas <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-light-ghost" href="#prijava" data-apply>Zakaži uvodni poziv</a>
         </div>
       </div>
@@ -8803,7 +8935,7 @@ pointer-events: none;
         </div>
 
         <div class="duo-cards">
-          <article class="duo-card duo-card-v2 rv">
+          <article class="duo-card duo-card-v2 from-l">
             <header class="dc-head">
               <h3>Natalija</h3>
               <p class="duo-role">Ishrana · Suplementi · Zdravlje</p>
@@ -8816,7 +8948,7 @@ pointer-events: none;
               <li><strong>Ciklus, perimenopauza, IR, Hašimoto i kandida</strong></li>
             </ul>
           </article>
-          <article class="duo-card duo-card-v2 rv" style="--rv-d:90ms">
+          <article class="duo-card duo-card-v2 from-r">
             <header class="dc-head">
               <h3>Anđela</h3>
               <p class="duo-role">Snaga · Kondicija · Podaci</p>
@@ -8830,7 +8962,7 @@ pointer-events: none;
             </ul>
           </article>
         </div>
-
+          <div class="duo-swipe-hint" aria-hidden="true"><i class="on"></i><i></i></div>
         <p class="about-promise rv"><strong class="hl">Ako nas slušaš, napredak je tu.</strong></p>
 
         <!-- Compact Live "Jedna situacija, dva ugla" Bar -->
@@ -11010,34 +11142,105 @@ if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, b
 });
 update();
 })();
-/* Početna: klik na tab menja ekran aplikacije, sam se vrti dok ne klikneš */
+/* Početna: telefoni se rašire kad sekcija uđe u ekran; na telefonu prevlačenje sa tačkama */
 (function () {
-var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-app-tab]"));
-var shots = document.querySelectorAll("#app-shots img");
-if (!tabs.length || !shots.length) return;
-var cur = 0, timer = null, userPicked = false, visible = false;
-function show(i) {
-cur = i;
-tabs.forEach(function (t, k) {
-t.classList.toggle("is-on", k === i);
-t.setAttribute("aria-selected", k === i ? "true" : "false");
+var box = document.getElementById("appx");
+var row = document.getElementById("appx-row");
+if (!box || !row) return;
+var items = Array.prototype.slice.call(row.querySelectorAll(".appx-item"));
+var dots = box.querySelectorAll(".appx-dots i");
+if ("IntersectionObserver" in window) {
+var io = new IntersectionObserver(function (en) {
+if (en[0].isIntersecting) { box.classList.add("is-open"); io.disconnect(); }
+}, { threshold: 0.3 });
+io.observe(box);
+} else box.classList.add("is-open");
+var cur = -1;
+function mark() {
+var mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9;
+items.forEach(function (it, k) {
+var c = it.offsetLeft + it.offsetWidth / 2;
+var d = Math.abs(c - mid);
+if (d < bd) { bd = d; best = k; }
 });
-Array.prototype.forEach.call(shots, function (im, k) { im.classList.toggle("is-on", k === i); });
+if (best === cur) return;
+cur = best;
+items.forEach(function (it, k) { it.classList.toggle("is-cur", k === best); });
+Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle("on", k === best); });
 }
-function tick() {
-if (userPicked || !visible || document.hidden) return;
-show((cur + 1) % tabs.length);
+var t = false;
+row.addEventListener("scroll", function () { if (!t) { t = true; requestAnimationFrame(function () { t = false; mark(); }); } }, { passive: true });
+function centerFirst() {
+if (window.innerWidth > 900) return;
+var it = items[0];
+row.scrollLeft = it.offsetLeft - (row.clientWidth - it.offsetWidth) / 2;
+mark();
 }
-tabs.forEach(function (t, k) {
-t.addEventListener("click", function () {
-userPicked = true;
-show(k);
-if (t.scrollIntoView && window.innerWidth <= 700) t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+window.addEventListener("load", centerFirst);
+centerFirst();
+items.forEach(function (it, k) {
+it.addEventListener("click", function () {
+if (window.innerWidth > 900) return;
+row.scrollTo({ left: it.offsetLeft - (row.clientWidth - it.offsetWidth) / 2, behavior: "smooth" });
 });
 });
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.4 }).observe(document.getElementById("app-shots"));
-timer = setInterval(tick, 3600);
+})();
+/* Sistem 180, O nama, Pitanja: prelazi na skrol */
+(function () {
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce || !("IntersectionObserver" in window)) return;
+/* Kako radimo: linija se puni dok skroluješ, koraci se pale jedan po jedan */
+var pf = document.querySelector("#kako .pf");
+if (pf) {
+var fill = document.createElement("li");
+fill.className = "pf-fill";
+fill.setAttribute("aria-hidden", "true");
+pf.insertBefore(fill, pf.firstChild);
+pf.classList.add("js-lit");
+var pSteps = Array.prototype.slice.call(pf.querySelectorAll(".pf-step"));
+var tk = false;
+var pfUpdate = function () {
+tk = false;
+if (!pf.offsetParent) return;
+var r = pf.getBoundingClientRect(), vh = window.innerHeight;
+var p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / Math.max(1, r.height)));
+fill.style.transform = "scaleY(" + p.toFixed(3) + ")";
+pSteps.forEach(function (st) {
+st.classList.toggle("is-lit", st.getBoundingClientRect().top < vh * 0.72);
+});
+};
+window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(pfUpdate); } }, { passive: true });
+window.addEventListener("hashchange", function () { setTimeout(pfUpdate, 60); });
+document.addEventListener("click", function () { setTimeout(pfUpdate, 80); });
+pfUpdate();
+}
+/* O nama: kartice uleću sa strane; na telefonu prevlačenje sa tačkama */
+var duo = document.querySelector(".duo-cards");
+if (duo) {
+new IntersectionObserver(function (en, o) {
+if (en[0].isIntersecting) { duo.classList.add("is-in"); o.disconnect(); }
+}, { threshold: 0.15 }).observe(duo);
+var dDots = duo.querySelectorAll(".duo-swipe-hint i");
+var cards = duo.querySelectorAll(".duo-card");
+duo.addEventListener("scroll", function () {
+var k = duo.scrollLeft > (cards[0].offsetWidth / 2) ? 1 : 0;
+Array.prototype.forEach.call(dDots, function (d, i) { d.classList.toggle("on", i === k); });
+}, { passive: true });
+}
+/* Pitanja: ulaze jedno po jedno */
+var faqs = document.querySelectorAll(".faq-wrap .faq-item");
+if (faqs.length) {
+var fo = new IntersectionObserver(function (en) {
+en.forEach(function (e) {
+if (!e.isIntersecting) return;
+var el = e.target;
+var idx = Array.prototype.indexOf.call(faqs, el);
+el.style.transitionDelay = (idx % 4) * 70 + "ms";
+el.classList.add("is-in");
+fo.unobserve(el);
+});
+}, { threshold: 0.1 });
+Array.prototype.forEach.call(faqs, function (f) { fo.observe(f); });
 }
 })();
 })();

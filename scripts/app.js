@@ -2029,34 +2029,106 @@ document.documentElement.classList.add("js");
     update();
   })();
 
-  /* Početna: klik na tab menja ekran aplikacije, sam se vrti dok ne klikneš */
+  /* Početna: telefoni se rašire kad sekcija uđe u ekran; na telefonu prevlačenje sa tačkama */
   (function () {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-app-tab]"));
-    var shots = document.querySelectorAll("#app-shots img");
-    if (!tabs.length || !shots.length) return;
-    var cur = 0, timer = null, userPicked = false, visible = false;
-    function show(i) {
-      cur = i;
-      tabs.forEach(function (t, k) {
-        t.classList.toggle("is-on", k === i);
-        t.setAttribute("aria-selected", k === i ? "true" : "false");
+    var box = document.getElementById("appx");
+    var row = document.getElementById("appx-row");
+    if (!box || !row) return;
+    var items = Array.prototype.slice.call(row.querySelectorAll(".appx-item"));
+    var dots = box.querySelectorAll(".appx-dots i");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { box.classList.add("is-open"); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(box);
+    } else box.classList.add("is-open");
+    var cur = -1;
+    function mark() {
+      var mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9;
+      items.forEach(function (it, k) {
+        var c = it.offsetLeft + it.offsetWidth / 2;
+        var d = Math.abs(c - mid);
+        if (d < bd) { bd = d; best = k; }
       });
-      Array.prototype.forEach.call(shots, function (im, k) { im.classList.toggle("is-on", k === i); });
+      if (best === cur) return;
+      cur = best;
+      items.forEach(function (it, k) { it.classList.toggle("is-cur", k === best); });
+      Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle("on", k === best); });
     }
-    function tick() {
-      if (userPicked || !visible || document.hidden) return;
-      show((cur + 1) % tabs.length);
+    var t = false;
+    row.addEventListener("scroll", function () { if (!t) { t = true; requestAnimationFrame(function () { t = false; mark(); }); } }, { passive: true });
+    function centerFirst() {
+      if (window.innerWidth > 900) return;
+      var it = items[0];
+      row.scrollLeft = it.offsetLeft - (row.clientWidth - it.offsetWidth) / 2;
+      mark();
     }
-    tabs.forEach(function (t, k) {
-      t.addEventListener("click", function () {
-        userPicked = true;
-        show(k);
-        if (t.scrollIntoView && window.innerWidth <= 700) t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    window.addEventListener("load", centerFirst);
+    centerFirst();
+    items.forEach(function (it, k) {
+      it.addEventListener("click", function () {
+        if (window.innerWidth > 900) return;
+        row.scrollTo({ left: it.offsetLeft - (row.clientWidth - it.offsetWidth) / 2, behavior: "smooth" });
       });
     });
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.4 }).observe(document.getElementById("app-shots"));
-      timer = setInterval(tick, 3600);
+  })();
+
+  /* Sistem 180, O nama, Pitanja: prelazi na skrol */
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    /* Kako radimo: linija se puni dok skroluješ, koraci se pale jedan po jedan */
+    var pf = document.querySelector("#kako .pf");
+    if (pf) {
+      var fill = document.createElement("li");
+      fill.className = "pf-fill";
+      fill.setAttribute("aria-hidden", "true");
+      pf.insertBefore(fill, pf.firstChild);
+      pf.classList.add("js-lit");
+      var pSteps = Array.prototype.slice.call(pf.querySelectorAll(".pf-step"));
+      var tk = false;
+      var pfUpdate = function () {
+        tk = false;
+        if (!pf.offsetParent) return;
+        var r = pf.getBoundingClientRect(), vh = window.innerHeight;
+        var p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / Math.max(1, r.height)));
+        fill.style.transform = "scaleY(" + p.toFixed(3) + ")";
+        pSteps.forEach(function (st) {
+          st.classList.toggle("is-lit", st.getBoundingClientRect().top < vh * 0.72);
+        });
+      };
+      window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(pfUpdate); } }, { passive: true });
+      window.addEventListener("hashchange", function () { setTimeout(pfUpdate, 60); });
+      document.addEventListener("click", function () { setTimeout(pfUpdate, 80); });
+      pfUpdate();
+    }
+    /* O nama: kartice uleću sa strane; na telefonu prevlačenje sa tačkama */
+    var duo = document.querySelector(".duo-cards");
+    if (duo) {
+      new IntersectionObserver(function (en, o) {
+        if (en[0].isIntersecting) { duo.classList.add("is-in"); o.disconnect(); }
+      }, { threshold: 0.15 }).observe(duo);
+      var dDots = duo.querySelectorAll(".duo-swipe-hint i");
+      var cards = duo.querySelectorAll(".duo-card");
+      duo.addEventListener("scroll", function () {
+        var k = duo.scrollLeft > (cards[0].offsetWidth / 2) ? 1 : 0;
+        Array.prototype.forEach.call(dDots, function (d, i) { d.classList.toggle("on", i === k); });
+      }, { passive: true });
+    }
+    /* Pitanja: ulaze jedno po jedno */
+    var faqs = document.querySelectorAll(".faq-wrap .faq-item");
+    if (faqs.length) {
+      var fo = new IntersectionObserver(function (en) {
+        en.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          var idx = Array.prototype.indexOf.call(faqs, el);
+          el.style.transitionDelay = (idx % 4) * 70 + "ms";
+          el.classList.add("is-in");
+          fo.unobserve(el);
+        });
+      }, { threshold: 0.1 });
+      Array.prototype.forEach.call(faqs, function (f) { fo.observe(f); });
     }
   })();
 })();
