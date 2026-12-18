@@ -8467,3 +8467,280 @@ html.lenis { scroll-behavior: auto; }
 }
 .has-roll:hover .roll-i,
 .has-roll:focus-visible .roll-i { transform: translate3d(0, calc(-100% - 0.24em), 0); }
+
+/* ==========================================================================
+   Početna (Dec 18): saradnja u 4 koraka, šta je uključeno, aplikacija, za koga je.
+   Kratko i pregledno: jedan red teksta po stavci, ključne reči podvučene.
+   ========================================================================== */
+.sec.sec-c {
+  padding: clamp(64px, 7vw, 96px) 0 clamp(88px, 9vw, 124px);
+}
+.sec-c .sec-head {
+  margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+#koraci { z-index: 2; }
+#ukljuceno { z-index: 3; }
+.home-film-sec { z-index: 3; }
+.sec.sec-c.home-film-sec { padding-top: 0; }
+#ukljuceno.sec-c { padding-bottom: clamp(56px, 6vw, 80px); }
+.home-fit.fit-split { margin-top: 0; padding-top: 0; border-top: 0; }
+.home-app-sec { z-index: 4; }
+#za-tebe { z-index: 5; }
+
+/* 4 koraka */
+.steps4 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+  counter-reset: none;
+}
+.step4 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(22px, 2.4vw, 30px);
+  background: #fff;
+  border: 1px solid var(--l-line);
+  border-radius: var(--r-lg);
+  transition: transform 360ms var(--ease), box-shadow 360ms var(--ease);
+}
+.step4:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 50px -34px rgba(63, 15, 35, 0.45);
+}
+/* strelica ka sledećem koraku */
+.step4:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 26px;
+  right: calc(clamp(12px, 1.6vw, 18px) / -2 - 11px);
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #5c1a33;
+  color: #fff;
+  font: 600 0.72rem/1 var(--body);
+}
+.step4-n {
+  font: 500 2.1rem/1 var(--display);
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+#vrh .step4 h3 {
+  margin: 0;
+  font: 500 clamp(1.3rem, 1.7vw, 1.5rem)/1.15 var(--display);
+  color: #1f0d16;
+}
+#vrh .step4 p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+.step4-tags {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.step4-tags li {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(92, 26, 51, 0.07);
+  border: 1px solid rgba(92, 26, 51, 0.16);
+  font: 600 0.8rem/1 var(--body);
+  color: #5c1a33;
+}
+.step4-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+.step4-list li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  font: 600 0.92rem/1.4 var(--body);
+  color: #1f0d16;
+}
+.step4-list li::before {
+  content: "✓";
+  color: var(--gold);
+}
+.step4-loop {
+  background: #1f0c16;
+  border-color: #1f0c16;
+}
+#vrh .tone-light .step4-loop h3 { color: #fff; }
+#vrh .tone-light .step4-loop p { color: #e3d6db; }
+#vrh .tone-light .step4-loop strong.hl {
+  color: #fff;
+  background: linear-gradient(transparent 64%, rgba(214, 165, 133, 0.42) 64%);
+}
+.step4-again {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 0.86rem/1.35 var(--body);
+  color: var(--gold);
+}
+.step4-again svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Šta je uključeno */
+.incl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+}
+.incl-card {
+  padding: clamp(20px, 2.2vw, 28px);
+  border-top: 2px solid var(--gold);
+  background: #fff;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  box-shadow: 0 18px 40px -34px rgba(63, 15, 35, 0.4);
+  transition: transform 360ms var(--ease);
+}
+.incl-card:hover { transform: translateY(-4px); }
+#vrh .incl-card h3 {
+  margin: 0 0 8px;
+  font: 500 clamp(1.2rem, 1.5vw, 1.36rem)/1.2 var(--display);
+}
+#vrh .incl-card p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+.incl-extra {
+  margin-top: clamp(18px, 2.2vw, 26px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px 28px;
+  padding: clamp(18px, 2vw, 24px) clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--l-line);
+  border-radius: var(--r-lg);
+}
+.incl-extra-label {
+  font: 700 0.74rem/1.2 var(--body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5c1a33;
+}
+.incl-extra ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.incl-extra li {
+  font-size: 0.94rem;
+  color: var(--l-muted);
+}
+.incl-extra li::before {
+  content: "✓ ";
+  color: var(--gold);
+  font-weight: 700;
+}
+.incl-extra li strong { color: #1f0d16; font-weight: 650; }
+.incl-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.txt-link {
+  font: 650 0.92rem/1.3 var(--body);
+  color: #5c1a33;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.txt-link span { display: inline-block; transition: transform 280ms var(--ease); }
+.txt-link:hover span { transform: translateX(4px); }
+
+/* Film na početnoj */
+.home-film-sec .hero-film-wrap { margin-top: 0; }
+
+/* Aplikacija (tamni blok) */
+.home-app-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: center;
+}
+.home-app-copy h2 {
+  margin: 14px 0 22px;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.06;
+  color: #fff;
+}
+.home-app-copy h2 em { color: var(--gold); }
+.home-app-list {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.home-app-list li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.home-app-list li::before {
+  content: "✓";
+  color: var(--gold);
+  font-weight: 700;
+}
+.home-app-phone {
+  display: flex;
+  justify-content: center;
+}
+.home-app-phone img {
+  width: min(100%, 340px);
+  height: auto;
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.55));
+}
+
+/* Za koga je (početna) */
+.home-fit .fit-card { padding: clamp(22px, 2.6vw, 32px); }
+.home-fit .fit-badge { margin-bottom: 12px; }
+
+@media (max-width: 1080px) {
+  .steps4, .incl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step4:nth-child(2)::after { display: none; }
+  .incl-extra { grid-template-columns: 1fr; }
+  .incl-links { flex-direction: row; gap: 22px; }
+}
+@media (max-width: 700px) {
+  .steps4, .incl-grid { grid-template-columns: 1fr; }
+  .step4:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: 50%;
+    bottom: calc(clamp(12px, 1.6vw, 18px) / -2 - 11px);
+    transform: translateX(50%);
+  }
+  .step4:nth-child(2)::after { display: grid; }
+  .incl-extra ul { flex-direction: column; gap: 8px; }
+  .home-app-grid { grid-template-columns: 1fr; }
+  .home-app-phone img { width: min(78%, 300px); }
+}

@@ -7094,6 +7094,266 @@ white-space: nowrap;
 }
 .has-roll:hover .roll-i,
 .has-roll:focus-visible .roll-i { transform: translate3d(0, calc(-100% - 0.24em), 0); }
+.sec.sec-c {
+padding: clamp(64px, 7vw, 96px) 0 clamp(88px, 9vw, 124px);
+}
+.sec-c .sec-head {
+margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+#koraci { z-index: 2; }
+#ukljuceno { z-index: 3; }
+.home-film-sec { z-index: 3; }
+.sec.sec-c.home-film-sec { padding-top: 0; }
+#ukljuceno.sec-c { padding-bottom: clamp(56px, 6vw, 80px); }
+.home-fit.fit-split { margin-top: 0; padding-top: 0; border-top: 0; }
+.home-app-sec { z-index: 4; }
+#za-tebe { z-index: 5; }
+.steps4 {
+list-style: none;
+margin: 0;
+padding: 0;
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: clamp(12px, 1.6vw, 18px);
+counter-reset: none;
+}
+.step4 {
+position: relative;
+display: flex;
+flex-direction: column;
+gap: 10px;
+padding: clamp(22px, 2.4vw, 30px);
+background: #fff;
+border: 1px solid var(--l-line);
+border-radius: var(--r-lg);
+transition: transform 360ms var(--ease), box-shadow 360ms var(--ease);
+}
+.step4:hover {
+transform: translateY(-4px);
+box-shadow: 0 26px 50px -34px rgba(63, 15, 35, 0.45);
+}
+.step4:not(:last-child)::after {
+content: "→";
+position: absolute;
+top: 26px;
+right: calc(clamp(12px, 1.6vw, 18px) / -2 - 11px);
+z-index: 1;
+width: 22px;
+height: 22px;
+display: grid;
+place-items: center;
+border-radius: 50%;
+background: #5c1a33;
+color: #fff;
+font: 600 0.72rem/1 var(--body);
+}
+.step4-n {
+font: 500 2.1rem/1 var(--display);
+color: var(--gold);
+letter-spacing: 0.02em;
+}
+#vrh .step4 h3 {
+margin: 0;
+font: 500 clamp(1.3rem, 1.7vw, 1.5rem)/1.15 var(--display);
+color: #1f0d16;
+}
+#vrh .step4 p {
+margin: 0;
+font-size: 0.97rem;
+line-height: 1.55;
+}
+.step4-tags {
+list-style: none;
+margin: 2px 0 0;
+padding: 0;
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+}
+.step4-tags li {
+padding: 6px 11px;
+border-radius: 999px;
+background: rgba(92, 26, 51, 0.07);
+border: 1px solid rgba(92, 26, 51, 0.16);
+font: 600 0.8rem/1 var(--body);
+color: #5c1a33;
+}
+.step4-list {
+list-style: none;
+margin: 0;
+padding: 0;
+display: grid;
+gap: 5px;
+}
+.step4-list li {
+display: grid;
+grid-template-columns: 18px 1fr;
+font: 600 0.92rem/1.4 var(--body);
+color: #1f0d16;
+}
+.step4-list li::before {
+content: "✓";
+color: var(--gold);
+}
+.step4-loop {
+background: #1f0c16;
+border-color: #1f0c16;
+}
+#vrh .tone-light .step4-loop h3 { color: #fff; }
+#vrh .tone-light .step4-loop p { color: #e3d6db; }
+#vrh .tone-light .step4-loop strong.hl {
+color: #fff;
+background: linear-gradient(transparent 64%, rgba(214, 165, 133, 0.42) 64%);
+}
+.step4-again {
+margin-top: auto;
+padding-top: 12px;
+border-top: 1px solid rgba(255, 255, 255, 0.14);
+display: flex;
+align-items: center;
+gap: 9px;
+font: 600 0.86rem/1.35 var(--body);
+color: var(--gold);
+}
+.step4-again svg {
+flex: 0 0 18px;
+width: 18px;
+height: 18px;
+}
+.incl-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: clamp(12px, 1.6vw, 18px);
+}
+.incl-card {
+padding: clamp(20px, 2.2vw, 28px);
+border-top: 2px solid var(--gold);
+background: #fff;
+border-radius: 0 0 var(--r-md) var(--r-md);
+box-shadow: 0 18px 40px -34px rgba(63, 15, 35, 0.4);
+transition: transform 360ms var(--ease);
+}
+.incl-card:hover { transform: translateY(-4px); }
+#vrh .incl-card h3 {
+margin: 0 0 8px;
+font: 500 clamp(1.2rem, 1.5vw, 1.36rem)/1.2 var(--display);
+}
+#vrh .incl-card p {
+margin: 0;
+font-size: 0.96rem;
+line-height: 1.55;
+}
+.incl-extra {
+margin-top: clamp(18px, 2.2vw, 26px);
+display: grid;
+grid-template-columns: auto 1fr auto;
+align-items: center;
+gap: 14px 28px;
+padding: clamp(18px, 2vw, 24px) clamp(20px, 2.4vw, 30px);
+border: 1px solid var(--l-line);
+border-radius: var(--r-lg);
+}
+.incl-extra-label {
+font: 700 0.74rem/1.2 var(--body);
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5c1a33;
+}
+.incl-extra ul {
+list-style: none;
+margin: 0;
+padding: 0;
+display: flex;
+flex-wrap: wrap;
+gap: 8px 22px;
+}
+.incl-extra li {
+font-size: 0.94rem;
+color: var(--l-muted);
+}
+.incl-extra li::before {
+content: "✓ ";
+color: var(--gold);
+font-weight: 700;
+}
+.incl-extra li strong { color: #1f0d16; font-weight: 650; }
+.incl-links {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+.txt-link {
+font: 650 0.92rem/1.3 var(--body);
+color: #5c1a33;
+text-decoration: none;
+white-space: nowrap;
+}
+.txt-link span { display: inline-block; transition: transform 280ms var(--ease); }
+.txt-link:hover span { transform: translateX(4px); }
+.home-film-sec .hero-film-wrap { margin-top: 0; }
+.home-app-grid {
+display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+gap: clamp(28px, 6vw, 88px);
+align-items: center;
+}
+.home-app-copy h2 {
+margin: 14px 0 22px;
+font-size: clamp(2rem, 3.6vw, 3rem);
+line-height: 1.06;
+color: #fff;
+}
+.home-app-copy h2 em { color: var(--gold); }
+.home-app-list {
+list-style: none;
+margin: 0 0 30px;
+padding: 0;
+display: grid;
+gap: 12px;
+}
+.home-app-list li {
+display: grid;
+grid-template-columns: 26px 1fr;
+font-size: 1.04rem;
+line-height: 1.5;
+color: var(--muted);
+}
+.home-app-list li::before {
+content: "✓";
+color: var(--gold);
+font-weight: 700;
+}
+.home-app-phone {
+display: flex;
+justify-content: center;
+}
+.home-app-phone img {
+width: min(100%, 340px);
+height: auto;
+filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.55));
+}
+.home-fit .fit-card { padding: clamp(22px, 2.6vw, 32px); }
+.home-fit .fit-badge { margin-bottom: 12px; }
+@media (max-width: 1080px) {
+.steps4, .incl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.step4:nth-child(2)::after { display: none; }
+.incl-extra { grid-template-columns: 1fr; }
+.incl-links { flex-direction: row; gap: 22px; }
+}
+@media (max-width: 700px) {
+.steps4, .incl-grid { grid-template-columns: 1fr; }
+.step4:not(:last-child)::after {
+content: "↓";
+top: auto;
+right: 50%;
+bottom: calc(clamp(12px, 1.6vw, 18px) / -2 - 11px);
+transform: translateX(50%);
+}
+.step4:nth-child(2)::after { display: grid; }
+.incl-extra ul { flex-direction: column; gap: 8px; }
+.home-app-grid { grid-template-columns: 1fr; }
+.home-app-phone img { width: min(78%, 300px); }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -7178,7 +7438,7 @@ white-space: nowrap;
               Na poslu imaš budžet, rokove i tim. U teretani imaš dobru volju i savete sa Instagrama. Mi to menjamo: <strong class="hl">snaga, kondicija i ishrana u jednom planu</strong>, krojenom po tebi.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-dark" href="#program" data-route="program">Istraži Sistem 180 <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn-dark" href="#koraci" data-scroll="#koraci">Kako izgleda saradnja <span class="arr" aria-hidden="true">↓</span></a>
             </div>
           </div>
 
@@ -7307,29 +7567,93 @@ white-space: nowrap;
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Film / VSL Stage -->
-        <div class="approach-strip rv" aria-label="Naš pristup u tri tačke">
-          <div class="approach-item">
-            <span class="approach-n">01</span>
-            <h3><u>Jedan plan</u></h3>
-            <p><strong class="hl">Snaga, kondicija i ishrana zajedno.</strong> Tri saveta sa tri strane ostavljamo Instagramu.</p>
-          </div>
-          <div class="approach-item">
-            <span class="approach-n">02</span>
-            <h3><u>Dva stručnjaka</u></h3>
-            <p>Natalija vodi ishranu i zdravlje, a Anđela programira snagu i kondiciju, <strong class="hl">sve u jednom planu</strong>.</p>
-          </div>
-          <div class="approach-item">
-            <span class="approach-n">03</span>
-            <h3><u>Svake nedelje sve bolja</u></h3>
-            <p>Gledamo tvoje brojke i podešavamo plan. <strong class="hl">Ono što ne meriš, ne možeš ni da ostvariš.</strong></p>
-          </div>
+    <!-- KAKO IZGLEDA SARADNJA: 4 koraka -->
+    <section class="sec sec-c light-sec tone-light tone-sand sec-sheet" id="koraci" aria-label="Kako izgleda saradnja">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="kicker">Kako izgleda saradnja</span>
+          <h2>Četiri koraka. <em>Jasno od prvog dana.</em></h2>
         </div>
 
+        <ol class="steps4" aria-label="Koraci saradnje">
+          <li class="step4 rv">
+            <span class="step4-n" aria-hidden="true">01</span>
+            <h3>Uvodni razgovor</h3>
+            <p>Pričamo o tvojim <strong class="hl">ciljevima</strong>, trenutnom stanju i početnom planu.</p>
+          </li>
+          <li class="step4 rv" style="--rv-d:70ms">
+            <span class="step4-n" aria-hidden="true">02</span>
+            <h3>Tvoj plan</h3>
+            <p>Postavljamo <strong class="hl">merljiv cilj</strong> i nedeljni ritam:</p>
+            <ul class="step4-tags"><li>Trening</li><li>Kondicija</li><li>Ishrana</li><li>Suplementacija</li></ul>
+          </li>
+          <li class="step4 rv" style="--rv-d:140ms">
+            <span class="step4-n" aria-hidden="true">03</span>
+            <h3>Nedeljni izveštaj</h3>
+            <p>Svake nedelje <strong class="hl">podešavamo plan</strong> prema onome što si uradila:</p>
+            <ul class="step4-list"><li>nova trčanja</li><li>nove kilaže za snagu</li><li>ishrana po potrebi</li></ul>
+          </li>
+          <li class="step4 step4-loop rv" style="--rv-d:210ms">
+            <span class="step4-n" aria-hidden="true">04</span>
+            <h3>Stalno praćenje</h3>
+            <p>Ti javljaš, mi reagujemo. <strong class="hl">Povratna sprega</strong> koja ne staje.</p>
+            <span class="step4-again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/></svg>Poruka ili poziv kad god zatreba</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SISTEM 180: šta je uključeno -->
+    <section class="sec sec-c light-sec tone-light sec-sheet" id="ukljuceno" aria-label="Šta je uključeno u Sistem 180">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="kicker">Sistem 180 · Šta je uključeno</span>
+          <h2>Snaga, kondicija i ishrana. <em>U jednom planu.</em></h2>
+        </div>
+
+        <div class="incl-grid">
+          <article class="incl-card rv">
+            <h3>Snaga bez bola</h3>
+            <p><strong class="hl">Kilaža raste po planu</strong>. Kolena, leđa i ramena rade za tebe.</p>
+          </article>
+          <article class="incl-card rv" style="--rv-d:60ms">
+            <h3>Kondicija koja traje</h3>
+            <p>Trčanje, bicikl, plivanje ili brzi hod, <strong class="hl">spojeno sa snagom</strong>.</p>
+          </article>
+          <article class="incl-card rv" style="--rv-d:120ms">
+            <h3>Ishrana i hormoni</h3>
+            <p>Hrana kao <strong class="hl">stil života</strong>, po tvojim nalazima i ritmu.</p>
+          </article>
+          <article class="incl-card rv" style="--rv-d:180ms">
+            <h3>Suplementacija</h3>
+            <p>Samo ono što <strong class="hl">ima smisla i što je nauka dokazala</strong>.</p>
+          </article>
+        </div>
+
+        <div class="incl-extra rv">
+          <span class="incl-extra-label">Uz to dobijaš</span>
+          <ul>
+            <li><strong>Aplikaciju</strong> sa celim planom</li>
+            <li><strong>Nedeljni izveštaj</strong> i korekcije</li>
+            <li><strong>Plan B</strong> za gužvu i putovanja</li>
+            <li><strong>Dva stručnjaka</strong>: Natalija za ishranu i zdravlje, Anđela za snagu i kondiciju</li>
+          </ul>
+          <div class="incl-links">
+            <a class="txt-link" href="#program" data-route="program">Ceo Sistem 180 <span aria-hidden="true">→</span></a>
+            <a class="txt-link" href="#o-nama" data-route="o-nama">Upoznaj nas <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILM -->
+    <section class="sec sec-c light-sec tone-light home-film-sec">
+      <div class="wrap">
         <div class="hero-film-wrap rv">
           <div class="film-head">
-            <span class="kicker">Kako izgleda saradnja</span>
             <h2 data-light>Ne treniraš za izgled. Treniraš za <em>život u kom ti ništa više nije teško.</em></h2>
             <p class="lead film-sub">A izgled? <strong class="hl">Stiže u paketu, to ti obećavamo.</strong></p>
           </div>
@@ -7348,38 +7672,49 @@ white-space: nowrap;
       </div>
     </section>
 
-    <!-- DARK OVERVIEW PORTAL: Clean Entry to the Dedicated Pages -->
-    <section class="sec dark-sec sec-sheet home-paths-sec">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <span class="kicker">Troja vrata</span>
-          <h2>Odakle <em>krećeš?</em></h2>
-          <p class="lead">
-            Metod, aplikacija ili nas dve. Razgledanje je besplatno.
-          </p>
+    <!-- APLIKACIJA (jedini tamni blok na početnoj) -->
+    <section class="sec sec-c dark-sec sec-sheet home-app-sec" aria-label="Aplikacija Sistem 180">
+      <div class="wrap home-app-grid">
+        <div class="home-app-copy rv">
+          <span class="kicker">Aplikacija</span>
+          <h2>Ceo plan <em>u tvom džepu.</em></h2>
+          <ul class="home-app-list">
+            <li><span><strong class="hl">Trening za danas</strong>: vežbe, serije i kilaže.</span></li>
+            <li><span><strong class="hl">Kondicija i ishrana</strong> na istom ekranu.</span></li>
+            <li><span><strong class="hl">Nedeljni izveštaj</strong> za 5 minuta.</span></li>
+          </ul>
+          <a class="btn btn-accent" href="#aplikacija" data-route="aplikacija">Pogledaj aplikaciju <span class="arr" aria-hidden="true">→</span></a>
         </div>
+        <div class="home-app-phone rv" style="--rv-d:90ms">
+          <img src="./public/assets/img/app-nedelja.png" width="642" height="1306" loading="lazy" decoding="async" alt="Početni ekran aplikacije: nedelja, krugovi za snagu, trčanje i ishranu i današnji trening">
+        </div>
+      </div>
+    </section>
 
-        <div class="home-paths-grid rv">
-          <a class="home-path-card" href="#program" data-route="program">
-            <span class="hpc-kicker">Metod i proces</span>
-            <h3>Sistem 180</h3>
-            <p>Četiri stuba, tri pravila i jedan plan.</p>
-            <span class="hpc-link">Otvori Sistem 180 <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-path-card" href="#aplikacija" data-route="aplikacija">
-            <span class="hpc-kicker">Proizvod uživo</span>
-            <h3>Aplikacija</h3>
-            <p>Trening, kondicija i ishrana. Sve ti je u džepu, a 14 tabela možeš slobodno da obrišeš.</p>
-            <span class="hpc-link">Pogledaj aplikaciju <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-path-card" href="#o-nama" data-route="o-nama">
-            <span class="hpc-kicker">Natalija i Anđela</span>
-            <h3>Ko te vodi</h3>
-            <p>Dva stručnjaka, jedan plan. Natalija za ishranu i zdravlje, Anđela za programiranje snage i kondicije.</p>
-            <span class="hpc-link">Upoznaj nas <span aria-hidden="true">→</span></span>
-          </a>
+    <!-- ZA KOGA JE -->
+    <section class="sec sec-c light-sec tone-light tone-sand sec-sheet" id="za-tebe" aria-label="Za koga je Sistem 180">
+      <div class="wrap">
+        <div class="fit-split home-fit">
+          <div class="fit-intro rv">
+            <span class="kicker">Iskreno, unapred</span>
+            <h2>Da li je Sistem 180 <em>za tebe?</em></h2>
+          </div>
+          <div class="fit-card fit-yes rv">
+            <span class="fit-badge">Za tebe je ako</span>
+            <ul class="fit-list yes">
+              <li><span><strong>Znaš šta želiš</strong>, a fali ti sistem. Treniraš ili ne, svejedno.</span></li>
+              <li><span>Želiš plan za <strong>tvoj stvaran raspored</strong>, sa sve gužvom i putovanjima.</span></li>
+              <li><span>Hoćeš da <strong>razumeš šta radiš i zašto</strong>.</span></li>
+            </ul>
+          </div>
+          <div class="fit-card fit-no rv" style="--rv-d:100ms">
+            <span class="fit-badge">Nije za tebe ako</span>
+            <ul class="fit-list no">
+              <li><span>Tražiš <strong>minus 10 kg za dve nedelje</strong>. To radi samo Photoshop.</span></li>
+              <li><span>Želiš <strong>samo gotov PDF</strong>, bez praćenja.</span></li>
+              <li><span>Trenutno <strong>nemaš prostora</strong> da menjaš navike.</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -10494,6 +10829,17 @@ s.async = true;
 s.onload = startLenis;
 document.head.appendChild(s);
 }
+/* Početna: dugme vodi do koraka saradnje na istoj strani */
+Array.prototype.forEach.call(document.querySelectorAll("[data-scroll]"), function (a) {
+a.addEventListener("click", function (e) {
+var t = document.querySelector(a.getAttribute("data-scroll"));
+if (!t) return;
+e.preventDefault();
+var y = t.getBoundingClientRect().top + window.scrollY - 64;
+if (window.naLenis) window.naLenis.scrollTo(y);
+else window.scrollTo({ top: y, behavior: "smooth" });
+});
+});
 })();
 </script>
 <!-- NA_INLINE_JS_END -->

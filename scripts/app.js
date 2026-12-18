@@ -1968,4 +1968,16 @@ document.documentElement.classList.add("js");
     s.onload = startLenis;
     document.head.appendChild(s);
   }
+
+  /* Početna: dugme vodi do koraka saradnje na istoj strani */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-scroll]"), function (a) {
+    a.addEventListener("click", function (e) {
+      var t = document.querySelector(a.getAttribute("data-scroll"));
+      if (!t) return;
+      e.preventDefault();
+      var y = t.getBoundingClientRect().top + window.scrollY - 64;
+      if (window.naLenis) window.naLenis.scrollTo(y);
+      else window.scrollTo({ top: y, behavior: "smooth" });
+    });
+  });
 })();
