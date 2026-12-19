@@ -1848,32 +1848,7 @@ document.documentElement.classList.add("js");
     headIo.observe(h);
   });
 
-  /* 3. Rolling labels on hover (desktop only) */
-  if (fine) {
-    var rollTargets = document.querySelectorAll("#vrh a.btn, #vrh .btn[type=submit]");
-    each(rollTargets, function (el) {
-      if (el.closest("#prijava") || el.querySelector(".roll")) return;
-      each(Array.prototype.slice.call(el.childNodes), function (node) {
-        if (node.nodeType !== 3 || !node.nodeValue.trim()) return;
-        var label = node.nodeValue.trim();
-        var roll = document.createElement("span");
-        roll.className = "roll";
-        var inner = document.createElement("span");
-        inner.className = "roll-i";
-        inner.setAttribute("data-t", label);
-        inner.textContent = label;
-        roll.appendChild(inner);
-        var lead = /^\s/.test(node.nodeValue) ? " " : "";
-        var tail = /\s$/.test(node.nodeValue) ? " " : "";
-        var frag = document.createDocumentFragment();
-        if (lead) frag.appendChild(document.createTextNode(lead));
-        frag.appendChild(roll);
-        if (tail) frag.appendChild(document.createTextNode(tail));
-        el.replaceChild(frag, node);
-      });
-      el.classList.add("has-roll");
-    });
-  }
+  /* 3. Hover na dugmićima: samo blago iskakanje (CSS) */
 
   /* 4. Scroll loop: one rAF per frame, only while something scrolls */
   var ticking = false;

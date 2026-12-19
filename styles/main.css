@@ -11769,3 +11769,31 @@ html body .seg-list li strong { white-space: nowrap; }
 #vrh .pf3-one .pf3-yn { background: #fff; }
 @media (max-width: 760px) { #vrh .pf3-one .pf3-yn { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { #vrh .pzx .pz-sw .angle-btn, #vrh .pzx .pz-sw .angle-btn.active { font-size: 0.8rem !important; padding: 11px 2px !important; } }
+
+/* R33: hover na dugmićima i linkovima = blago iskakanje, bez rotiranja teksta */
+.has-roll .roll-i { transform: none !important; }
+.has-roll .roll-i::after { display: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  #vrh .btn { transition: transform 260ms cubic-bezier(.2,.8,.2,1), box-shadow 260ms ease, background-color 260ms ease, color 260ms ease, border-color 260ms ease; }
+  #vrh .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(63, 15, 35, 0.55); }
+  #vrh .btn:active { transform: translateY(0); }
+}
+@media (hover: hover) and (pointer: fine) { #vrh .btn:hover { transform: translateY(-2px) !important; } #vrh .btn:active { transform: translateY(0) !important; } }
+
+/* R34: situacije minimalno: citat, dva poteza, rezultat; bez pečata i linije */
+#vrh .pzx .pz { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "prob prob" "n a" "res res"; max-width: 980px; margin-left: auto; margin-right: auto; }
+#vrh .pzx .pz-prob { align-items: center; text-align: center; background: #fff !important; border-right: 0; border-bottom: 1px solid rgba(92, 26, 51, 0.08); padding: clamp(34px, 4.4vw, 56px) clamp(24px, 4vw, 64px) clamp(28px, 3.4vw, 40px); }
+#vrh .pzx .pz-prob::before { display: none; }
+#vrh .pzx .pz-prob p { text-align: center; font-size: clamp(1.5rem, 2.8vw, 2.2rem) !important; }
+#vrh .pzx .pz-card { padding: clamp(24px, 3vw, 34px) clamp(24px, 3.4vw, 44px); }
+#vrh .pzx .pz-card::before, #vrh .pzx .pz-card::after { display: none !important; }
+#vrh .pzx .pz-a { border-left: 1px solid rgba(92, 26, 51, 0.08) !important; }
+#vrh .pzx .s4-res { display: block; text-align: center; padding: clamp(22px, 2.8vw, 30px) clamp(24px, 3.4vw, 44px) clamp(28px, 3.4vw, 38px); border-top: 1px solid rgba(92, 26, 51, 0.08); background: #fcf9f6; }
+#vrh .pzx .s4-res .s3-tag { display: block; margin-bottom: 8px; color: #b07a5c; }
+#vrh .pzx .s4-res p { font-size: clamp(1.3rem, 2.2vw, 1.65rem) !important; color: #5c1a33 !important; }
+@media (max-width: 760px) {
+  #vrh .pzx .pz { grid-template-columns: 1fr; grid-template-areas: "prob" "n" "a" "res"; }
+  #vrh .pzx .pz-card { padding: 22px 24px; }
+  #vrh .pzx .pz-a { border-left: 0 !important; border-top: 1px solid rgba(92, 26, 51, 0.08) !important; }
+}
+#vrh .pzx .pz-sw { -webkit-mask-image: none !important; mask-image: none !important; overflow: visible !important; }
