@@ -2737,3 +2737,53 @@ document.documentElement.classList.add("js");
   });
   build();
 })();
+
+/* O nama: kartice se blago naginju za mišem, potezi se sami smenjuju dok ne klikneš */
+(function () {
+  var duo = document.querySelector(".pf2-duo");
+  var box = document.querySelector(".pzx");
+  if (!duo || !box) return;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
+  if (fine) {
+    Array.prototype.forEach.call(duo.querySelectorAll(".pf2"), function (c) {
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transform = "perspective(1100px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateY(-4px)";
+      });
+      c.addEventListener("pointerleave", function () { c.style.transform = ""; });
+    });
+  }
+  Array.prototype.forEach.call(box.querySelectorAll(".pz-card"), function (pc) {
+    var k = pc.classList.contains("pz-n") ? "hl-n" : "hl-a";
+    pc.addEventListener("mouseenter", function () { duo.classList.add(k); });
+    pc.addEventListener("mouseleave", function () { duo.classList.remove(k); });
+  });
+  var btns = Array.prototype.slice.call(box.querySelectorAll(".angle-btn"));
+  btns.forEach(function (b) { var i = document.createElement("i"); i.className = "pzx-prog"; i.setAttribute("aria-hidden", "true"); b.appendChild(i); });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || btns.length < 2) return;
+  var auto = true, timer = null, seen = false, programmatic = false;
+  function restart() {
+    box.classList.remove("auto"); void box.offsetWidth;
+    if (auto && seen) box.classList.add("auto");
+  }
+  function next() {
+    if (!auto || !seen) return;
+    var cur = 0;
+    btns.forEach(function (b, i) { if (b.classList.contains("active")) cur = i; });
+    programmatic = true; btns[(cur + 1) % btns.length].click(); programmatic = false;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!programmatic) { auto = false; box.classList.remove("auto"); clearInterval(timer); return; }
+      restart();
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      seen = en[0].isIntersecting;
+      clearInterval(timer);
+      if (seen && auto) { restart(); timer = setInterval(next, 6000); } else box.classList.remove("auto");
+    }, { threshold: 0.5 }).observe(box);
+  }
+})();

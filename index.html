@@ -9938,6 +9938,27 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
 #vrh .pz .s4-res p { font-size: clamp(1.15rem, 2vw, 1.4rem) !important; }
 #vrh .pf2 .pf2-top h3 { color: #fff !important; }
 #vrh .pf2-one .hl { background: linear-gradient(transparent 84%, rgba(214, 165, 133, 0.9) 84%) !important; color: #fff !important; padding: 0; }
+.pzx { margin-top: clamp(40px, 5vw, 64px); }
+.pzx-head { text-align: center; }
+#vrh .pzx-head h3 { margin: 0 0 16px; font: 500 clamp(1.5rem, 2.6vw, 2.1rem)/1.15 var(--display); color: #1f0d16; }
+#vrh .pzx-head h3 em { font-style: normal; color: #5c1a33; }
+.pzx .pz-tabs { justify-content: center; }
+.pzx .pz { max-width: none; margin-top: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "prob prob" "n a" "res res"; column-gap: clamp(16px, 2.4vw, 28px); row-gap: 14px; }
+.pzx .pz-prob { text-align: center; align-items: center; padding: 20px 24px 24px; border-radius: 24px; }
+.pzx .pz-prob::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px; margin-left: -9px; transform: rotate(45deg); background: #1c0a13; border-radius: 3px; }
+.pzx .pz-card { transition: transform 350ms var(--ease), box-shadow 350ms var(--ease); }
+.pzx .pz-card:hover { transform: translateY(-3px); }
+.pzx .angle-btn { position: relative; overflow: hidden; }
+.pzx .angle-btn .pzx-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.pzx.auto .angle-btn.active .pzx-prog { animation: pzxProg 6s linear forwards; }
+@keyframes pzxProg { to { transform: scaleX(1); } }
+.pf2-duo.hl-n .pf2-n, .pf2-duo.hl-a .pf2-a { transform: translateY(-6px); box-shadow: 0 0 0 2px var(--gold), 0 50px 90px -56px rgba(63, 15, 35, 0.7); }
+.pf2 { transform-style: preserve-3d; will-change: transform; }
+@media (max-width: 760px) {
+.pzx .pz { grid-template-columns: 1fr; grid-template-areas: "prob" "n" "a" "res"; }
+.pzx .pz-n { margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .pzx.auto .angle-btn.active .pzx-prog { animation: none; } }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -10925,22 +10946,19 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
               <div class="pf2-yn"><div class="pf2-y"><b>Da</b><span>Kilaže koje rastu svake nedelje</span></div><div class="pf2-x"><b>Ne</b><span>Isti tegovi treći mesec</span></div></div>
             </article>
           </div>
-        </div>
-
-        <div class="sit sit3 pz-sec" id="angle-studio" data-rail="Potezi">
-          <div class="sit-head">
-            <span class="kicker">Tvoja muka, naš potez</span>
-            <h2>Reci šta te muči. <em>Svaka ima svoj potez.</em></h2>
-          </div>
-          <div class="angle-tabs s3-tabs pz-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Živim na kafi</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Poslovni put</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Budim se u tri</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3">Zgib + polumaraton</button></div>
-          <div class="s4 pz" id="angle-board" aria-live="polite">
-            <div class="pz-prob"><span class="pz-who">Ti kažeš</span><p id="angle-problem">„Kafa mi je ručak.“</p><span class="pz-arr" aria-hidden="true">→</span></div>
-            <div class="pz-card pz-n"><span class="pz-who">Natalija</span><p id="angle-natalija">Kafa je piće. Ručak je obrok. Izvini.</p></div>
-            <div class="pz-card pz-a"><span class="pz-who">Anđela</span><p id="angle-andjela">Trening zakazujemo kad imaš goriva.</p></div>
+          <div class="pzx" id="angle-studio">
+            <div class="pzx-head"><h3>Reci šta te muči. <em>Svaka ima svoj potez.</em></h3></div>
+            <div class="angle-tabs s3-tabs pz-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Živim na kafi</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Poslovni put</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Budim se u tri</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3">Zgib + polumaraton</button></div>
+            <div class="s4 pz" id="angle-board" aria-live="polite">
+            <div class="pz-prob"><span class="pz-who">Ti kažeš</span><p id="angle-problem">„Kafa mi je ručak.“</p></div>
+            <div class="pz-card pz-n"><span class="pz-who">Natalijin potez</span><p id="angle-natalija">Kafa je piće. Ručak je obrok. Izvini.</p></div>
+            <div class="pz-card pz-a"><span class="pz-who">Anđelin potez</span><p id="angle-andjela">Trening zakazujemo kad imaš goriva.</p></div>
             <div class="s4-res"><span class="s4-eq" aria-hidden="true">=</span><div><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Energija i posle tri popodne. Bez treće kafe.</p></div></div>
+            </div>
           </div>
         </div>
 
+        
         
       </div>
     </section>
@@ -11019,7 +11037,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
 
           <details class="faq-item">
             <summary>Koliko traje saradnja?<i class="faq-plus" aria-hidden="true">+</i></summary>
-            <div class="faq-ans"><p>Saradnja traje 6 meseci, jer za manje od toga telo tek počne da shvata šta se dešava. Za to vreme <strong class="hl">pravimo mašinu od tebe</strong>, a posle ćeš sama pitati da nastavimo. Sve detalje, i cenu, prolazimo na uvodnom pozivu od 30 minuta.</p></div>
+            <div class="faq-ans"><p>Saradnja traje 6 meseci, jer za manje od toga telo tek počne da shvata šta se dešava. Sve detalje, i cenu, prolazimo na uvodnom pozivu od 30 minuta.</p></div>
           </details>
         </div>
       </div>
@@ -11044,7 +11062,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
               <span class="plan-six-n">6</span>
               <div>
                 <b>meseci za početak</b>
-                <span>Taman da trening postane rutina, a „od ponedeljka“ ispadne iz rečnika. <strong class="hl">Pravimo mašinu od tebe.</strong></span>
+                <span>Taman da trening postane rutina, a „od ponedeljka“ ispadne iz rečnika.</span>
               </div>
             </div>
           </div>
@@ -13763,6 +13781,55 @@ Array.prototype.forEach.call(document.querySelectorAll(".site-page"), function (
 new MutationObserver(function () { setTimeout(build, 30); }).observe(pg, { attributes: true, attributeFilter: ["hidden"] });
 });
 build();
+})();
+/* O nama: kartice se blago naginju za mišem, potezi se sami smenjuju dok ne klikneš */
+(function () {
+var duo = document.querySelector(".pf2-duo");
+var box = document.querySelector(".pzx");
+if (!duo || !box) return;
+var fine = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
+if (fine) {
+Array.prototype.forEach.call(duo.querySelectorAll(".pf2"), function (c) {
+c.addEventListener("pointermove", function (e) {
+var r = c.getBoundingClientRect();
+var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+c.style.transform = "perspective(1100px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateY(-4px)";
+});
+c.addEventListener("pointerleave", function () { c.style.transform = ""; });
+});
+}
+Array.prototype.forEach.call(box.querySelectorAll(".pz-card"), function (pc) {
+var k = pc.classList.contains("pz-n") ? "hl-n" : "hl-a";
+pc.addEventListener("mouseenter", function () { duo.classList.add(k); });
+pc.addEventListener("mouseleave", function () { duo.classList.remove(k); });
+});
+var btns = Array.prototype.slice.call(box.querySelectorAll(".angle-btn"));
+btns.forEach(function (b) { var i = document.createElement("i"); i.className = "pzx-prog"; i.setAttribute("aria-hidden", "true"); b.appendChild(i); });
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || btns.length < 2) return;
+var auto = true, timer = null, seen = false, programmatic = false;
+function restart() {
+box.classList.remove("auto"); void box.offsetWidth;
+if (auto && seen) box.classList.add("auto");
+}
+function next() {
+if (!auto || !seen) return;
+var cur = 0;
+btns.forEach(function (b, i) { if (b.classList.contains("active")) cur = i; });
+programmatic = true; btns[(cur + 1) % btns.length].click(); programmatic = false;
+}
+btns.forEach(function (b) {
+b.addEventListener("click", function () {
+if (!programmatic) { auto = false; box.classList.remove("auto"); clearInterval(timer); return; }
+restart();
+});
+});
+if ("IntersectionObserver" in window) {
+new IntersectionObserver(function (en) {
+seen = en[0].isIntersecting;
+clearInterval(timer);
+if (seen && auto) { restart(); timer = setInterval(next, 6000); } else box.classList.remove("auto");
+}, { threshold: 0.5 }).observe(box);
+}
 })();
 </script>
 <!-- NA_INLINE_JS_END -->

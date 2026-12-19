@@ -11486,3 +11486,28 @@ html body .seg-list li strong { white-space: nowrap; }
 #vrh .pz .s4-res p { font-size: clamp(1.15rem, 2vw, 1.4rem) !important; }
 #vrh .pf2 .pf2-top h3 { color: #fff !important; }
 #vrh .pf2-one .hl { background: linear-gradient(transparent 84%, rgba(214, 165, 133, 0.9) 84%) !important; color: #fff !important; padding: 0; }
+
+/* R26: O nama kao jedna interaktivna celina */
+.pzx { margin-top: clamp(40px, 5vw, 64px); }
+.pzx-head { text-align: center; }
+#vrh .pzx-head h3 { margin: 0 0 16px; font: 500 clamp(1.5rem, 2.6vw, 2.1rem)/1.15 var(--display); color: #1f0d16; }
+#vrh .pzx-head h3 em { font-style: normal; color: #5c1a33; }
+.pzx .pz-tabs { justify-content: center; }
+.pzx .pz { max-width: none; margin-top: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "prob prob" "n a" "res res"; column-gap: clamp(16px, 2.4vw, 28px); row-gap: 14px; }
+.pzx .pz-prob { text-align: center; align-items: center; padding: 20px 24px 24px; border-radius: 24px; }
+.pzx .pz-prob::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px; margin-left: -9px; transform: rotate(45deg); background: #1c0a13; border-radius: 3px; }
+.pzx .pz-card { transition: transform 350ms var(--ease), box-shadow 350ms var(--ease); }
+.pzx .pz-card:hover { transform: translateY(-3px); }
+/* aktivni čip ima traku koja pokazuje kad stiže sledeća muka */
+.pzx .angle-btn { position: relative; overflow: hidden; }
+.pzx .angle-btn .pzx-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.pzx.auto .angle-btn.active .pzx-prog { animation: pzxProg 6s linear forwards; }
+@keyframes pzxProg { to { transform: scaleX(1); } }
+/* veza kartica ↔ potez */
+.pf2-duo.hl-n .pf2-n, .pf2-duo.hl-a .pf2-a { transform: translateY(-6px); box-shadow: 0 0 0 2px var(--gold), 0 50px 90px -56px rgba(63, 15, 35, 0.7); }
+.pf2 { transform-style: preserve-3d; will-change: transform; }
+@media (max-width: 760px) {
+  .pzx .pz { grid-template-columns: 1fr; grid-template-areas: "prob" "n" "a" "res"; }
+  .pzx .pz-n { margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .pzx.auto .angle-btn.active .pzx-prog { animation: none; } }
