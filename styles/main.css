@@ -11013,3 +11013,65 @@ html body .seg-list li strong { white-space: nowrap; }
   .s3-a { border-left: 0; border-top: 1px solid rgba(63, 15, 35, .1); border-radius: 0; }
 }
 #vrh .s3-flow .s3-prob { padding: clamp(22px, 3vw, 32px) clamp(22px, 3vw, 34px) 8px !important; margin: 0 !important; text-align: left !important; } #vrh .s3-flow .s3-prob p { text-align: left; }
+/* R14: Sistem 180 start, kazaljka prolazi 45° -> 180° i pali stub po stub */
+.s8-dial { aspect-ratio: auto; display: block; }
+.s8-dsvg { display: block; width: 100%; height: auto; overflow: visible; }
+.s8-dsvg path { fill: none; stroke-width: 3.2; stroke-linecap: round; }
+.s8-dial .s8-arc-fill { stroke-dasharray: 100; stroke-dashoffset: 100; transition: none !important; }
+.s8-t { fill: #3a2230; stroke: rgba(255, 255, 255, 0.25); stroke-width: 1; transition: fill 300ms ease, r 300ms ease; }
+.s8-t.on { fill: var(--gold); stroke: #fff; r: 4.6; }
+.s8-l { font: 600 10.5px/1 var(--body); fill: rgba(255, 255, 255, 0.32); transition: fill 400ms ease; }
+.s8-l.on { fill: #fff; }
+.s8-l0 { font: 500 9px/1 var(--body); fill: rgba(255, 255, 255, 0.35); }
+.s8-needle line { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+.s8-needle circle { fill: var(--gold); stroke: #1f0c16; stroke-width: 2; }
+.s8-dial .s8-deg { position: static; transform: none; display: block; text-align: center; margin-top: -2%; font: 500 clamp(2.6rem, 5vw, 4rem)/1 var(--display); color: #fff; transition: color 400ms ease, text-shadow 400ms ease; }
+.s8.s8-done .s8-dial .s8-deg { color: var(--gold); text-shadow: 0 0 28px rgba(214, 165, 133, 0.55); }
+.js .s8.s8-go .s8-eq > * { transition-delay: 0ms !important; }
+.js .s8.s8-go .s8-eq span { opacity: 0.38; }
+.js .s8.s8-go .s8-eq span.lit { opacity: 1; border-color: var(--gold); background: rgba(214, 165, 133, 0.16); }
+.js .s8.s8-go .s8-eq i { opacity: 0.5; }
+.js .s8.s8-go .s8-eq b { opacity: 0; transform: scale(0.6); animation: none; }
+.js .s8.s8-done .s8-eq b { opacity: 1; transform: none; animation: s8pop 700ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.js .s8 .s8-eq span { transition: opacity 400ms ease, border-color 400ms ease, background-color 400ms ease, transform 400ms ease !important; }
+@media (max-width: 900px) { .s8-dial { width: min(92vw, 420px); } }
+/* R14: stubovi kao brojčanik */
+.gs-stack.stx { display: block; padding: 0; }
+.stx-track { position: relative; height: calc(4 * 70vh + 100vh - 110px); }
+.stx-pin { position: sticky; top: 90px; height: calc(100vh - 110px); display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px); align-items: center; }
+.stx-rail { display: grid; gap: 8px; }
+.stx-btn { appearance: none; cursor: pointer; position: relative; overflow: hidden; display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(63, 15, 35, 0.12); background: #fff; text-align: left; transition: background-color 350ms var(--ease), border-color 350ms var(--ease), transform 350ms var(--ease); }
+.stx-btn b { font: 500 1.15rem/1 var(--display); color: rgba(92, 26, 51, 0.45); transition: color 350ms var(--ease); }
+.stx-btn span { font: 600 0.84rem/1.25 var(--body); color: #3a2530; }
+.stx-btn i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--gold); transform-origin: left; transform: scaleX(var(--f, 0)); }
+.stx-btn:hover { border-color: rgba(92, 26, 51, 0.4); }
+.stx-btn.on { background: #5c1a33; border-color: #5c1a33; transform: translateX(6px); }
+.stx-btn.on b { color: var(--gold); }
+.stx-btn.on span { color: #fff; }
+.stx-btn.done b { color: #5c1a33; }
+.stx-deck { display: grid; align-items: center; }
+#vrh .stx .gs-card { position: relative; top: auto; grid-area: 1 / 1; opacity: 0; transform: translateY(40px) scale(0.97); pointer-events: none; transition: opacity 600ms var(--ease), transform 700ms cubic-bezier(.2,.7,.2,1); will-change: transform, opacity; }
+#vrh .stx .gs-card.stx-past { transform: translateY(-40px) scale(0.97); }
+#vrh .stx .gs-card.stx-on { opacity: 1; transform: none; pointer-events: auto; }
+@media (max-width: 900px) {
+  .stx-track { height: calc(4 * 65vh + 100vh - 80px); }
+  .stx-pin { top: 70px; height: calc(100vh - 80px); grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; gap: 14px; padding-top: 6px; }
+  .stx-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .stx-btn { grid-template-columns: 1fr; gap: 2px; padding: 9px 8px; text-align: center; }
+  .stx-btn span { display: none; }
+  .stx-btn b { font-size: 1rem; }
+  .stx-btn.on { transform: none; }
+  .stx-deck { align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { #vrh .stx .gs-card { transition: none; } }
+.s7-extra-end { justify-content: center; margin-top: clamp(20px, 3vw, 36px); padding: 22px 24px; border: 0; border-radius: 22px; background: #fff; box-shadow: 0 24px 50px -40px rgba(63, 15, 35, .5); }
+.s7-extra-end > span { color: #5c1a33; }
+.s7-extra-end ul { justify-content: center; }
+#vrh .s7-extra-end li { opacity: 1; transform: none; background: #f5eee7; color: #3a2530; }
+.s7-extra-end svg { color: #5c1a33; }
+.s8-sub { max-width: 440px !important; }
+@media (max-width: 900px) {
+  .stx-pin { grid-template-rows: auto auto; align-content: center; padding-top: 0; }
+  .stx-deck { align-items: start; }
+}
+.s8-l { font-size: 11.5px; }

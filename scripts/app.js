@@ -2410,16 +2410,44 @@ document.documentElement.classList.add("js");
   var touched = false;
   rules.forEach(function (b) { b.addEventListener("click", function () { touched = true; }); });
   var deg = document.getElementById("s8-deg");
+  var needle = document.getElementById("s8-needle"), fill = document.getElementById("s8-fill");
+  var dialEl = document.querySelector(".s8-dial");
+  var chipEls = document.querySelectorAll(".s8-eq span");
+  var sweepId = 0;
+  function light(k) {
+    if (!dialEl) return;
+    Array.prototype.forEach.call(dialEl.querySelectorAll('[data-k="' + k + '"]'), function (e) { e.classList.add("on"); });
+    if (chipEls[k]) chipEls[k].classList.add("lit");
+  }
+  function setAng(a) {
+    if (needle) needle.setAttribute("transform", "rotate(" + a.toFixed(2) + " 100 100)");
+    if (fill) fill.style.strokeDashoffset = String(100 - (a / 180) * 100);
+    if (deg) deg.textContent = Math.round(a) + "°";
+  }
   function countDeg() {
-    if (!deg) return;
-    if (reduce) { deg.textContent = "180°"; return; }
-    var t0 = null;
+    var my = ++sweepId;
+    if (dialEl) Array.prototype.forEach.call(dialEl.querySelectorAll(".on"), function (e) { e.classList.remove("on"); });
+    Array.prototype.forEach.call(chipEls, function (c) { c.classList.remove("lit"); });
+    s7.classList.remove("s8-done");
+    if (reduce) { setAng(180); [0, 1, 2, 3].forEach(light); s7.classList.add("s8-done"); return; }
+    setAng(0);
+    var MOVE = 560, DWELL = 280, START = 450, t0 = null, lit = -1;
     function step(t) {
+      if (my !== sweepId) return;
       if (t0 === null) t0 = t;
-      var k = Math.min(1, Math.max(0, (t - t0 - 300) / 1800));
-      var e = 1 - Math.pow(1 - k, 3);
-      deg.textContent = Math.round(e * 180) + "°";
-      if (k < 1) requestAnimationFrame(step);
+      var e = t - t0 - START, ang = 0;
+      if (e > 0) {
+        var seg = Math.floor(e / (MOVE + DWELL)), r = e - seg * (MOVE + DWELL);
+        if (seg >= 4) ang = 180;
+        else {
+          var k = Math.min(1, r / MOVE), ease = 1 - Math.pow(1 - k, 3);
+          ang = seg * 45 + 45 * ease;
+          if (k >= 1 && lit < seg) { lit = seg; light(seg); }
+        }
+      }
+      setAng(ang);
+      if (ang >= 180) { for (var i = lit + 1; i < 4; i++) light(i); s7.classList.add("s8-done"); return; }
+      requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   }
@@ -2561,4 +2589,60 @@ document.documentElement.classList.add("js");
     if (!e.target.closest(".who-c")) return;
     Array.prototype.forEach.call(cards, function (c) { if (c.classList.contains("flipped")) c.querySelector(".p3-front .p3-flip").click(); });
   });
+})();
+
+/* Sistem 180: stubovi kao brojčanik, skrol menja jedan stub u drugi (bez preklapanja) */
+(function () {
+  var stack = document.getElementById("gs-stack");
+  if (!stack) return;
+  var cards = Array.prototype.slice.call(stack.querySelectorAll(".gs-card"));
+  if (cards.length < 2) return;
+  var track = document.createElement("div"); track.className = "stx-track";
+  var pin = document.createElement("div"); pin.className = "stx-pin";
+  var rail = document.createElement("div"); rail.className = "stx-rail";
+  var deck = document.createElement("div"); deck.className = "stx-deck";
+  var degs = ["45°", "90°", "135°", "180°"];
+  var btns = cards.map(function (c, i) {
+    var nm = c.querySelector(".gs2-name");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "stx-btn";
+    b.innerHTML = "<b class=\"tabular\">" + degs[i] + "</b><span>" + (nm ? nm.textContent : "") + "</span><i></i>";
+    rail.appendChild(b);
+    deck.appendChild(c);
+    return b;
+  });
+  pin.appendChild(rail); pin.appendChild(deck); track.appendChild(pin);
+  stack.appendChild(track);
+  stack.classList.add("stx");
+  var cur = -1;
+  function setIdx(i) {
+    if (i === cur) return;
+    cur = i;
+    cards.forEach(function (c, j) {
+      c.classList.toggle("stx-on", j === i);
+      c.classList.toggle("stx-past", j < i);
+      if (j <= i) c.classList.add("arc-on");
+    });
+    btns.forEach(function (b, j) { b.classList.toggle("on", j === i); b.classList.toggle("done", j < i); });
+  }
+  function update() {
+    var r = track.getBoundingClientRect();
+    var span = Math.max(1, track.offsetHeight - pin.offsetHeight);
+    var p = Math.min(1, Math.max(0, (90 - r.top) / span));
+    var n = cards.length;
+    setIdx(Math.min(n - 1, Math.floor(p * n * 0.999)));
+    btns.forEach(function (b, j) { b.style.setProperty("--f", Math.min(1, Math.max(0, p * n - j)).toFixed(3)); });
+  }
+  var tk = false;
+  window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(function () { tk = false; update(); }); } }, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  btns.forEach(function (b, j) {
+    b.addEventListener("click", function () {
+      var span = track.offsetHeight - pin.offsetHeight;
+      var y = track.getBoundingClientRect().top + window.scrollY - 90 + span * (j + 0.5) / cards.length;
+      if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
+    });
+  });
+  setIdx(0);
+  update();
 })();
