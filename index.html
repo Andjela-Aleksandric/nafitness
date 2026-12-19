@@ -9862,6 +9862,9 @@ box-shadow: 0 50px 100px -60px rgba(63, 15, 35, 0.7); }
 .pz-prob { padding-bottom: 30px; }
 .pz-n { margin-top: 10px; }
 }
+.hs-app { width: fit-content; align-self: flex-start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 14px; padding: 10px 16px; border-radius: 999px; background: rgba(92, 26, 51, 0.07); color: #2a1520; font-size: 0.92rem; font-weight: 500; text-decoration: none; transition: background 300ms ease, transform 300ms ease; }
+.hs-app span { color: #5c1a33; font-weight: 700; }
+.hs-app:hover { background: rgba(92, 26, 51, 0.13); transform: translateY(-1px); }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -10143,7 +10146,7 @@ box-shadow: 0 50px 100px -60px rgba(63, 15, 35, 0.7); }
             </article>
             <article class="hs-card hs-c1" data-k="1">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">02</span><h3>Cilj i plan</h3><span class="hs-when">Start saradnje</span></div>
-              <div class="hs-main"><p class="hs-punch">Cilj na papiru i <em>jasan put do njega.</em></p><p class="hs-txt">Merljiv cilj, a <strong class="hl">trening, kondicija, ishrana i suplementacija</strong> u jednom planu koji preživi i najgoru nedelju. Napredak je zagarantovan.</p></div>
+              <div class="hs-main"><p class="hs-punch">Cilj na papiru i <em>jasan put do njega.</em></p><p class="hs-txt">Merljiv cilj, a <strong class="hl">trening, kondicija, ishrana i suplementacija</strong> u jednom planu koji preživi i najgoru nedelju. Napredak je zagarantovan.</p><a class="hs-app" href="#app-pocetna" data-scroll="#app-pocetna">Sve te čeka u aplikaciji. <span>Pogledaj kako izgleda →</span></a></div>
             </article>
             <article class="hs-card hs-c2" data-k="2">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">03</span><h3>Nedeljni izveštaj</h3><span class="hs-when">Svake nedelje</span></div>
@@ -13617,6 +13620,18 @@ placeExtra();
 centerPin();
 setIdx(0);
 update();
+})();
+/* Link koji skroluje do dela početne (bez promene stranice) */
+(function () {
+Array.prototype.forEach.call(document.querySelectorAll("[data-scroll]"), function (a) {
+a.addEventListener("click", function (e) {
+var t = document.querySelector(a.getAttribute("data-scroll"));
+if (!t) return;
+e.preventDefault();
+if (window.naLenis) window.naLenis.scrollTo(t, { offset: -70 });
+else t.scrollIntoView({ behavior: "smooth" });
+});
+});
 })();
 </script>
 <!-- NA_INLINE_JS_END -->

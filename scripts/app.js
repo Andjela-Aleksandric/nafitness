@@ -2651,3 +2651,16 @@ document.documentElement.classList.add("js");
   setIdx(0);
   update();
 })();
+
+/* Link koji skroluje do dela početne (bez promene stranice) */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-scroll]"), function (a) {
+    a.addEventListener("click", function (e) {
+      var t = document.querySelector(a.getAttribute("data-scroll"));
+      if (!t) return;
+      e.preventDefault();
+      if (window.naLenis) window.naLenis.scrollTo(t, { offset: -70 });
+      else t.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+})();
