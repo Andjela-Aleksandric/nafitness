@@ -11402,3 +11402,27 @@ html body .seg-list li strong { white-space: nowrap; }
 .hs-app { width: fit-content; align-self: flex-start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 14px; padding: 10px 16px; border-radius: 999px; background: rgba(92, 26, 51, 0.07); color: #2a1520; font-size: 0.92rem; font-weight: 500; text-decoration: none; transition: background 300ms ease, transform 300ms ease; }
 .hs-app span { color: #5c1a33; font-weight: 700; }
 .hs-app:hover { background: rgba(92, 26, 51, 0.13); transform: translateY(-1px); }
+
+/* R23: završni poziv = jedan tamni panel, dugmad uklopljena */
+#vrh .home-flow > #pocnimo > .pregled-cta-inner { box-sizing: border-box; max-width: 1080px; padding: clamp(44px, 6vw, 84px) clamp(22px, 5vw, 72px); border-radius: clamp(26px, 3vw, 40px); text-align: center;
+  background: radial-gradient(60% 80% at 85% 0%, rgba(214, 165, 133, 0.22), transparent 65%), radial-gradient(50% 70% at 0% 100%, rgba(160, 90, 120, 0.25), transparent 70%), linear-gradient(160deg, #2a0f1d 0%, #170910 75%);
+  box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
+#vrh #pocnimo h2 { color: #fff !important; }
+#vrh #pocnimo h2 em { color: var(--gold) !important; display: block; }
+#vrh #pocnimo .lead { color: rgba(255, 244, 236, 0.78) !important; max-width: 620px; margin-left: auto; margin-right: auto; }
+#vrh #pocnimo .lead strong.hl { color: #fff !important; background: linear-gradient(transparent 82%, rgba(214, 165, 133, 0.75) 82%) !important; }
+#vrh #pocnimo .btn-dark { background: var(--gold); color: #1f0c16; border-color: var(--gold); box-shadow: 0 20px 40px -20px rgba(214, 165, 133, 0.7); }
+#vrh #pocnimo .btn-dark:hover { background: #e2b89b; }
+#vrh #pocnimo .cta-more { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; gap: 12px; margin-top: 30px; }
+#vrh #pocnimo .cta-more-link { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 18px; text-align: left; text-decoration: none; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; font: 600 1.02rem/1.2 var(--display); transition: background 300ms ease, border-color 300ms ease, transform 300ms ease; }
+#vrh #pocnimo .cta-more-link:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(214, 165, 133, 0.6); transform: translateY(-2px); }
+#vrh #pocnimo .cta-more-link i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(214, 165, 133, 0.16); color: var(--gold); font: 600 0.8rem/1 var(--body); font-style: normal; letter-spacing: 0.02em; }
+#vrh #pocnimo .cta-more-link span { flex: 1; display: block; }
+#vrh #pocnimo .cta-more-link small { display: block; margin-bottom: 3px; font: 500 0.78rem/1.2 var(--body); color: rgba(255, 244, 236, 0.6); }
+#vrh #pocnimo .cta-more-link b { color: var(--gold); transition: transform 300ms ease; }
+#vrh #pocnimo .cta-more-link:hover b { transform: translateX(3px); }
+#vrh #pocnimo .final-ig-link { color: rgba(255, 244, 236, 0.7) !important; }
+@media (max-width: 600px) { #vrh #pocnimo .cta-more { grid-template-columns: 1fr; } #vrh .home-flow > #pocnimo > .pregled-cta-inner { width: calc(100% - 24px); } }
+#vrh #pocnimo .cta-more-link span { color: #fff !important; font: 600 1.05rem/1.2 var(--display) !important; }
+#vrh #pocnimo .cta-more-link small { color: rgba(255, 244, 236, 0.6) !important; font: 500 0.78rem/1.2 var(--body) !important; }
+@media (max-width: 600px) { #vrh #pocnimo .cta-more { grid-template-columns: minmax(0, 1fr); width: 100%; } }
