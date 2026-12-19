@@ -10942,7 +10942,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
           </div>
           <div class="pf2-duo">
             <article class="pf2 pf2-n">
-              <div class="pf2-top"><span class="pf2-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3><p class="pf2-one">Ishrana koja radi sa tvojim <span class="hl">nalazima</span>. Preliv ostaje.</p></div>
+              <div class="pf2-top"><span class="pf2-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3><p class="pf2-one">Ishrana po tvojim <span class="hl">nalazima</span>. Gladovanje nije u planu, preliv jeste.</p></div>
               <ul class="pf2-tags"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li><li>Ciklus, IR, Hašimoto i kandida</li></ul>
               <div class="pf2-yn"><div class="pf2-y"><b>Da</b><span>Čokolada u planu</span></div><div class="pf2-x"><b>Ne</b><span>Kupus dijeta „do leta“</span></div></div>
             </article>
@@ -10954,12 +10954,12 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
           </div>
           <div class="pzx" id="angle-studio">
             <div class="pzx-head"><h3>Reci šta te muči. <em>Svaka ima svoj potez.</em></h3></div>
-            <div class="angle-tabs s3-tabs pz-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Živim na kafi</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Poslovni put</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Budim se u tri</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3">Zgib + polumaraton</button></div>
+            <div class="angle-tabs s3-tabs pz-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Živim na kafi</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Poslovni put</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Budim se u tri</button></div>
             <div class="s4 pz" id="angle-board" aria-live="polite">
-            <div class="pz-prob"><span class="pz-who">Ti kažeš</span><p id="angle-problem">„Kafa mi je ručak.“</p></div>
-            <div class="pz-card pz-n"><span class="pz-who">Natalijin potez</span><p id="angle-natalija">Kafa je piće. Ručak je obrok. Izvini.</p></div>
-            <div class="pz-card pz-a"><span class="pz-who">Anđelin potez</span><p id="angle-andjela">Trening zakazujemo kad imaš goriva.</p></div>
-            <div class="s4-res"><span class="s4-eq" aria-hidden="true">=</span><div><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Energija i posle tri popodne. Bez treće kafe.</p></div></div>
+            <div class="pz-prob"><span class="pz-who">Ti kažeš</span><p id="angle-problem">„Kafa mi je doručak, ručak i plan za večeru.“</p></div>
+            <div class="pz-card pz-n"><span class="pz-who">Natalijin potez</span><p id="angle-natalija">Kafa je odlična. Kao piće. Obroke od sada rešavamo mi.</p></div>
+            <div class="pz-card pz-a"><span class="pz-who">Anđelin potez</span><p id="angle-andjela">Trening stavljamo kad imaš goriva. Na prazan rezervoar ni Ferari ne ide daleko.</p></div>
+            <div class="s4-res"><span class="s4-eq" aria-hidden="true">=</span><div><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Energija i posle tri popodne. Treća kafa dobija otkaz.</p></div></div>
             </div>
           </div>
         </div>
@@ -11789,10 +11789,9 @@ setProcessStep(i);
 5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
 ------------------------------------------------------------------------ */
 var SCENARIOS = [
-{ problem: "Kafa mi je ručak.", natalija: "Kafa je piće. Ručak je obrok. Izvini.", andjela: "Trening zakazujemo kad imaš goriva.", result: "Energija i posle tri popodne. Bez treće kafe." },
-{ problem: "Pet dana sam na putu.", natalija: "Meni restorana pročitamo pre tebe.", andjela: "Hotelska soba je teretana od 25 minuta.", result: "Vraćaš se u formi. Kofer nosiš sama." },
-{ problem: "Budim se u tri ujutru.", natalija: "Večera i suplementi po tvojim nalazima.", andjela: "Teške treninge sklanjamo iz kasnih večeri.", result: "Ti spavaš. Mejlovi čekaju." },
-{ problem: "Hoću zgib i polumaraton.", natalija: "Gorivo za trku planiramo unapred.", andjela: "Zgib i kilometri u istom planu.", result: "Zgib i medalja. Iste sezone." }
+{ problem: "Kafa mi je doručak, ručak i plan za večeru.", natalija: "Kafa je odlična. Kao piće. Obroke od sada rešavamo mi.", andjela: "Trening stavljamo kad imaš goriva. Na prazan rezervoar ni Ferari ne ide daleko.", result: "Energija i posle tri popodne. Treća kafa dobija otkaz." },
+{ problem: "Pet dana na putu. Kofer, laptop i nula vremena.", natalija: "Meni restorana čitamo pre tebe. Spoiler: hleb iz korpe nije predjelo.", andjela: "Hotelska soba, 25 minuta, nula opreme. Izgovori ostaju na recepciji.", result: "Vraćaš se u formi. Kofer nosiš sama." },
+{ problem: "Budim se u tri ujutru i odgovaram na mejlove. U glavi.", natalija: "Večera i suplementi po tvojim nalazima. Kamilica nije strategija.", andjela: "Teške treninge sklanjamo iz kasnih večeri. Telo ne zna da je to bio „samo jedan mejl“.", result: "Ti spavaš. Mejlovi čekaju radno vreme." }
 ];
 var angleBtns = $$(".angle-btn");
 var angleBoard = $("#angle-board");
