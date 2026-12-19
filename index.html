@@ -10000,6 +10000,15 @@ box-shadow: 0 40px 80px -50px rgba(63, 15, 35, 0.75); transition: flex-grow 750m
 .xp .pf2-tags { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .xp .pf2, .xp .pf2 * { transition: none !important; } }
+.pzx .angle-btn .pzx-prog { display: none !important; }
+.xp .pf2-yn { gap: 8px; padding-top: 14px; }
+.xp .pf2-yn > div { padding: 9px 12px; }
+.xp .pf2-yn b { width: 28px; height: 28px; font-size: 0.66rem; }
+.xp .pf2-yn span { font-size: 0.86rem; }
+.xp .pf2-tags { margin-top: 18px; }
+.xp .pf2-yn { margin-top: auto; }
+.pf2-duo.xp { height: clamp(500px, 48vw, 580px); }
+@media (max-width: 760px) { .pf2-duo.xp { height: auto !important; } }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -10979,12 +10988,12 @@ box-shadow: 0 40px 80px -50px rgba(63, 15, 35, 0.75); transition: flex-grow 750m
             <article class="pf2 pf2-n open" tabindex="0" aria-expanded="true"><span class="pf2-v" aria-hidden="true">Natalija</span><span class="pf2-plus" aria-hidden="true">+</span>
               <div class="pf2-top"><span class="pf2-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3><p class="pf2-one">Ishrana po tvojim <span class="hl">nalazima</span>. Gladovanje nije u planu, preliv jeste.</p></div>
               <ul class="pf2-tags"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li><li>Ciklus, IR, Hašimoto i kandida</li></ul>
-              <div class="pf2-yn"><div class="pf2-y"><b>Da</b><span>Čokolada u planu</span></div><div class="pf2-x"><b>Ne</b><span>Kupus dijeta „do leta“</span></div></div>
+              <div class="pf2-yn"><div class="pf2-y"><b>Da</b><span>Čokolada u planu</span></div><div class="pf2-x"><b>Ne</b><span>Kupus dijeta „do leta“</span></div><div class="pf2-y"><b>Da</b><span>Pun tanjir, i to sa prelivom</span></div><div class="pf2-x"><b>Ne</b><span>„Posle šest ne jedem“</span></div><div class="pf2-y"><b>Da</b><span>Suplementi po nalazima</span></div><div class="pf2-x"><b>Ne</b><span>Detoks čaj koji leči sve</span></div></div>
             </article>
             <article class="pf2 pf2-a" tabindex="0" aria-expanded="false"><span class="pf2-v" aria-hidden="true">Anđela</span><span class="pf2-plus" aria-hidden="true">+</span>
               <div class="pf2-top"><span class="pf2-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3><p class="pf2-one">Mlađe nikad nećemo biti, pa hajde da budemo <span class="hl">jače i brže</span>.</p></div>
               <ul class="pf2-tags"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li><li>Stručnjak za podatke</li></ul>
-              <div class="pf2-yn"><div class="pf2-y"><b>Da</b><span>Kilaže koje rastu svake nedelje</span></div><div class="pf2-x"><b>Ne</b><span>Isti tegovi treći mesec</span></div></div>
+              <div class="pf2-yn"><div class="pf2-y"><b>Da</b><span>Kilaže koje rastu svake nedelje</span></div><div class="pf2-x"><b>Ne</b><span>Isti tegovi treći mesec</span></div><div class="pf2-y"><b>Da</b><span>Stepenice bez zadihivanja</span></div><div class="pf2-x"><b>Ne</b><span>Kardio bez snage</span></div><div class="pf2-y"><b>Da</b><span>Brojke sa sata pretvorene u plan</span></div><div class="pf2-x"><b>Ne</b><span>„Krećem od ponedeljka“</span></div></div>
             </article>
           </div>
           <div class="pzx" id="angle-studio">
@@ -10992,9 +11001,9 @@ box-shadow: 0 40px 80px -50px rgba(63, 15, 35, 0.75); transition: flex-grow 750m
             <div class="angle-tabs s3-tabs pz-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Živim na kafi</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Poslovni put</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Budim se u tri</button></div>
             <div class="s4 pz" id="angle-board" aria-live="polite">
             <div class="pz-prob"><span class="pz-who">Ti kažeš</span><p id="angle-problem">„Kafa mi je doručak, ručak i večera.“</p></div>
-            <div class="pz-card pz-n"><span class="pz-who">Natalijin potez</span><p id="angle-natalija">Kafa ostaje, ali kao piće, a obroke od sada rešavamo mi.</p></div>
-            <div class="pz-card pz-a"><span class="pz-who">Anđelin potez</span><p id="angle-andjela">Sa gorivom u rezervoaru, trening konačno ide punom snagom.</p></div>
-            <div class="s4-res"><span class="s4-eq" aria-hidden="true">=</span><div><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Energija traje i posle tri popodne, a treća kafa dobija otkaz.</p></div></div>
+            <div class="pz-card pz-n"><span class="pz-who">Natalijin potez</span><p id="angle-natalija">Kafa ostaje u timu, ali više nije direktor ishrane.</p></div>
+            <div class="pz-card pz-a"><span class="pz-who">Anđelin potez</span><p id="angle-andjela">Trening zakazujemo kad imaš goriva, jer ni Ferari ne ide na pare.</p></div>
+            <div class="s4-res"><span class="s4-eq" aria-hidden="true">=</span><div><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Energija i posle tri popodne, a treća kafa dobija otkaz.</p></div></div>
             </div>
           </div>
         </div>
@@ -11103,7 +11112,7 @@ box-shadow: 0 40px 80px -50px rgba(63, 15, 35, 0.75); transition: flex-grow 750m
               <span class="plan-six-n">6</span>
               <div>
                 <b>meseci za početak</b>
-                <span>Taman da trening postane rutina, a „od ponedeljka“ ispadne iz rečnika.</span>
+                <span>Taman da ceo proces postane rutina, a „od ponedeljka“ ispadne iz rečnika.</span>
               </div>
             </div>
           </div>
@@ -11824,9 +11833,9 @@ setProcessStep(i);
 5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
 ------------------------------------------------------------------------ */
 var SCENARIOS = [
-{ problem: "Kafa mi je doručak, ručak i večera.", natalija: "Kafa ostaje, ali kao piće, a obroke od sada rešavamo mi.", andjela: "Sa gorivom u rezervoaru, trening konačno ide punom snagom.", result: "Energija traje i posle tri popodne, a treća kafa dobija otkaz." },
-{ problem: "Pet dana sam na putu, sa koferom i nula vremena.", natalija: "Meni restorana čitamo pre tebe, pa hleb iz korpe ostaje u korpi.", andjela: "Hotelska soba postaje teretana od 25 minuta, a izgovori ostaju na recepciji.", result: "Vraćaš se u formi i kofer na policu dižeš sama." },
-{ problem: "Budim se u tri i odgovaram na mejlove. U glavi.", natalija: "Večera i suplementi idu po tvojim nalazima, jer kamilica nije strategija.", andjela: "Teške treninge sklanjamo iz kasnih večeri, da telo ne radi prekovremeno.", result: "Ti spavaš do jutra, a mejlovi čekaju radno vreme." }
+{ problem: "Kafa mi je doručak, ručak i večera.", natalija: "Kafa ostaje u timu, ali više nije direktor ishrane.", andjela: "Trening zakazujemo kad imaš goriva, jer ni Ferari ne ide na pare.", result: "Energija i posle tri popodne, a treća kafa dobija otkaz." },
+{ problem: "Pet dana sam na putu, sa koferom i nula vremena.", natalija: "Meni restorana čitamo pre tebe, a hleb iz korpe ostaje u korpi.", andjela: "Hotelska soba postaje teretana, a peškir je jedina oprema koja ti treba.", result: "Vraćaš se u formi, a kofer na policu dižeš sama." },
+{ problem: "Budim se u tri i odgovaram na mejlove. U glavi.", natalija: "Večera i suplementi po tvojim nalazima, jer kamilica nije strategija.", andjela: "Teški treninzi idu ranije, da telo ne radi prekovremeno bez plate.", result: "Ti spavaš do jutra, a mejlovi čekaju radno vreme." }
 ];
 var angleBtns = $$(".angle-btn");
 var angleBoard = $("#angle-board");

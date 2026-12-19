@@ -629,9 +629,9 @@ document.documentElement.classList.add("js");
      5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
      ------------------------------------------------------------------------ */
   var SCENARIOS = [
-    { problem: "Kafa mi je doručak, ručak i večera.", natalija: "Kafa ostaje, ali kao piće, a obroke od sada rešavamo mi.", andjela: "Sa gorivom u rezervoaru, trening konačno ide punom snagom.", result: "Energija traje i posle tri popodne, a treća kafa dobija otkaz." },
-    { problem: "Pet dana sam na putu, sa koferom i nula vremena.", natalija: "Meni restorana čitamo pre tebe, pa hleb iz korpe ostaje u korpi.", andjela: "Hotelska soba postaje teretana od 25 minuta, a izgovori ostaju na recepciji.", result: "Vraćaš se u formi i kofer na policu dižeš sama." },
-    { problem: "Budim se u tri i odgovaram na mejlove. U glavi.", natalija: "Večera i suplementi idu po tvojim nalazima, jer kamilica nije strategija.", andjela: "Teške treninge sklanjamo iz kasnih večeri, da telo ne radi prekovremeno.", result: "Ti spavaš do jutra, a mejlovi čekaju radno vreme." }
+    { problem: "Kafa mi je doručak, ručak i večera.", natalija: "Kafa ostaje u timu, ali više nije direktor ishrane.", andjela: "Trening zakazujemo kad imaš goriva, jer ni Ferari ne ide na pare.", result: "Energija i posle tri popodne, a treća kafa dobija otkaz." },
+    { problem: "Pet dana sam na putu, sa koferom i nula vremena.", natalija: "Meni restorana čitamo pre tebe, a hleb iz korpe ostaje u korpi.", andjela: "Hotelska soba postaje teretana, a peškir je jedina oprema koja ti treba.", result: "Vraćaš se u formi, a kofer na policu dižeš sama." },
+    { problem: "Budim se u tri i odgovaram na mejlove. U glavi.", natalija: "Večera i suplementi po tvojim nalazima, jer kamilica nije strategija.", andjela: "Teški treninzi idu ranije, da telo ne radi prekovremeno bez plate.", result: "Ti spavaš do jutra, a mejlovi čekaju radno vreme." }
   ];
 
   var angleBtns = $$(".angle-btn");

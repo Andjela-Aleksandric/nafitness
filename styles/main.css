@@ -11558,3 +11558,13 @@ html body .seg-list li strong { white-space: nowrap; }
   .xp .pf2-tags { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .xp .pf2, .xp .pf2 * { transition: none !important; } }
+/* R27b: tri DA/NE reda, bez trake odbrojavanja */
+.pzx .angle-btn .pzx-prog { display: none !important; }
+.xp .pf2-yn { gap: 8px; padding-top: 14px; }
+.xp .pf2-yn > div { padding: 9px 12px; }
+.xp .pf2-yn b { width: 28px; height: 28px; font-size: 0.66rem; }
+.xp .pf2-yn span { font-size: 0.86rem; }
+.xp .pf2-tags { margin-top: 18px; }
+.xp .pf2-yn { margin-top: auto; }
+.pf2-duo.xp { height: clamp(500px, 48vw, 580px); }
+@media (max-width: 760px) { .pf2-duo.xp { height: auto !important; } }
