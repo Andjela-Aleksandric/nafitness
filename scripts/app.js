@@ -1452,7 +1452,7 @@ document.documentElement.classList.add("js");
   /* ------------------------------------------------------------------------
      10. Interactive Saradnja Plan Selector (3 meseca / 6 meseci)
      ------------------------------------------------------------------------ */
-  var selectedPlan = "6 meseci (750 € ili 2× 375 €)";
+  var selectedPlan = "6 meseci";
   var planCards = $$(".plan-card");
   planCards.forEach(function (card) {
     card.addEventListener("click", function () {
@@ -2556,58 +2556,80 @@ document.documentElement.classList.add("js");
   });
 })();
 
-/* Sistem 180: stubovi kao brojčanik, skrol menja jedan stub u drugi (bez preklapanja) */
+/* Sistem 180: skrol puni luk 0° -> 180°, tekst stuba se menja u jednoj kartici */
 (function () {
   var stack = document.getElementById("gs-stack");
   if (!stack) return;
   var cards = Array.prototype.slice.call(stack.querySelectorAll(".gs-card"));
   if (cards.length < 2) return;
-  var track = document.createElement("div"); track.className = "stx-track";
-  var pin = document.createElement("div"); pin.className = "stx-pin";
-  var rail = document.createElement("div"); rail.className = "stx-rail";
-  var deck = document.createElement("div"); deck.className = "stx-deck";
-  var degs = ["45°", "90°", "135°", "180°"];
-  var btns = cards.map(function (c, i) {
-    var nm = c.querySelector(".gs2-name");
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "stx-btn";
-    b.innerHTML = "<b class=\"tabular\">" + degs[i] + "</b><span>" + (nm ? nm.textContent : "") + "</span><i></i>";
-    rail.appendChild(b);
-    deck.appendChild(c);
-    return b;
+  var data = cards.map(function (c) {
+    var nm = c.querySelector(".gs2-name"), h = c.querySelector("h3"), p = c.querySelector(".gs2-main p"), q = c.querySelector(".gs2-quote");
+    return { name: nm ? nm.textContent : "", h: h ? h.innerHTML : "", p: p ? p.textContent : "", q: q ? q.innerHTML : "" };
   });
-  pin.appendChild(rail); pin.appendChild(deck); track.appendChild(pin);
-  stack.appendChild(track);
-  stack.classList.add("stx");
-  var cur = -1;
-  function setIdx(i) {
-    if (i === cur) return;
-    cur = i;
-    cards.forEach(function (c, j) {
-      c.classList.toggle("stx-on", j === i);
-      c.classList.toggle("stx-past", j < i);
-      if (j <= i) c.classList.add("arc-on");
-    });
-    btns.forEach(function (b, j) { b.classList.toggle("on", j === i); b.classList.toggle("done", j < i); });
+  var degs = [45, 90, 135, 180];
+  var NS = "http://www.w3.org/2000/svg";
+  var track = document.createElement("div"); track.className = "stg-track";
+  var pin = document.createElement("div"); pin.className = "stg-pin";
+  var gauge = document.createElement("div"); gauge.className = "stg-gauge";
+  gauge.innerHTML = '<svg viewBox="-14 -14 228 128" aria-hidden="true"><path class="stg-bg" d="M 12 100 A 88 88 0 0 1 188 100"/><path class="stg-fill" d="M 12 100 A 88 88 0 0 1 188 100" pathLength="100"/><g class="stg-ticks"></g><g class="stg-needle"><line x1="100" y1="100" x2="26" y2="100"/><circle cx="100" cy="100" r="6"/></g></svg><span class="stg-deg tabular">0°</span>';
+  var ticks = gauge.querySelector(".stg-ticks");
+  var tickEls = degs.map(function (d) {
+    var r = d * Math.PI / 180, c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", (100 - 88 * Math.cos(r)).toFixed(1)); c.setAttribute("cy", (100 - 88 * Math.sin(r)).toFixed(1)); c.setAttribute("r", "4");
+    c.setAttribute("class", "stg-t"); ticks.appendChild(c); return c;
+  });
+  var steps = document.createElement("ol"); steps.className = "stg-steps";
+  var stepEls = data.map(function (d, k) {
+    var li = document.createElement("li");
+    li.innerHTML = '<b class="tabular">' + degs[k] + '°</b><span></span>';
+    li.querySelector("span").textContent = d.name;
+    li.addEventListener("click", function () { go(k); });
+    steps.appendChild(li); return li;
+  });
+  gauge.appendChild(steps);
+  var panel = document.createElement("div"); panel.className = "stg-card";
+  panel.innerHTML = '<span class="stg-name"></span><h3></h3><p class="stg-p"></p><blockquote class="gs2-quote stg-q"></blockquote>';
+  var pName = panel.querySelector(".stg-name"), pH = panel.querySelector("h3"), pP = panel.querySelector(".stg-p"), pQ = panel.querySelector(".stg-q");
+  pin.appendChild(gauge); pin.appendChild(panel); track.appendChild(pin);
+  stack.innerHTML = ""; stack.appendChild(track); stack.classList.add("stg");
+  var needle = gauge.querySelector(".stg-needle"), fill = gauge.querySelector(".stg-fill"), degEl = gauge.querySelector(".stg-deg");
+  var cur = -1, swapT = null;
+  function fillPanel(k) {
+    var d = data[k];
+    pName.textContent = degs[k] + "° · " + d.name; pH.innerHTML = d.h; pP.textContent = d.p; pQ.innerHTML = d.q;
+    panel.classList.toggle("stg-dark", k === data.length - 1);
   }
+  function setIdx(k) {
+    if (k === cur) return;
+    var first = cur === -1;
+    cur = k;
+    stepEls.forEach(function (li, j) { li.classList.toggle("on", j === k); });
+    if (first) { fillPanel(k); return; }
+    panel.classList.add("out");
+    clearTimeout(swapT);
+    swapT = setTimeout(function () { fillPanel(k); panel.classList.remove("out"); }, 200);
+  }
+  function setAng(a) {
+    needle.setAttribute("transform", "rotate(" + a.toFixed(1) + " 100 100)");
+    fill.style.strokeDashoffset = String(100 - a / 1.8);
+    degEl.textContent = Math.round(a) + "°";
+    tickEls.forEach(function (t, j) { t.classList.toggle("on", a >= degs[j] - 0.5); });
+    gauge.classList.toggle("full", a >= 179.5);
+  }
+  function topPx() { return parseFloat(pin.style.top) || 90; }
   function update() {
     var r = track.getBoundingClientRect();
     var span = Math.max(1, track.offsetHeight - pin.offsetHeight);
-    var p = Math.min(1, Math.max(0, ((parseFloat(pin.style.top) || 90) - r.top) / span));
-    var n = cards.length;
+    var p = Math.min(1, Math.max(0, (topPx() - r.top) / span));
+    var n = data.length;
+    setAng(Math.min(180, p * 1.12 * 180));
     setIdx(Math.min(n - 1, Math.floor(p * n * 0.999)));
-    btns.forEach(function (b, j) { b.style.setProperty("--f", Math.min(1, Math.max(0, p * n - j)).toFixed(3)); });
   }
-  var tk = false;
-  window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(function () { tk = false; update(); }); } }, { passive: true });
-  window.addEventListener("resize", update, { passive: true });
-  btns.forEach(function (b, j) {
-    b.addEventListener("click", function () {
-      var span = track.offsetHeight - pin.offsetHeight;
-      var y = track.getBoundingClientRect().top + window.scrollY - 90 + span * (j + 0.5) / cards.length;
-      if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
-    });
-  });
+  function go(k) {
+    var span = track.offsetHeight - pin.offsetHeight;
+    var y = track.getBoundingClientRect().top + window.scrollY - topPx() + span * (k + 0.55) / data.length;
+    if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
+  }
   var extra = document.querySelector(".s7-extra-end"), extraHome = extra ? extra.parentNode : null, extraNext = extra ? extra.nextSibling : null;
   function placeExtra() {
     if (!extra) return;
@@ -2616,13 +2638,15 @@ document.documentElement.classList.add("js");
     else if (!inPin && extra.parentNode === pin) { extraHome.insertBefore(extra, extraNext); extra.classList.remove("in-pin"); }
   }
   function centerPin() {
-    var top = Math.max(window.innerWidth > 900 ? 96 : 72, Math.round((window.innerHeight - pin.offsetHeight) / 2 + 30));
+    var top = Math.max(window.innerWidth > 900 ? 96 : 70, Math.round((window.innerHeight - pin.offsetHeight) / 2 + 30));
     pin.style.top = top + "px";
   }
+  var tk = false;
+  window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(function () { tk = false; update(); }); } }, { passive: true });
+  window.addEventListener("resize", function () { placeExtra(); centerPin(); update(); }, { passive: true });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) { centerPin(); update(); } }).observe(track);
   placeExtra();
   centerPin();
-  window.addEventListener("resize", function () { placeExtra(); centerPin(); }, { passive: true });
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) centerPin(); }).observe(track);
   setIdx(0);
   update();
 })();
