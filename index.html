@@ -9676,6 +9676,32 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
 #vrh .stx .gs-card.stx-on { transition: opacity 380ms ease 170ms, transform 520ms cubic-bezier(.2,.7,.2,1) 170ms, visibility 0s linear 0s; }
 #vrh #koraci .hs-pin { justify-content: flex-start; padding-top: clamp(96px, 13vh, 130px); box-sizing: border-box; }
 @media (max-width: 760px) { #vrh #koraci .hs-pin { padding-top: 84px; } }
+.sit3 { margin-top: 40px; }
+.sit3 .sit-head { text-align: center; }
+.sit3 .s3-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 22px; }
+#vrh .sit3 .s3-tabs .angle-btn { display: inline-flex; padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(63,15,35,.14); background: #fff; color: #3a2530; font: 600 .88rem/1 var(--body); cursor: pointer; transition: background-color 250ms var(--ease), color 250ms var(--ease), border-color 250ms var(--ease); }
+#vrh .sit3 .s3-tabs .angle-btn:hover { border-color: rgba(92,26,51,.45); }
+#vrh .sit3 .s3-tabs .angle-btn.active { background: #5c1a33; border-color: #5c1a33; color: #fff; }
+.sit3 .p3-duo { margin-top: 0 !important; }
+.p3-take { position: relative; margin: 18px clamp(22px, 3vw, 34px) 0; padding: 16px 18px 18px; border-radius: 6px 20px 20px 20px; background: #f5eee7; }
+.p3-a .p3-take { background: rgba(214,165,133,.18); }
+.p3-take .p3-lbl { margin-bottom: 8px; color: #5c1a33; }
+#vrh .tone-light .p3-take p { margin: 0; font: 500 1.08rem/1.42 var(--display); color: #1f0d16; transition: opacity 200ms ease; }
+.s4.swapping .p3-take p, .s4.swapping .s4-res p { opacity: 0; }
+.s4.rev .p3-n .p3-take { animation: s3L 560ms cubic-bezier(.2,.7,.2,1) both; }
+.s4.rev .p3-a .p3-take { animation: s3R 560ms cubic-bezier(.2,.7,.2,1) 80ms both; }
+.s4.rev .s4-res { animation: s3U 560ms cubic-bezier(.2,.7,.2,1) 180ms both; }
+.s4-res { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding: 20px clamp(22px, 3vw, 34px); border-radius: 24px; background: linear-gradient(150deg, #5c1a33, #3a0f22); box-shadow: 0 30px 60px -40px rgba(63,15,35,.8); }
+.s4-eq { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--gold); color: #1f0c16; font: 600 1.6rem/1 var(--display); }
+.s4-res .s3-tag { color: var(--gold); }
+#vrh .tone-light .s4-res p { margin: 0; font: 500 clamp(1.15rem, 2vw, 1.45rem)/1.3 var(--display); color: #fff; }
+@media (max-width: 760px) {
+.sit3 .s3-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 14px -20px 18px; padding: 2px 20px 6px; scrollbar-width: none; }
+#vrh .sit3 .s3-tabs .angle-btn { flex: none; }
+.s4-res { gap: 12px; }
+.s4-eq { width: 38px; height: 38px; font-size: 1.3rem; }
+}
+.sit3 .sit-head h2 { margin: 10px 0 0; } .sit3 .s3-tabs { margin-top: 26px !important; }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -9753,7 +9779,6 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
-            <span class="hero-badge"><i aria-hidden="true"></i>Online mentorstvo 1-na-1</span>
             <h1>U poslu imaš sistem. Zašto u treningu <em>improvizuješ?</em></h1>
             <p class="lead hero-eq-sub">U teretani imaš dobru volju i savete sa Instagrama. <strong class="hl">Mi ti dajemo plan.</strong></p>
           </div>
@@ -10664,20 +10689,27 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
           </figure>
         </div>
 
-        <div class="p3-duo tm-duo">
+        <div class="sit sit3" id="angle-studio">
+          <div class="sit-head">
+            <span class="kicker">Natalija + Anđela</span>
+            <h2>Reci šta te muči. <em>Svaka ima svoj potez.</em></h2>
+          </div>
+          <div class="angle-tabs s3-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Kafa mi je doručak, ručak i plan</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Koleno se javlja posle svakog trčanja</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Pet dana poslovnog puta</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3">Budim se u tri ujutru</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="4">Sat meri sve, ja ne znam ništa</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="5">Kalendar gušći od Excel tabele</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="6">Prvi zgib i polumaraton iste sezone</button></div>
+          <div class="s4" id="angle-board" aria-live="polite">
+            <div class="p3-duo tm-duo">
           <article class="p3 p3-n">
             <div class="p3-in">
               <div class="p3-face p3-front">
                 <header class="p3-head"><span class="p3-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3><p class="p3-quote">Ishrana kao <span class="hl">stil života</span>. Dijete dolaze i odlaze, a život je realno prekratak za salatu bez preliva.</p><ul class="p3-badges"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li><li>Hormoni i nalazi</li></ul></header>
+                <div class="p3-take"><span class="p3-lbl">Natalijin potez</span><p id="angle-natalija">Kafa ostaje, ali dobija društvo: pravi doručak i ručak koji ne kupuješ na pumpi.</p></div>
                 <div class="p3-sec"><span class="p3-lbl p3-green">Zelene zastavice</span><ul class="p3-does"><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg></span><span><b>Ishrana po tvom ritmu</b>Ukusna i jednostavna, pa kuhinja prestaje da bude tvoj drugi posao.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.5l5 7"/></svg></span><span><b>Suplementi koje je nauka dokazala</b>Ne prodaje ti ništa i ne naseda na marketing. Novčanik ti već zahvaljuje.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></span><span><b>Ciklus, perimenopauza, IR, Hašimoto i kandida</b>Plan koji radi sa njima, pa i nalazi konačno kreću na bolje.</span></li></ul></div>
-                <div class="p3-sec"><span class="p3-lbl">Statistika</span><ul class="tm-stats"><li><span>Ishrana i nalazi</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Hormoni</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Tolerancija za salatu bez preliva</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
-                <button type="button" class="p3-flip">Malo više o meni i pitanja <span aria-hidden="true">↻</span></button>
+                <button type="button" class="p3-flip">Malo više o meni <span aria-hidden="true">↻</span></button>
               </div>
               <div class="p3-face p3-back" aria-hidden="true">
                 <header class="p3-head p3-head-s"><span class="p3-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3></header>
                 <div class="p3-sec p3-bio"><span class="p3-lbl">Malo više o meni</span><p>Nutricionista i online trener koja tvoje nalaze čita kao dobar triler, sa olovkom u ruci. Iz njih pravi tanjir koji ti se zaista jede, pa hormoni, energija i san najzad igraju u istom timu. Kad ne slaže obroke, trči polumaratone i podseća te da je i doručak obrok.</p></div>
+                <div class="p3-sec p3-statsec"><span class="p3-lbl">Statistika</span><ul class="tm-stats"><li><span>Ishrana i nalazi</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Hormoni</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Tolerancija za salatu bez preliva</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
                 <div class="p3-sec p3-redsec"><span class="p3-lbl p3-red">Crvene zastavice</span><ul class="p3-redl"><li>Kupus dijeta „do leta“</li><li>Kafa kao doručak</li><li>Detoks čaj koji leči sve</li></ul></div>
-                <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Nataliju</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Kafa je divna, ali doručak nije, a nije ni ona druga. Sat-dva pre treninga ide nešto pravo, pa kafa može da bude desert.">Da li je kafa doručak?</button><button type="button" class="p3-q" data-a="Samo one koje traže tvoji nalazi. Sve ostalo je skup marketing u lepoj kutiji, a tvoj budžet zaslužuje bolji kvartal.">Koje suplemente da kupim?</button><button type="button" class="p3-q" data-a="Smeš, i niko te neće gledati preko naočara. Plan pravimo za pravi život, a pravi život ponekad ima i picu petkom.">Smem li da jedem picu?</button></div><p class="p3-ans" aria-live="polite">Kafa je divna, ali doručak nije, a nije ni ona druga. Sat-dva pre treninga ide nešto pravo, pa kafa može da bude desert.</p></div>
                 <button type="button" class="p3-flip">Nazad <span aria-hidden="true">↻</span></button>
               </div>
             </div>
@@ -10686,40 +10718,25 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
             <div class="p3-in">
               <div class="p3-face p3-front">
                 <header class="p3-head"><span class="p3-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3><p class="p3-quote">Mlađe nikad nećemo biti, pa hajde da budemo <span class="hl">jače i brže</span>. Ona programira, ti samo dođeš i odradiš.</p><ul class="p3-badges"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li><li>Stručnjak za podatke</li></ul></header>
+                <div class="p3-take"><span class="p3-lbl">Anđelin potez</span><p id="angle-andjela">Trening slažemo kad imaš goriva, pa jutro više ne liči na borbu.</p></div>
                 <div class="p3-sec"><span class="p3-lbl p3-green">Zelene zastavice</span><ul class="p3-does"><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span><b>Snaga sa progresijom</b>Kilaže rastu po planu, a kese iz marketa postaju sve lakše.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span><b>Kondicija koja traje</b>Trčanje, triatlon, HYROX ili stepenice do kancelarije, bez zadihivanja.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M9 3h6M9 21h6"/></svg></span><span><b>San, puls i sat</b>Sat skuplja brojke, ona ih pretvara u jasne odluke i merljive ciljeve.</span></li></ul></div>
-                <div class="p3-sec"><span class="p3-lbl">Statistika</span><ul class="tm-stats"><li><span>Programiranje snage</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Kilometri u nogama</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Strpljenje za „od ponedeljka“</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
-                <button type="button" class="p3-flip">Malo više o meni i pitanja <span aria-hidden="true">↻</span></button>
+                <button type="button" class="p3-flip">Malo više o meni <span aria-hidden="true">↻</span></button>
               </div>
               <div class="p3-face p3-back" aria-hidden="true">
                 <header class="p3-head p3-head-s"><span class="p3-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3></header>
                 <div class="p3-sec p3-bio"><span class="p3-lbl">Malo više o meni</span><p>Bivša odbojkašica koja je teren zamenila tegovima i kilometrima, od polumaratona do ultre. Tvoje brojke sa sata voli više nego ti, i tačno zna šta znače za sutrašnji trening. Ti dođeš i odradiš, ona se brine da kilaže i tempo rastu iz nedelje u nedelju.</p></div>
+                <div class="p3-sec p3-statsec"><span class="p3-lbl">Statistika</span><ul class="tm-stats"><li><span>Programiranje snage</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Kilometri u nogama</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Strpljenje za „od ponedeljka“</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
                 <div class="p3-sec p3-redsec"><span class="p3-lbl p3-red">Crvene zastavice</span><ul class="p3-redl"><li>Isti tegovi treći mesec</li><li>Kardio bez snage</li><li>„Zagrevanje je za slabiće“</li></ul></div>
-                <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Anđelu</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Toliko da poslednja dva ponavljanja budu ozbiljan razgovor sa samom sobom. Kilaže te već čekaju u aplikaciji, pa pogađanje prepusti lotou.">Koliko kila da dižem?</button><button type="button" class="p3-q" data-a="Nećeš, obećavam. Jedino što ćeš nabildovati je samopouzdanje kad sama uneseš kofer u avion.">Hoću li se nabildovati?</button><button type="button" class="p3-q" data-a="Prvo sporije nego što ti ego dozvoljava, pa snaga, pa tek onda brže. Redosled nije na pregovorima, ali novi lični rekord jeste na putu.">Kako da trčim brže?</button></div><p class="p3-ans" aria-live="polite">Toliko da poslednja dva ponavljanja budu ozbiljan razgovor sa samom sobom. Kilaže te već čekaju u aplikaciji, pa pogađanje prepusti lotou.</p></div>
                 <button type="button" class="p3-flip">Nazad <span aria-hidden="true">↻</span></button>
               </div>
             </div>
           </article>
         </div>
-
-        <div class="sit sit2 rv" id="angle-studio">
-          <div class="sit-head">
-            <span class="kicker">Ko ti treba?</span>
-            <h2>Reci šta te muči. <em>Dobijaš dva ugla.</em></h2>
-          </div>
-          <div class="s3">
-            <div class="angle-tabs s3-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Kafa mi je doručak, ručak i plan</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Koleno se javlja posle svakog trčanja</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Pet dana poslovnog puta</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3">Budim se u tri ujutru</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="4">Sat meri sve, ja ne znam ništa</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="5">Kalendar gušći od Excel tabele</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="6">Prvi zgib i polumaraton iste sezone</button></div>
-            <div class="s3-flow" id="angle-board" aria-live="polite">
-              <div class="s3-prob"><span class="s3-tag">Situacija</span><p id="angle-problem">Kafa mi je doručak, ručak i plan</p></div>
-              <div class="s3-pair">
-                <div class="s3-card s3-n"><span class="s3-who">Natalija<small>ishrana i oporavak</small></span><p id="angle-natalija">Kafa ostaje, ali dobija društvo: pravi doručak i ručak koji ne kupuješ na pumpi.</p></div>
-                <span class="s3-plus" aria-hidden="true">+</span>
-                <div class="s3-card s3-a"><span class="s3-who">Anđela<small>snaga i podaci</small></span><p id="angle-andjela">Trening slažemo kad imaš goriva, pa jutro više ne liči na borbu.</p></div>
-              </div>
-              <div class="s3-res"><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Energije imaš i posle tri popodne, bez treće kafe.</p></div>
-            </div>
+            <div class="s4-res"><span class="s4-eq" aria-hidden="true">=</span><div><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Energije imaš i posle tri popodne, bez treće kafe.</p></div></div>
           </div>
         </div>
-      <div class="about-promise2 rv">
+
+              <div class="about-promise2 rv">
           <p class="ap-big">Ako nas slušaš, napredak je siguran. <em>To ti obećavamo.</em></p>
           <p class="ap-small">Ako nas ne slušaš, i dalje smo tu. Samo malo glasnije.</p>
         </div>
@@ -13361,7 +13378,7 @@ back.setAttribute("aria-hidden", on ? "false" : "true");
 });
 });
 });
-var sel = [".p3-front .p3-head", ".p3-front .p3-sec:nth-of-type(1)", ".p3-back .p3-head", ".p3-back .p3-bio", ".p3-back .p3-redsec"];
+var sel = [".p3-front .p3-head", ".p3-front .p3-take", ".p3-back .p3-head", ".p3-back .p3-bio", ".p3-back .p3-statsec"];
 function align() {
 sel.forEach(function (q) {
 var els = duo.querySelectorAll(q);

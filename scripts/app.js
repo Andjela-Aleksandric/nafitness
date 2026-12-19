@@ -2534,7 +2534,7 @@ document.documentElement.classList.add("js");
       });
     });
   });
-  var sel = [".p3-front .p3-head", ".p3-front .p3-sec:nth-of-type(1)", ".p3-back .p3-head", ".p3-back .p3-bio", ".p3-back .p3-redsec"];
+  var sel = [".p3-front .p3-head", ".p3-front .p3-take", ".p3-back .p3-head", ".p3-back .p3-bio", ".p3-back .p3-statsec"];
   function align() {
     sel.forEach(function (q) {
       var els = duo.querySelectorAll(q);
