@@ -11192,3 +11192,10 @@ html body .seg-list li strong { white-space: nowrap; }
 .s7-extra-end.in-pin { grid-column: 1 / -1; margin-top: 4px; opacity: 1 !important; transform: none !important; }
 .stx-track { height: calc(4 * 50vh + 480px); }
 #vrh .page-bridge .page-bridge-inner { box-sizing: border-box; width: min(1152px, calc(100% - 40px)); max-width: none; margin-left: auto; margin-right: auto; }
+/* R18: smena stubova bez preklapanja (stara izlazi, pa nova ulazi) */
+#vrh .stx .gs-card { visibility: hidden; transition: opacity 220ms ease, transform 320ms ease, visibility 0s linear 220ms; }
+#vrh .stx .gs-card.stx-on { visibility: visible; transition: opacity 420ms ease 200ms, transform 560ms cubic-bezier(.2,.7,.2,1) 200ms, visibility 0s linear 0s; }
+#vrh .stx .gs-card { transition: opacity 160ms ease, transform 260ms ease, visibility 0s linear 160ms; }
+#vrh .stx .gs-card.stx-on { transition: opacity 380ms ease 170ms, transform 520ms cubic-bezier(.2,.7,.2,1) 170ms, visibility 0s linear 0s; }
+#vrh #koraci .hs-pin { justify-content: flex-start; padding-top: clamp(96px, 13vh, 130px); box-sizing: border-box; }
+@media (max-width: 760px) { #vrh #koraci .hs-pin { padding-top: 84px; } }

@@ -9670,6 +9670,12 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
 .s7-extra-end.in-pin { grid-column: 1 / -1; margin-top: 4px; opacity: 1 !important; transform: none !important; }
 .stx-track { height: calc(4 * 50vh + 480px); }
 #vrh .page-bridge .page-bridge-inner { box-sizing: border-box; width: min(1152px, calc(100% - 40px)); max-width: none; margin-left: auto; margin-right: auto; }
+#vrh .stx .gs-card { visibility: hidden; transition: opacity 220ms ease, transform 320ms ease, visibility 0s linear 220ms; }
+#vrh .stx .gs-card.stx-on { visibility: visible; transition: opacity 420ms ease 200ms, transform 560ms cubic-bezier(.2,.7,.2,1) 200ms, visibility 0s linear 0s; }
+#vrh .stx .gs-card { transition: opacity 160ms ease, transform 260ms ease, visibility 0s linear 160ms; }
+#vrh .stx .gs-card.stx-on { transition: opacity 380ms ease 170ms, transform 520ms cubic-bezier(.2,.7,.2,1) 170ms, visibility 0s linear 0s; }
+#vrh #koraci .hs-pin { justify-content: flex-start; padding-top: clamp(96px, 13vh, 130px); box-sizing: border-box; }
+@media (max-width: 760px) { #vrh #koraci .hs-pin { padding-top: 84px; } }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -9749,10 +9755,7 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
           <div class="hero-copy">
             <span class="hero-badge"><i aria-hidden="true"></i>Online mentorstvo 1-na-1</span>
             <h1>U poslu imaš sistem. Zašto u treningu <em>improvizuješ?</em></h1>
-            <p class="hero-eq" aria-label="Snaga plus kondicija plus ishrana i suplementacija">
-              <span>Snaga</span><i aria-hidden="true">+</i><span>Kondicija</span><i aria-hidden="true">+</i><span>Ishrana i suplementacija</span>
-            </p>
-            <p class="lead hero-eq-sub">Na poslu imaš budžet, rokove i tim. U teretani dobru volju i savete sa Instagrama. <strong class="hl">Mi to slažemo u jedan plan.</strong></p>
+            <p class="lead hero-eq-sub">U teretani imaš dobru volju i savete sa Instagrama. <strong class="hl">Mi ti dajemo plan.</strong></p>
           </div>
 
           <div class="hero-visual">
@@ -9874,19 +9877,19 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
             <div class="hs-rail" id="hs-rail">
             <article class="hs-card hs-c0" data-k="0">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">01</span><h3>Uvodni poziv</h3></div>
-              <div class="hs-main"><p class="hs-punch">Ne pišemo plan dok te <em>ne upoznamo.</em></p><p class="hs-txt">Pričamo o <strong class="hl">ciljevima</strong>, trenutnom stanju, starim bolovima i nalazima. Ti pričaš, mi beležimo.</p></div>
+              <div class="hs-main"><p class="hs-punch">Ne pišemo plan dok te <em>ne upoznamo.</em></p><p class="hs-txt">Pričamo o <strong class="hl">ciljevima</strong>, nalazima i starim bolovima. Ti pričaš, mi beležimo.</p></div>
             </article>
             <article class="hs-card hs-c1" data-k="1">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">02</span><h3>Cilj i plan</h3><span class="hs-when">Start saradnje</span></div>
-              <div class="hs-main"><p class="hs-punch">Cilj na papiru i <em>jasan put do njega.</em></p><p class="hs-txt">Postavljamo <strong class="hl">merljiv cilj</strong> i nedeljni ritam koji preživi i najgoru nedelju. <strong class="hl">Trening, kondicija, ishrana i suplementacija</strong> su u jednom planu, usklađeni sa tvojim ciljem. <strong class="hl">Napredak je zagarantovan.</strong></p></div>
+              <div class="hs-main"><p class="hs-punch">Cilj na papiru i <em>jasan put do njega.</em></p><p class="hs-txt"><strong class="hl">Merljiv cilj</strong>, a trening, kondicija, ishrana i suplementacija u <strong class="hl">jednom planu</strong> koji preživi i najgoru nedelju. <strong class="hl">Napredak je zagarantovan.</strong></p></div>
             </article>
             <article class="hs-card hs-c2" data-k="2">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">03</span><h3>Nedeljni izveštaj</h3><span class="hs-when">Svake nedelje</span></div>
-              <div class="hs-main"><p class="hs-punch">Plato? <em>Preduhitrimo ga.</em></p><p class="hs-txt">Svake nedelje <strong class="hl">podešavamo plan po tvom napretku</strong>: snagu, kondiciju i ishranu. Plato nas čeka, ali nas nikad ne dočeka.</p></div>
+              <div class="hs-main"><p class="hs-punch">Plato? <em>Preduhitrimo ga.</em></p><p class="hs-txt">Svake nedelje <strong class="hl">podešavamo plan po tvom napretku</strong>. Plato nas čeka, ali nas nikad ne dočeka.</p></div>
             </article>
             <article class="hs-card hs-c3" data-k="3">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">04</span><h3>Stalno praćenje</h3><span class="hs-when">Uvek</span></div>
-              <div class="hs-main"><p class="hs-punch">Ti javljaš, <em>mi reagujemo.</em></p><p class="hs-txt">Piši ili zovi kad god zatreba, a mi te <strong class="hl">držimo na oku</strong> i kad si tu i kad misliš da nisi.</p></div>
+              <div class="hs-main"><p class="hs-punch">Ti javljaš, <em>mi reagujemo.</em></p><p class="hs-txt">Piši ili zovi kad zatreba. Mi te <strong class="hl">držimo na oku</strong>, i kad misliš da nisi.</p></div>
             </article>
             <div class="hs-card hs-end" data-k="4">
               <p class="hs-punch">Sve ovo zajedno <em>je Sistem 180.</em></p>
@@ -9906,7 +9909,7 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
         <div class="hero-film-wrap rv">
           <div class="film-head">
             <h2 data-light>Ne treniraš za izgled. Treniraš za <em>život u kom ti ništa više nije teško.</em></h2>
-            <p class="lead film-sub">A izgled? <strong class="hl">Stiže u paketu, to ti obećavamo.</strong></p>
+            <p class="lead film-sub">A izgled? <strong class="hl">Stiže u paketu.</strong></p>
           </div>
           <figure class="film" id="vsl">
             <video class="film-video" id="film-video" muted loop playsinline preload="metadata"
@@ -10317,7 +10320,7 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
         <ol class="yn" id="yn">
           <li class="yn-row" style="--k:0">
             <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Minus 10 kg za dve nedelje.</strong><em>To radi samo Photoshop.</em></div></div>
-            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Napredak koji se meri.</strong> Ne nagađamo, znamo: snaga, kondicija i energija rastu iz nedelje u nedelju.</div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Napredak koji se meri.</strong> Ne nagađamo, znamo: snaga, kondicija i energija rastu svake nedelje.</div></div>
           </li>
           <li class="yn-row" style="--k:1">
             <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>PDF, pa snađi se.</strong><em>PDF ne odgovara na poruke. Mi odgovaramo.</em></div></div>
@@ -10329,7 +10332,7 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
           </li>
           <li class="yn-row" style="--k:3">
             <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Plan za idealnu nedelju.</strong><em>Takva ne postoji. Proverile smo.</em></div></div>
-            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Plan koji preživi tvoj kalendar.</strong> Pravimo ga tako da uklopiš i najgoru nedelju: gužvu, put i dan kad sve gori.</div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Plan koji preživi tvoj kalendar.</strong> I najgoru nedelju, put i dan kad sve gori.</div></div>
           </li>
           <li class="yn-row" style="--k:4">
             <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Još jedan „krećem od ponedeljka“.</strong><em>Ponedeljak je ionako precenjen.</em></div></div>
@@ -10344,7 +10347,7 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
     <section class="sec sec-c light-sec tone-light sec-sheet pregled-cta" id="pocnimo" data-tone="ivory" aria-label="Zakaži uvodni poziv">
       <div class="wrap pregled-cta-inner rv">
         <h2>Što da <em>ne počnemo?</em></h2>
-        <p class="lead">Cilj bez plana je samo želja. Tu uskačemo mi: <strong class="hl">stavljamo ga na papir, pravimo plan i bacamo se na posao.</strong> Prvi korak je upoznavanje na uvodnom pozivu od 30 minuta.</p>
+        <p class="lead">Cilj bez plana je samo želja. <strong class="hl">Mi ga stavljamo na papir i bacamo se na posao.</strong> Prvi korak: uvodni poziv od 30 minuta.</p>
         <a class="btn btn-dark btn-lg" href="#prijava" data-apply>Ajde da popričamo <span class="arr" aria-hidden="true">→</span></a>
         <div class="cta-more">
           <a class="cta-more-link" href="#o-nama" data-route="o-nama"><span>Ko smo mi?</span>Upoznaj nas →</a>
