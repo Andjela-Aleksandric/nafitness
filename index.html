@@ -9192,6 +9192,137 @@ background: radial-gradient(90% 90% at 100% 0%, rgba(214, 165, 133, 0.3), transp
 #vrh .tone-light .hl, #vrh .light-sec .hl { color: #1f0d16; }
 #vrh .yn-yes strong { background: linear-gradient(100deg, rgba(214, 165, 133, 0.5), rgba(214, 165, 133, 0.3)) no-repeat 0 78% / 100% 0.5em !important; padding: 0 0.1em; border-radius: 0.2em; }
 .plan-note { margin: 14px 0 0; font-size: 0.9rem; color: var(--l-muted); }
+.appx-zoom-phone { position: relative; cursor: pointer; }
+.appx-zoom-phone img { pointer-events: none; user-select: none; }
+.appx-tap {
+position: absolute;
+width: 46px;
+height: 46px;
+margin: -23px 0 0 -23px;
+border-radius: 50%;
+background: rgba(214, 165, 133, 0.45);
+pointer-events: none;
+animation: appxTap 650ms ease-out forwards;
+}
+@keyframes appxTap { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+#vrh strong.hl, #vrh .hl {
+padding: 0.02em 0.28em 0.04em;
+margin: 0 -0.14em;
+border-radius: 0.9em 0.25em 0.8em 0.3em / 0.5em 0.9em 0.4em 0.8em;
+background:
+linear-gradient(104deg, rgba(232, 168, 124, 0) 0%, var(--hl-mark, rgba(232, 168, 124, 0.62)) 2.5%, var(--hl-mark2, rgba(232, 168, 124, 0.5)) 55%, var(--hl-mark, rgba(232, 168, 124, 0.62)) 97%, rgba(232, 168, 124, 0) 100%) no-repeat 0 55% / var(--hl-w, 100%) 92% !important;
+}
+#vrh strong.hl, #vrh .hl { --hl-mark: rgba(234, 170, 126, 0.6); --hl-mark2: rgba(234, 170, 126, 0.42); }
+#vrh :is(.dark-sec, .tm-top, .hs-c3, .gs-c3, .s7-panel, .hero-turn-front, .appx-zoom, .s3-res, .cinema-stage) .hl { --hl-mark: rgba(214, 165, 133, 0.5); --hl-mark2: rgba(214, 165, 133, 0.34); }
+#vrh .yn-yes strong {
+padding: 0.02em 0.28em 0.04em;
+margin-left: -0.14em;
+border-radius: 0.9em 0.25em 0.8em 0.3em / 0.5em 0.9em 0.4em 0.8em;
+background: linear-gradient(104deg, rgba(214, 165, 133, 0) 0%, rgba(214, 165, 133, 0.5) 2.5%, rgba(214, 165, 133, 0.34) 55%, rgba(214, 165, 133, 0.5) 97%, rgba(214, 165, 133, 0) 100%) no-repeat 0 55% / 100% 92% !important;
+}
+.p3-duo { grid-template-rows: repeat(5, auto); }
+.p3 { grid-row: span 5; }
+.p3-qs { display: flex; flex-wrap: wrap; gap: 6px; }
+.p3-q {
+appearance: none;
+padding: 9px 13px;
+border-radius: 999px;
+border: 1px solid rgba(63, 15, 35, 0.16);
+background: #fff;
+font: 600 0.82rem/1.2 var(--body);
+color: #3a2530;
+cursor: pointer;
+transition: background-color 250ms var(--ease), border-color 250ms var(--ease), color 250ms var(--ease), transform 250ms var(--ease);
+}
+.p3-q:hover { border-color: #5c1a33; transform: translateY(-2px); }
+.p3-q.on { background: #5c1a33; border-color: #5c1a33; color: #fff; }
+#vrh .tone-light .p3-ans {
+position: relative;
+margin: 14px 0 0;
+padding: 14px 16px;
+border-radius: 4px 18px 18px 18px;
+background: #f5eee7;
+font: 500 1rem/1.4 var(--display);
+color: #1f0d16;
+min-height: 4.4em;
+transition: opacity 200ms ease;
+}
+.p3-ans.swap { opacity: 0; }
+.p3-does li { padding: 6px; margin: -6px; border-radius: 14px; transition: background-color 250ms var(--ease); }
+.p3-does li:hover { background: rgba(214, 165, 133, 0.12); }
+.p3-does li:hover .p3-ic { background: #5c1a33; color: var(--gold); }
+.p3-ic { transition: background-color 250ms var(--ease), color 250ms var(--ease); }
+.p3 .tm-stats li { transition: transform 250ms var(--ease); }
+.p3 .tm-stats li:hover { transform: translateX(3px); }
+.p3-creds { flex-wrap: nowrap; overflow: hidden; }
+.p3-creds li { white-space: nowrap; transition: background-color 250ms var(--ease), color 250ms var(--ease); }
+.p3-creds li:hover { background: #5c1a33; color: #fff; }
+@media (max-width: 760px) {
+.p3 { grid-row: auto; }
+.p3-creds { flex-wrap: wrap; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+.p3-creds li { font-size: 0.72rem; padding: 6px 9px; }
+}
+#vrh .s8 {
+position: relative;
+overflow: hidden;
+padding: clamp(110px, 12vw, 150px) 0 clamp(64px, 8vw, 110px);
+background:
+radial-gradient(60% 70% at 85% 30%, rgba(214, 165, 133, 0.22), transparent 65%),
+radial-gradient(50% 60% at 0% 100%, rgba(160, 90, 120, 0.25), transparent 70%),
+linear-gradient(160deg, #2a0f1d 0%, #170910 70%);
+color: #fff;
+}
+.s8-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+.s8-kicker { font: 700 0.74rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+#vrh .s8 h1 { margin: 16px 0 22px; font: 500 clamp(2.8rem, 6.4vw, 5.4rem)/0.98 var(--display); letter-spacing: -0.02em; color: #fff; }
+#vrh .s8 h1 em { font-style: normal; color: var(--gold); }
+.s8-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 22px; }
+.s8-eq span, .s8-eq b {
+padding: 11px 16px;
+border-radius: 999px;
+background: rgba(255, 255, 255, 0.07);
+border: 1px solid rgba(255, 255, 255, 0.16);
+font: 600 0.98rem/1 var(--body);
+color: #fff;
+transition: background-color 300ms var(--ease), border-color 300ms var(--ease), transform 300ms var(--ease);
+}
+.s8-eq span:hover { border-color: var(--gold); background: rgba(214, 165, 133, 0.14); transform: translateY(-2px); }
+.s8-eq b { background: var(--gold); border-color: var(--gold); color: #1f0c16; font-family: var(--display); font-size: 1.1rem; }
+.s8-eq i { font: 500 1.4rem/1 var(--display); font-style: normal; color: var(--gold); }
+#vrh .s8 .s8-sub { margin: 0 0 22px; max-width: 520px; font-size: 1.05rem; line-height: 1.55; color: #d9c9cf; }
+.s8 .s7-extra { margin-top: 0; padding: 16px 0 0; }
+.s8-mark { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 0.8; }
+.s8-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.s8-arc path { fill: none; stroke-width: 3; stroke-linecap: round; }
+.s8-arc-bg { stroke: rgba(255, 255, 255, 0.1); }
+.s8-arc-fill { stroke: var(--gold); stroke-dasharray: 100; stroke-dashoffset: 100; filter: drop-shadow(0 0 8px rgba(214, 165, 133, 0.5)); }
+.s8-sig { position: relative; width: 82%; height: auto; margin-top: 18%; overflow: visible; }
+.s8-sig path { fill: none; stroke: var(--gold); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+.s8-deg { position: absolute; left: 50%; top: 2%; transform: translateX(-50%); font: 500 clamp(1.6rem, 3vw, 2.4rem)/1 var(--display); color: #fff; }
+.s8.s8-go .s8-arc-fill { stroke-dashoffset: 0; transition: stroke-dashoffset 1800ms cubic-bezier(0.3, 0.7, 0.2, 1) 300ms; }
+.s8.s8-go .s8-sig path { stroke-dashoffset: 0; transition: stroke-dashoffset 2200ms cubic-bezier(0.4, 0, 0.2, 1) 500ms; }
+.js .s8 .s8-eq > * { opacity: 0; transform: translateY(14px) scale(0.92); }
+.s8.s8-go .s8-eq > * { opacity: 1; transform: none; transition: opacity 500ms var(--ease), transform 600ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.s8.s8-go .s8-eq > :nth-child(1) { transition-delay: 300ms; } .s8.s8-go .s8-eq > :nth-child(2) { transition-delay: 420ms; }
+.s8.s8-go .s8-eq > :nth-child(3) { transition-delay: 540ms; } .s8.s8-go .s8-eq > :nth-child(4) { transition-delay: 660ms; }
+.s8.s8-go .s8-eq > :nth-child(5) { transition-delay: 780ms; } .s8.s8-go .s8-eq > :nth-child(6) { transition-delay: 900ms; }
+.s8.s8-go .s8-eq > :nth-child(7) { transition-delay: 1020ms; } .s8.s8-go .s8-eq > :nth-child(8) { transition-delay: 1140ms; }
+.s8.s8-go .s8-eq > :nth-child(9) { transition-delay: 1500ms; }
+.s8.s8-go .s8-eq b { animation: s8pop 700ms cubic-bezier(0.3, 1.6, 0.5, 1) 1900ms both; }
+@keyframes s8pop { 50% { transform: scale(1.15); } }
+.s8 .s7-extra li { opacity: 1; transform: none; }
+@media (max-width: 860px) {
+.s8-grid { grid-template-columns: 1fr; }
+.s8-mark { order: -1; width: min(78vw, 340px); margin: 0 auto; }
+#vrh .s8 { padding-top: 96px; }
+.s8-eq span, .s8-eq b { padding: 9px 12px; font-size: 0.86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+.s8 .s8-arc-fill, .s8 .s8-sig path { stroke-dashoffset: 0; }
+.js .s8 .s8-eq > * { opacity: 1; transform: none; }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -9395,20 +9526,20 @@ background: radial-gradient(90% 90% at 100% 0%, rgba(214, 165, 133, 0.3), transp
           <div class="hs-view">
             <div class="hs-rail" id="hs-rail">
             <article class="hs-card hs-c0" data-k="0">
-              <div class="hs-side"><span class="hs-n" aria-hidden="true">01</span><h3>Uvodni poziv</h3><span class="hs-when">30 minuta, bez obaveze</span></div>
-              <div class="hs-main"><p class="hs-punch">Ne pišemo vežbe dok ne vidimo <em>celu sliku.</em></p><p class="hs-txt">Pričamo o <strong class="hl">ciljevima</strong>, trenutnom stanju, starim bolovima i nalazima.</p></div>
+              <div class="hs-side"><span class="hs-n" aria-hidden="true">01</span><h3>Uvodni poziv</h3></div>
+              <div class="hs-main"><p class="hs-punch">Ne pišemo plan dok te <em>ne upoznamo.</em></p><p class="hs-txt">Pričamo o <strong class="hl">ciljevima</strong>, trenutnom stanju, starim bolovima i nalazima. Ti pričaš, mi beležimo.</p></div>
             </article>
             <article class="hs-card hs-c1" data-k="1">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">02</span><h3>Cilj i plan</h3><span class="hs-when">Start saradnje</span></div>
-              <div class="hs-main"><p class="hs-punch">Cilj na papiru, put <em>iscrtan do detalja.</em></p><p class="hs-txt">Postavljamo <strong class="hl">merljiv cilj</strong> i nedeljni ritam: trening, kondicija, ishrana i suplementacija.</p></div>
+              <div class="hs-main"><p class="hs-punch">Cilj na papiru i <em>jasan put do njega.</em></p><p class="hs-txt">Postavljamo <strong class="hl">merljiv cilj</strong> i nedeljni ritam koji preživi i najgoru nedelju: trening, kondicija, ishrana i suplementacija.</p></div>
             </article>
             <article class="hs-card hs-c2" data-k="2">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">03</span><h3>Nedeljni izveštaj</h3><span class="hs-when">Svake nedelje</span></div>
-              <div class="hs-main"><p class="hs-punch">Ono što ne meriš, <em>ne možeš ni da ostvariš.</em></p><p class="hs-txt">Pet minuta u aplikaciji, pa <strong class="hl">podešavamo plan</strong>: nova trčanja, nove kilaže, ishrana po potrebi.</p></div>
+              <div class="hs-main"><p class="hs-punch">Plato? <em>Preduhitrimo ga.</em></p><p class="hs-txt">Svake nedelje <strong class="hl">podešavamo plan po tvom napretku</strong>: snagu, kondiciju i ishranu. Plato nas čeka, ali nas nikad ne dočeka.</p></div>
             </article>
             <article class="hs-card hs-c3" data-k="3">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">04</span><h3>Stalno praćenje</h3><span class="hs-when">Uvek</span></div>
-              <div class="hs-main"><p class="hs-punch">Ti javljaš, <em>mi reagujemo.</em></p><p class="hs-txt">Poruka ili poziv kad god zatreba. <strong class="hl">Držimo te odgovornom</strong> da napredak ne stane.</p></div>
+              <div class="hs-main"><p class="hs-punch">Ti javljaš, <em>mi reagujemo.</em></p><p class="hs-txt">Piši ili zovi kad god zatreba, a mi te <strong class="hl">držimo na oku</strong> i kad si tu i kad misliš da nisi.</p></div>
             </article>
             <div class="hs-card hs-end" data-k="4">
               <p class="hs-punch">Sve ovo zajedno <em>je Sistem 180.</em></p>
@@ -9866,7 +9997,7 @@ background: radial-gradient(90% 90% at 100% 0%, rgba(214, 165, 133, 0.3), transp
     <section class="sec sec-c light-sec tone-light sec-sheet pregled-cta" id="pocnimo" data-tone="ivory" aria-label="Zakaži uvodni poziv">
       <div class="wrap pregled-cta-inner rv">
         <h2>Što da <em>ne počnemo?</em></h2>
-        <p class="lead">Cilj bez plana je samo želja. <strong class="hl">Tvoj stavljamo na papir</strong>, pa ga ostvarujemo. Prvi korak je uvodni poziv od 30 minuta.</p>
+        <p class="lead">Cilj bez plana je samo želja. Tu uskačemo mi: <strong class="hl">stavljamo ga na papir, pravimo plan i bacamo se na posao.</strong> Prvi korak je upoznavanje na uvodnom pozivu od 30 minuta.</p>
         <a class="btn btn-dark btn-lg" href="#prijava" data-apply>Ajde da popričamo <span class="arr" aria-hidden="true">→</span></a>
         <div class="cta-more">
           <a class="cta-more-link" href="#o-nama" data-route="o-nama"><span>Ko smo mi?</span>Upoznaj nas →</a>
@@ -9882,19 +10013,22 @@ background: radial-gradient(90% 90% at 100% 0%, rgba(214, 165, 133, 0.3), transp
        Light Bespoke Pillars + Editorial Manifesto -> Dark Scroll Process -> Light Bridge
        ====================================================================== -->
   <div class="site-page" data-page="program" hidden>
-    <section class="sec light-sec page-lead-sec s7" id="program">
-      <div class="wrap">
-        <div class="s7-head rv">
-          <span class="kicker">Sistem 180</span>
-          <h1>Jedan plan. <em>Sve u njemu.</em></h1>
-          <p class="lead s7-sub">Tri saveta sa tri strane ostavljamo Instagramu.</p>
-        </div>
-        <div class="s7-panel rv">
-          <ul class="s7-pillars"><li><span class="s7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><strong>Snaga</strong><span>Kilaže te već čekaju u aplikaciji</span></li><li><span class="s7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><strong>Kondicija</strong><span>Trčanje, bicikl, plivanje ili brzi hod</span></li><li><span class="s7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg></span><strong>Ishrana i suplementacija</strong><span>Gorivo za Ferari, po tvojim nalazima</span></li><li><span class="s7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>Stalno praćenje</strong><span>Svake nedelje gledamo brojke i podešavamo plan</span></li></ul>
+    <section class="sec page-lead-sec s8" id="program" aria-label="Sistem 180">
+      <div class="wrap s8-grid">
+        <div class="s8-copy">
+          <span class="s8-kicker">Sistem 180 · online mentorstvo</span>
+          <h1>Pun zaokret. <em>Jedan plan.</em></h1>
+          <p class="s8-eq"><span style="--d:0">Snaga</span><i aria-hidden="true">+</i><span style="--d:1">Kondicija</span><i aria-hidden="true">+</i><span style="--d:2">Ishrana i suplementacija</span><i aria-hidden="true">+</i><span style="--d:3">Stalno praćenje</span><i aria-hidden="true">=</i><b style="--d:4">180°</b></p>
+          <p class="s8-sub">Tri saveta sa tri strane ostavljamo Instagramu. Ti dobijaš jedan plan i dva stručnjaka koja ga vode svake nedelje.</p>
           <div class="s7-extra">
             <span>Uz to</span>
             <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Aplikacija sa celim planom</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/></svg>Poruka ili poziv kad zatreba</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Plan B od 25 minuta</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5l19-8-6 15-3.5-6z"/></svg>Putovanja uključena</li></ul>
           </div>
+        </div>
+        <div class="s8-mark" aria-hidden="true">
+          <svg class="s8-arc" viewBox="0 0 200 110"><path class="s8-arc-bg" d="M 12 100 A 88 88 0 0 1 188 100"/><path class="s8-arc-fill" d="M 12 100 A 88 88 0 0 1 188 100" pathLength="100"/></svg>
+          <svg class="s8-sig" viewBox="0 0 360 140"><path pathLength="1000" d="M 24 106 C 64 104, 96 68, 128 34 C 131 31, 132 34, 129 44 C 120 74, 112 96, 114 105 C 116 112, 125 109, 138 96 C 158 76, 186 58, 186 43 C 186 31, 174 26, 162 29 C 149 32, 145 44, 152 55 C 160 68, 190 80, 192 97 C 194 111, 180 118, 166 116 C 152 114, 146 102, 154 90 C 164 75, 192 54, 218 39 C 246 23, 294 28, 304 66 C 312 98, 286 118, 254 115 C 228 112, 214 94, 214 72"/></svg>
+          <span class="s8-deg tabular" id="s8-deg">0°</span>
         </div>
       </div>
     </section>
@@ -10171,15 +10305,17 @@ background: radial-gradient(90% 90% at 100% 0%, rgba(214, 165, 133, 0.3), transp
         <div class="p3-duo tm-duo">
           <article class="p3 p3-n">
             <header class="p3-head"><span class="p3-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3><p class="p3-quote">„Život je realno prekratak za salatu bez preliva.“</p></header>
+            <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Nataliju</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Nešto pravo, sat-dva pre. Kafa nije doručak, koliko god se trudila.">Šta da jedem pre treninga?</button><button type="button" class="p3-q" data-a="Oni koje opravdaju tvoji nalazi. Ostalo je skup marketing u lepoj kutiji.">Koji suplementi imaju smisla?</button><button type="button" class="p3-q" data-a="Plan koji radi sa tvojim nalazima, uz preporuke tvog lekara. Izmišljene dijete ostavljamo Instagramu.">Imam IR ili Hašimoto. Šta sad?</button></div><p class="p3-ans" aria-live="polite">Nešto pravo, sat-dva pre. Kafa nije doručak, koliko god se trudila.</p></div>
             <div class="p3-sec"><span class="p3-lbl">Kod nje dobijaš</span><ul class="p3-does"><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg></span><span><b>Ishrana po tvom ritmu</b>Ukusna i jednostavna, kuhinja nije drugi posao.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.5l5 7"/></svg></span><span><b>Suplementi po nalazu</b>Samo ono što je nauka dokazala.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></span><span><b>Plan za tvoje nalaze</b>Ciklus, perimenopauza, IR, Hašimoto i kandida.</span></li></ul></div>
             <div class="p3-sec"><span class="p3-lbl">Statistika</span><ul class="tm-stats"><li><span>Ishrana i nalazi</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Hormoni</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Tolerancija za salatu bez preliva</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
-            <ul class="p3-creds"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li></ul>
+            <ul class="p3-creds"><li>Nutricionista</li><li>Online trener</li><li>Polumaratonka</li></ul>
           </article>
           <article class="p3 p3-a">
             <header class="p3-head"><span class="p3-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3><p class="p3-quote">„Hajde da budemo jače i brže.“</p></header>
+            <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Anđelu</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Toliko da poslednja dva ponavljanja budu ozbiljna. Ne brini, kilaže te već čekaju u aplikaciji.">Koliko kila da dižem?</button><button type="button" class="p3-q" data-a="Malo sporije nego što misliš, pa malo brže nego što voliš. I snaga, obavezno.">Kako da trčim brže?</button><button type="button" class="p3-q" data-a="Da li danas guramo ili čuvamo snagu. Ti skupljaš brojke, ja ih prevodim u plan.">Šta mi govori sat?</button></div><p class="p3-ans" aria-live="polite">Toliko da poslednja dva ponavljanja budu ozbiljna. Ne brini, kilaže te već čekaju u aplikaciji.</p></div>
             <div class="p3-sec"><span class="p3-lbl">Kod nje dobijaš</span><ul class="p3-does"><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span><b>Snaga sa progresijom</b>Kilaže rastu po planu, ne po osećaju.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span><b>Kondicija koja traje</b>Trčanje, triatlon, HYROX ili stepenice.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M9 3h6M9 21h6"/></svg></span><span><b>San, puls i sat</b>Brojke prevedene u jasne odluke.</span></li></ul></div>
             <div class="p3-sec"><span class="p3-lbl">Statistika</span><ul class="tm-stats"><li><span>Programiranje snage</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Kilometri u nogama</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Strpljenje za „od ponedeljka“</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
-            <ul class="p3-creds"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li></ul>
+            <ul class="p3-creds"><li>Bivša odbojkašica</li><li>Online trener</li><li>Ultramaratonka</li></ul>
           </article>
         </div>
         <div class="about-promise2 rv">
@@ -10189,8 +10325,8 @@ background: radial-gradient(90% 90% at 100% 0%, rgba(214, 165, 133, 0.3), transp
 
         <div class="sit sit2 rv" id="angle-studio">
           <div class="sit-head">
-            <span class="kicker">Jedna situacija, dva ugla</span>
-            <h2>Kako radimo <em>udvoje.</em></h2>
+            <span class="kicker">Primeri situacija</span>
+            <h2>Jedna situacija, <em>dva ugla.</em></h2>
           </div>
           <div class="s3">
             <div class="angle-tabs s3-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0"><b class="tabular">01</b>Bol u kolenu</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1"><b class="tabular">02</b>Poslovni put</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2"><b class="tabular">03</b>Perimenopauza i san</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3"><b class="tabular">04</b>Sat i nalazi</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="4"><b class="tabular">05</b>Zgib + polumaraton</button></div>
@@ -12435,6 +12571,24 @@ if (e.key === "Escape") closeZoom();
 else if (e.key === "ArrowRight") showZoom(zi + 1);
 else if (e.key === "ArrowLeft") showZoom(zi - 1);
 });
+/* Tap po telefonu: meni dole menja ekran kao u aplikaciji, tap po sadržaju vodi na sledeći ekran */
+var zPhone = zoom.querySelector(".appx-zoom-phone");
+if (zPhone) {
+zPhone.addEventListener("click", function (e) {
+var r = zPhone.getBoundingClientRect();
+var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+var dot = document.createElement("span");
+dot.className = "appx-tap";
+dot.style.left = (e.clientX - r.left) + "px";
+dot.style.top = (e.clientY - r.top) + "px";
+zPhone.appendChild(dot);
+setTimeout(function () { if (dot.parentNode) dot.parentNode.removeChild(dot); }, 700);
+var target;
+if (fy > 0.88) target = [0, 1, 3, 4][Math.min(3, Math.max(0, Math.floor(fx * 4)))];
+else target = zi + 1;
+setTimeout(function () { showZoom(target); }, 160);
+});
+}
 var sx = null;
 zoom.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
 zoom.addEventListener("touchend", function (e) {
@@ -12593,17 +12747,31 @@ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "fals
 /* Sistem 180: tabla ulazi deo po deo, pa se pravila sama okrenu jedno za drugim */
 (function () {
 var page = document.querySelector('.site-page[data-page="program"]');
-var s7 = document.querySelector(".s7");
+var s7 = document.querySelector(".s7, .s8");
 if (!page || !s7) return;
 var rules = Array.prototype.slice.call(document.querySelectorAll(".s7-rules .rule-in"));
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var touched = false;
 rules.forEach(function (b) { b.addEventListener("click", function () { touched = true; }); });
+var deg = document.getElementById("s8-deg");
+function countDeg() {
+if (!deg) return;
+if (reduce) { deg.textContent = "180°"; return; }
+var t0 = null;
+function step(t) {
+if (t0 === null) t0 = t;
+var k = Math.min(1, Math.max(0, (t - t0 - 300) / 1800));
+var e = 1 - Math.pow(1 - k, 3);
+deg.textContent = Math.round(e * 180) + "°";
+if (k < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+}
 function run() {
-if (page.hidden) { s7.classList.remove("s7-go"); return; }
-s7.classList.remove("s7-go");
+if (page.hidden) { s7.classList.remove("s7-go", "s8-go"); return; }
+s7.classList.remove("s7-go", "s8-go");
 void s7.offsetWidth;
-requestAnimationFrame(function () { s7.classList.add("s7-go"); });
+requestAnimationFrame(function () { s7.classList.add("s7-go", "s8-go"); countDeg(); });
 }
 new MutationObserver(run).observe(page, { attributes: true, attributeFilter: ["hidden"] });
 run();
@@ -12654,6 +12822,20 @@ Array.prototype.forEach.call(secs, function (s) {
 if (s.querySelector(".cinema-scroll-track, .scrolly-track")) return;
 s.classList.add("sx");
 io.observe(s);
+});
+})();
+/* O nama: pitaš Nataliju ili Anđelu, odgovor stiže u oblačiću */
+(function () {
+Array.prototype.forEach.call(document.querySelectorAll(".p3-ask"), function (box) {
+var ans = box.querySelector(".p3-ans");
+var qs = box.querySelectorAll(".p3-q");
+Array.prototype.forEach.call(qs, function (q) {
+q.addEventListener("click", function () {
+Array.prototype.forEach.call(qs, function (x) { x.classList.toggle("on", x === q); });
+ans.classList.add("swap");
+setTimeout(function () { ans.textContent = q.getAttribute("data-a"); ans.classList.remove("swap"); }, 180);
+});
+});
 });
 })();
 </script>

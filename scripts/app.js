@@ -2115,6 +2115,24 @@ document.documentElement.classList.add("js");
         else if (e.key === "ArrowRight") showZoom(zi + 1);
         else if (e.key === "ArrowLeft") showZoom(zi - 1);
       });
+      /* Tap po telefonu: meni dole menja ekran kao u aplikaciji, tap po sadržaju vodi na sledeći ekran */
+      var zPhone = zoom.querySelector(".appx-zoom-phone");
+      if (zPhone) {
+        zPhone.addEventListener("click", function (e) {
+          var r = zPhone.getBoundingClientRect();
+          var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+          var dot = document.createElement("span");
+          dot.className = "appx-tap";
+          dot.style.left = (e.clientX - r.left) + "px";
+          dot.style.top = (e.clientY - r.top) + "px";
+          zPhone.appendChild(dot);
+          setTimeout(function () { if (dot.parentNode) dot.parentNode.removeChild(dot); }, 700);
+          var target;
+          if (fy > 0.88) target = [0, 1, 3, 4][Math.min(3, Math.max(0, Math.floor(fx * 4)))];
+          else target = zi + 1;
+          setTimeout(function () { showZoom(target); }, 160);
+        });
+      }
       var sx = null;
       zoom.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
       zoom.addEventListener("touchend", function (e) {
@@ -2278,17 +2296,31 @@ document.documentElement.classList.add("js");
 /* Sistem 180: tabla ulazi deo po deo, pa se pravila sama okrenu jedno za drugim */
 (function () {
   var page = document.querySelector('.site-page[data-page="program"]');
-  var s7 = document.querySelector(".s7");
+  var s7 = document.querySelector(".s7, .s8");
   if (!page || !s7) return;
   var rules = Array.prototype.slice.call(document.querySelectorAll(".s7-rules .rule-in"));
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var touched = false;
   rules.forEach(function (b) { b.addEventListener("click", function () { touched = true; }); });
+  var deg = document.getElementById("s8-deg");
+  function countDeg() {
+    if (!deg) return;
+    if (reduce) { deg.textContent = "180°"; return; }
+    var t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, Math.max(0, (t - t0 - 300) / 1800));
+      var e = 1 - Math.pow(1 - k, 3);
+      deg.textContent = Math.round(e * 180) + "°";
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
   function run() {
-    if (page.hidden) { s7.classList.remove("s7-go"); return; }
-    s7.classList.remove("s7-go");
+    if (page.hidden) { s7.classList.remove("s7-go", "s8-go"); return; }
+    s7.classList.remove("s7-go", "s8-go");
     void s7.offsetWidth;
-    requestAnimationFrame(function () { s7.classList.add("s7-go"); });
+    requestAnimationFrame(function () { s7.classList.add("s7-go", "s8-go"); countDeg(); });
   }
   new MutationObserver(run).observe(page, { attributes: true, attributeFilter: ["hidden"] });
   run();
@@ -2342,5 +2374,20 @@ document.documentElement.classList.add("js");
     if (s.querySelector(".cinema-scroll-track, .scrolly-track")) return;
     s.classList.add("sx");
     io.observe(s);
+  });
+})();
+
+/* O nama: pitaš Nataliju ili Anđelu, odgovor stiže u oblačiću */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".p3-ask"), function (box) {
+    var ans = box.querySelector(".p3-ans");
+    var qs = box.querySelectorAll(".p3-q");
+    Array.prototype.forEach.call(qs, function (q) {
+      q.addEventListener("click", function () {
+        Array.prototype.forEach.call(qs, function (x) { x.classList.toggle("on", x === q); });
+        ans.classList.add("swap");
+        setTimeout(function () { ans.textContent = q.getAttribute("data-a"); ans.classList.remove("swap"); }, 180);
+      });
+    });
   });
 })();
