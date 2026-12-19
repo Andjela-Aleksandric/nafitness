@@ -2849,3 +2849,32 @@ document.documentElement.classList.add("js");
     p.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
   });
 })();
+
+/* O nama: prekidač Natalija / Anđela, jedna kartica */
+(function () {
+  var sw = document.querySelector(".pf3-sw"), duo = document.querySelector(".pf3-one");
+  if (!sw || !duo) return;
+  var btns = Array.prototype.slice.call(sw.querySelectorAll("button"));
+  var cards = Array.prototype.slice.call(duo.querySelectorAll(".pf2"));
+  var cur = 0;
+  function open(i) {
+    if (i === cur) return;
+    cur = i;
+    sw.classList.toggle("r", i === 1);
+    btns.forEach(function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    cards.forEach(function (c, k) { c.classList.toggle("on", k === i); c.classList.toggle("from-l", k !== i && k < i); });
+  }
+  duo.xpOpen = open;
+  btns.forEach(function (b, k) { b.addEventListener("click", function () { open(k); }); });
+  sw.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { open(1); btns[1].focus(); }
+    if (e.key === "ArrowLeft") { open(0); btns[0].focus(); }
+  });
+  var x0 = null;
+  duo.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  duo.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) open(dx < 0 ? 1 : 0);
+  }, { passive: true });
+})();

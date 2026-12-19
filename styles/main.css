@@ -11674,3 +11674,33 @@ html body .seg-list li strong { white-space: nowrap; }
 #vrh [data-page="pitanja"] .ps-ends { font-size: 0.68rem; }
 #vrh [data-page="pitanja"] .plan-six .ps-ends span { font: 600 0.66rem/1 var(--body) !important; letter-spacing: 0.12em; color: rgba(255, 244, 236, 0.5) !important; }
 #vrh [data-page="pitanja"] .plan-six .ps-ends span:last-child { color: var(--gold) !important; }
+
+/* R30: O nama prekidač + jedna kartica */
+.pf3-sw { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(360px, 100%); margin: clamp(22px, 3vw, 34px) auto 0; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid rgba(92, 26, 51, 0.12); box-shadow: 0 20px 40px -32px rgba(63, 15, 35, 0.5); }
+.pf3-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: #1f0d16; box-shadow: 0 10px 22px -12px rgba(31, 13, 22, 0.8); transition: transform 520ms cubic-bezier(.5,1.6,.4,1); }
+.pf3-sw.r .pf3-thumb { transform: translateX(100%); }
+.pf3-sw button { position: relative; z-index: 1; padding: 12px 10px; border: 0; background: none; cursor: pointer; font: 500 1.08rem/1 var(--display); color: #5c1a33; transition: color 300ms ease; }
+.pf3-sw button.on { color: #fff; }
+.pf3-sw button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 999px; }
+.pf2-duo.pf3.pf3-one { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; max-width: 1000px; margin: 18px auto 0; }
+#vrh .pf3-one .pf2 { grid-area: 1 / 1; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 0; opacity: 0; transform: translateX(40px) scale(0.98); pointer-events: none; visibility: hidden; transition: opacity 380ms ease, transform 560ms cubic-bezier(.2,.8,.2,1), visibility 0s linear 560ms; }
+#vrh .pf3-one .pf2.from-l { transform: translateX(-40px) scale(0.98); }
+#vrh .pf3-one .pf2.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity 420ms ease 120ms, transform 620ms cubic-bezier(.2,.8,.2,1) 80ms, visibility 0s; }
+#vrh .pf3-one .pf2:hover { transform: none; }
+#vrh .pf3-one .pf2-top { grid-column: 1; grid-row: 1; padding-bottom: 0; }
+#vrh .pf3-one .pf2-tags { grid-column: 1; grid-row: 2; padding-bottom: clamp(28px, 3.4vw, 42px); }
+#vrh .pf3-one .pf3-yn { grid-column: 2; grid-row: 1 / 3; align-self: stretch; grid-template-columns: 1fr; gap: 22px; margin: 0; padding: clamp(28px, 3.4vw, 42px) clamp(24px, 3.2vw, 40px); border-top: 0; border-left: 1px solid rgba(92, 26, 51, 0.09); background: #fcf9f6; }
+#vrh .pf3-one .pf2-top h3 { font-size: clamp(2.8rem, 5vw, 4.2rem); }
+#vrh .pf3-one .pf2.on .pf2-top h3 { animation: pf3Name 700ms cubic-bezier(.2,.8,.2,1) both 140ms; }
+@keyframes pf3Name { from { opacity: 0; transform: translateY(14px); letter-spacing: 0.04em; } to { opacity: 1; transform: none; } }
+#vrh .pf3-one .pf2.on .pf3-col li { animation: pf3Li 500ms ease both; }
+#vrh .pf3-one .pf2.on .pf3-col li:nth-child(2) { animation-delay: 80ms; } #vrh .pf3-one .pf2.on .pf3-col li:nth-child(3) { animation-delay: 160ms; }
+#vrh .pf3-one .pf2.on .pf3-x li { animation-delay: 260ms; } #vrh .pf3-one .pf2.on .pf3-x li:nth-child(2) { animation-delay: 340ms; } #vrh .pf3-one .pf2.on .pf3-x li:nth-child(3) { animation-delay: 420ms; }
+@keyframes pf3Li { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  #vrh .pf3-one .pf2 { grid-template-columns: 1fr; grid-template-rows: auto; }
+  #vrh .pf3-one .pf2-top, #vrh .pf3-one .pf2-tags, #vrh .pf3-one .pf3-yn { grid-column: 1; grid-row: auto; }
+  #vrh .pf3-one .pf2-tags { padding-bottom: 20px; }
+  #vrh .pf3-one .pf3-yn { grid-template-columns: 1fr 1fr; gap: 12px; border-left: 0; border-top: 1px solid rgba(92, 26, 51, 0.09); padding: 20px 22px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { #vrh .pf3-one .pf2, .pf3-thumb { transition: none !important; } #vrh .pf3-one .pf2.on * { animation: none !important; } }
