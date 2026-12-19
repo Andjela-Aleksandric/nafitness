@@ -11340,3 +11340,29 @@ html body .seg-list li strong { white-space: nowrap; }
   .idk-f dd { font-size: 0.86rem; }
 }
 @media (prefers-reduced-motion: reduce) { .idk, .idk-take p { transition: none; } .s4.rev .idk-take { animation: none !important; } }
+
+/* R21: lične karte bez poteza + poseban blok poteza */
+.idk-duo { grid-template-rows: repeat(5, auto); }
+.idk { grid-row: span 5; }
+#vrh .idk-moto { font-style: normal; }
+.idk-flags { margin-top: 16px; }
+.pz-sec { margin-top: clamp(56px, 8vw, 104px); }
+.pz { max-width: 980px; margin: clamp(22px, 3vw, 34px) auto 0; display: grid; gap: 14px; }
+.pz-who { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a5576f; margin-bottom: 6px; }
+.pz-prob { padding: 18px clamp(20px, 3vw, 30px); border-radius: 22px; background: #fff; border: 1px solid rgba(92, 26, 51, 0.1); text-align: center; }
+#vrh .pz-prob p { margin: 0; font: 500 clamp(1.3rem, 2.4vw, 1.75rem)/1.25 var(--display); color: #1f0d16 !important; }
+.pz-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pz-card { padding: 18px 22px; border-radius: 20px; background: #f5eee7; border: 1px solid rgba(92, 26, 51, 0.08); }
+#vrh .pz-card p { margin: 0; font-size: 1rem; line-height: 1.5; color: #2a1520; }
+.pz .s4-res { margin-top: 0; }
+.pz p { transition: opacity 170ms ease, transform 170ms ease; }
+.s4.pz.swapping p { opacity: 0; transform: translateY(6px); }
+.s4.pz.rev .pz-prob { animation: s3U 520ms cubic-bezier(.2,.7,.2,1) both; }
+.s4.pz.rev .pz-n { animation: s3L 560ms cubic-bezier(.2,.7,.2,1) 60ms both; }
+.s4.pz.rev .pz-a { animation: s3R 560ms cubic-bezier(.2,.7,.2,1) 120ms both; }
+.pz-sec .s3-tabs { justify-content: center; }
+@media (max-width: 760px) {
+  .idk { grid-row: auto; }
+  .pz-duo { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .s4.pz.rev * , .s4.pz.rev .pz-prob, .s4.pz.rev .pz-n, .s4.pz.rev .pz-a { animation: none !important; } }

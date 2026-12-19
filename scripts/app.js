@@ -686,7 +686,7 @@ document.documentElement.classList.add("js");
           if (angleAnd) angleAnd.textContent = data.andjela;
           if (angleRes) angleRes.textContent = data.result;
           var angleProb = document.getElementById("angle-problem");
-          if (angleProb && data.problem) angleProb.textContent = data.problem;
+          if (angleProb && data.problem) angleProb.textContent = "\u201E" + data.problem + ".\u201C";
           angleBoard.classList.remove("swapping");
           angleBoard.classList.remove("rev");
           void angleBoard.offsetWidth;

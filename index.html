@@ -9811,6 +9811,30 @@ border: 1px solid rgba(92, 26, 51, 0.1); box-shadow: 0 40px 80px -56px rgba(63, 
 .idk-f dd { font-size: 0.86rem; }
 }
 @media (prefers-reduced-motion: reduce) { .idk, .idk-take p { transition: none; } .s4.rev .idk-take { animation: none !important; } }
+.idk-duo { grid-template-rows: repeat(5, auto); }
+.idk { grid-row: span 5; }
+#vrh .idk-moto { font-style: normal; }
+.idk-flags { margin-top: 16px; }
+.pz-sec { margin-top: clamp(56px, 8vw, 104px); }
+.pz { max-width: 980px; margin: clamp(22px, 3vw, 34px) auto 0; display: grid; gap: 14px; }
+.pz-who { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a5576f; margin-bottom: 6px; }
+.pz-prob { padding: 18px clamp(20px, 3vw, 30px); border-radius: 22px; background: #fff; border: 1px solid rgba(92, 26, 51, 0.1); text-align: center; }
+#vrh .pz-prob p { margin: 0; font: 500 clamp(1.3rem, 2.4vw, 1.75rem)/1.25 var(--display); color: #1f0d16 !important; }
+.pz-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pz-card { padding: 18px 22px; border-radius: 20px; background: #f5eee7; border: 1px solid rgba(92, 26, 51, 0.08); }
+#vrh .pz-card p { margin: 0; font-size: 1rem; line-height: 1.5; color: #2a1520; }
+.pz .s4-res { margin-top: 0; }
+.pz p { transition: opacity 170ms ease, transform 170ms ease; }
+.s4.pz.swapping p { opacity: 0; transform: translateY(6px); }
+.s4.pz.rev .pz-prob { animation: s3U 520ms cubic-bezier(.2,.7,.2,1) both; }
+.s4.pz.rev .pz-n { animation: s3L 560ms cubic-bezier(.2,.7,.2,1) 60ms both; }
+.s4.pz.rev .pz-a { animation: s3R 560ms cubic-bezier(.2,.7,.2,1) 120ms both; }
+.pz-sec .s3-tabs { justify-content: center; }
+@media (max-width: 760px) {
+.idk { grid-row: auto; }
+.pz-duo { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .s4.pz.rev * , .s4.pz.rev .pz-prob, .s4.pz.rev .pz-n, .s4.pz.rev .pz-a { animation: none !important; } }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -10798,36 +10822,46 @@ border: 1px solid rgba(92, 26, 51, 0.1); box-shadow: 0 40px 80px -56px rgba(63, 
           </figure>
         </div>
 
-        <div class="sit sit3" id="angle-studio">
+        <div class="sit sit3 idk-sec">
           <div class="sit-head">
             <span class="kicker">Natalija + Anđela</span>
-            <h2>Reci šta te muči. <em>Svaka ima svoj potez.</em></h2>
+            <h2>Dve glave. <em>Dve lične karte.</em></h2>
           </div>
-          <div class="angle-tabs s3-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Kafa mi je doručak, ručak i plan</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Koleno se javlja posle svakog trčanja</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Pet dana poslovnog puta</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3">Budim se u tri ujutru</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="4">Sat meri sve, ja ne znam ništa</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="5">Kalendar gušći od Excel tabele</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="6">Prvi zgib i polumaraton iste sezone</button></div>
-          <div class="s4" id="angle-board" aria-live="polite">
-            <div class="idk-duo">
+          <div class="idk-duo">
             <article class="idk idk-n">
               <div class="idk-top"><span>Lična karta · Sistem 180</span><span class="idk-no tabular">Br. 180-N</span></div>
               <div class="idk-id"><span class="idk-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3><p class="idk-moto">„Ishrana kao <span class="hl">stil života</span>. Dijete dolaze i odlaze, a život je realno prekratak za salatu bez preliva.“</p><span class="idk-stamp" aria-hidden="true">180°</span></div>
               <dl class="idk-f"><div><dt>Zanimanje</dt><dd>Nutricionista, personalni i online trener</dd></div><div><dt>Sport</dt><dd>Polumaratoni, uz obavezan doručak</dd></div><div><dt>Specijalnost</dt><dd>Ciklus, perimenopauza, IR, Hašimoto i kandida</dd></div><div><dt>Posebni znaci</dt><dd>Tvoje nalaze čita kao dobar triler, sa olovkom u ruci</dd></div></dl>
-              <div class="idk-take"><span class="idk-lbl">Natalijin potez</span><p id="angle-natalija">Kafa ostaje, ali dobija društvo: pravi doručak i ručak koji ne kupuješ na pumpi.</p></div>
-              <div class="idk-flags"><div class="idk-g"><span class="idk-lbl">Zelene zastavice</span><ul><li>Pravi obroci, i to sa prelivom</li><li>Suplementi samo kad nalaz kaže</li><li>Čokolada u planu, bez ispovesti</li></ul></div><div class="idk-r"><span class="idk-lbl">Crvene zastavice</span><ul><li>Kupus dijeta „do leta“</li><li>Kafa kao doručak</li><li>Detoks čaj koji leči sve</li></ul></div></div>
+              <div class="idk-flags"><div class="idk-g"><span class="idk-lbl">Zelene zastavice</span><ul><li>Pun tanjir, bez dežurstva u kuhinji</li><li>Marketinški trikovi ostaju na Instagramu</li><li>Čokolada u planu, bez ispovesti</li></ul></div><div class="idk-r"><span class="idk-lbl">Crvene zastavice</span><ul><li>Kupus dijeta „do leta“</li><li>Kafa kao doručak</li><li>Detoks čaj koji leči sve</li></ul></div></div>
               <div class="idk-stat"><span>Tolerancija za salatu bez preliva</span><i><em></em></i><b class="tabular">0</b></div>
             </article>
             <article class="idk idk-a">
               <div class="idk-top"><span>Lična karta · Sistem 180</span><span class="idk-no tabular">Br. 180-A</span></div>
               <div class="idk-id"><span class="idk-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3><p class="idk-moto">„Mlađe nikad nećemo biti, pa hajde da budemo <span class="hl">jače i brže</span>. Ona programira, ti samo dođeš i odradiš.“</p><span class="idk-stamp" aria-hidden="true">180°</span></div>
               <dl class="idk-f"><div><dt>Zanimanje</dt><dd>Personalni i online trener, stručnjak za podatke</dd></div><div><dt>Sport</dt><dd>Bivša odbojkašica, sad od polumaratona do ultre</dd></div><div><dt>Specijalnost</dt><dd>Programiranje snage i kondicije</dd></div><div><dt>Posebni znaci</dt><dd>Brojke sa tvog sata voli više nego ti</dd></div></dl>
-              <div class="idk-take"><span class="idk-lbl">Anđelin potez</span><p id="angle-andjela">Trening slažemo kad imaš goriva, pa jutro više ne liči na borbu.</p></div>
-              <div class="idk-flags"><div class="idk-g"><span class="idk-lbl">Zelene zastavice</span><ul><li>Kese iz marketa u jednoj turi</li><li>Stepenice bez zadihivanja</li><li>Sat čije brojke konačno imaju smisla</li></ul></div><div class="idk-r"><span class="idk-lbl">Crvene zastavice</span><ul><li>Isti tegovi treći mesec</li><li>Kardio bez snage</li><li>„Krećem od ponedeljka“</li></ul></div></div>
+              <div class="idk-flags"><div class="idk-g"><span class="idk-lbl">Zelene zastavice</span><ul><li>Kese iz marketa u jednoj turi</li><li>Stepenice bez zadihivanja</li><li>Napredak crno na belo, svake nedelje</li></ul></div><div class="idk-r"><span class="idk-lbl">Crvene zastavice</span><ul><li>Isti tegovi treći mesec</li><li>Kardio bez snage</li><li>„Krećem od ponedeljka“</li></ul></div></div>
               <div class="idk-stat"><span>Strpljenje za izgovore</span><i><em></em></i><b class="tabular">0</b></div>
             </article>
           </div>
+        </div>
+
+        <div class="sit sit3 pz-sec" id="angle-studio">
+          <div class="sit-head">
+            <span class="kicker">Tvoja muka, naš potez</span>
+            <h2>Reci šta te muči. <em>Svaka ima svoj potez.</em></h2>
+          </div>
+          <div class="angle-tabs s3-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Kafa mi je doručak, ručak i plan</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Pet dana poslovnog puta</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3">Budim se u tri ujutru</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="6">Prvi zgib i polumaraton iste sezone</button></div>
+          <div class="s4 pz" id="angle-board" aria-live="polite">
+            <div class="pz-prob"><span class="pz-who">Ti</span><p id="angle-problem">„Kafa mi je doručak, ručak i plan.“</p></div>
+            <div class="pz-duo">
+              <div class="pz-card pz-n"><span class="pz-who">Natalijin potez</span><p id="angle-natalija">Kafa ostaje, ali dobija društvo: pravi doručak i ručak koji ne kupuješ na pumpi.</p></div>
+              <div class="pz-card pz-a"><span class="pz-who">Anđelin potez</span><p id="angle-andjela">Trening slažemo kad imaš goriva, pa jutro više ne liči na borbu.</p></div>
+            </div>
             <div class="s4-res"><span class="s4-eq" aria-hidden="true">=</span><div><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Energije imaš i posle tri popodne, bez treće kafe.</p></div></div>
           </div>
         </div>
 
-              <div class="about-promise2 rv">
+        <div class="about-promise2 rv">
           <p class="ap-big">Ako nas slušaš, napredak je siguran. <em>To ti obećavamo.</em></p>
           <p class="ap-small">Ako nas ne slušaš, i dalje smo tu. Samo malo glasnije.</p>
         </div>
@@ -11709,7 +11743,7 @@ if (angleNat) angleNat.textContent = data.natalija;
 if (angleAnd) angleAnd.textContent = data.andjela;
 if (angleRes) angleRes.textContent = data.result;
 var angleProb = document.getElementById("angle-problem");
-if (angleProb && data.problem) angleProb.textContent = data.problem;
+if (angleProb && data.problem) angleProb.textContent = "\u201E" + data.problem + ".\u201C";
 angleBoard.classList.remove("swapping");
 angleBoard.classList.remove("rev");
 void angleBoard.offsetWidth;
