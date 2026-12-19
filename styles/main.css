@@ -11519,3 +11519,42 @@ html body .seg-list li strong { white-space: nowrap; }
 .s8-seg li.pick b { text-shadow: 0 0 18px rgba(214, 165, 133, 0.75); }
 .s8-manual .s8-seg li:not(.lit) { opacity: 0.4; }
 .s8-manual .s8-seg li:not(.lit) i::after { transform: scaleX(0); }
+
+/* R27: O nama, paneli koji se šire */
+.pf2-duo.xp { display: flex; gap: clamp(12px, 1.6vw, 18px); height: clamp(440px, 44vw, 520px); grid-template-columns: none; grid-template-rows: none; }
+.xp .pf2 { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; cursor: pointer; border: 0; border-radius: 30px; color: #fff; transform: none !important;
+  background: radial-gradient(70% 60% at 100% 0%, rgba(214, 165, 133, 0.3), transparent 60%), radial-gradient(60% 50% at 0% 100%, rgba(160, 90, 120, 0.3), transparent 70%), linear-gradient(160deg, #3a1226, #140810);
+  box-shadow: 0 40px 80px -50px rgba(63, 15, 35, 0.75); transition: flex-grow 750ms cubic-bezier(.2,.8,.2,1), box-shadow 400ms ease; }
+.xp .pf2-a { background: radial-gradient(70% 60% at 0% 0%, rgba(214, 165, 133, 0.34), transparent 60%), radial-gradient(60% 50% at 100% 100%, rgba(214, 165, 133, 0.16), transparent 70%), linear-gradient(200deg, #6a1f3b, #1f0c16); }
+.xp .pf2.open { flex-grow: 2.3; cursor: default; box-shadow: 0 50px 100px -50px rgba(63, 15, 35, 0.85), 0 0 0 1px rgba(214, 165, 133, 0.35) inset; }
+.xp .pf2:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.xp .pf2-top { background: none; padding: clamp(28px, 3vw, 40px) clamp(26px, 3vw, 40px) 0; }
+.xp .pf2-tags { padding: 22px clamp(26px, 3vw, 40px) 0; margin-top: auto; }
+.xp .pf2-tags li { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff4ec; }
+.xp .pf2-yn { padding: 16px clamp(26px, 3vw, 40px) clamp(26px, 3vw, 36px); }
+.xp .pf2-y { background: rgba(63, 154, 104, 0.18); }
+.xp .pf2-x { background: rgba(196, 89, 106, 0.18); }
+#vrh .xp .pf2-yn span { color: #fff4ec; }
+.xp .pf2-x span { text-decoration-color: rgba(255, 160, 170, 0.75); }
+#vrh .xp .pf2 h3 { font-size: clamp(3rem, 5.4vw, 4.8rem); }
+/* sadržaj se pojavi tek kad se panel otvori */
+.xp .pf2 .pf2-top, .xp .pf2 .pf2-tags, .xp .pf2 .pf2-yn { opacity: 0; transform: translateY(14px); transition: opacity 350ms ease, transform 500ms cubic-bezier(.2,.8,.2,1); min-width: 360px; }
+.xp .pf2.open .pf2-top, .xp .pf2.open .pf2-tags, .xp .pf2.open .pf2-yn { opacity: 1; transform: none; transition-delay: 280ms, 280ms; }
+.xp .pf2.open .pf2-tags { transition-delay: 360ms; } .xp .pf2.open .pf2-yn { transition-delay: 440ms; }
+/* zatvoren panel: ime uspravno + plus */
+.pf2-v { position: absolute; left: clamp(22px, 2.4vw, 32px); bottom: clamp(24px, 2.6vw, 34px); writing-mode: vertical-rl; transform: rotate(180deg); font: 500 clamp(2.6rem, 4.4vw, 4rem)/1 var(--display); letter-spacing: -0.01em; color: #fff; white-space: nowrap; transition: opacity 300ms ease; }
+.pf2-plus { position: absolute; top: 22px; right: 22px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: #1f0c16; font: 500 1.5rem/1 var(--body); transition: opacity 300ms ease, transform 500ms cubic-bezier(.3,1.5,.5,1); }
+.xp .pf2:not(.open):hover .pf2-plus { transform: rotate(90deg) scale(1.08); }
+.xp .pf2.open .pf2-v, .xp .pf2.open .pf2-plus { opacity: 0; pointer-events: none; }
+.pf2-duo:not(.xp) .pf2-v, .pf2-duo:not(.xp) .pf2-plus { display: none; }
+.pf2-duo.xp.hl-n .pf2-n, .pf2-duo.xp.hl-a .pf2-a { box-shadow: 0 0 0 2px var(--gold), 0 50px 100px -50px rgba(63, 15, 35, 0.85); }
+@media (max-width: 760px) {
+  .pf2-duo.xp { flex-direction: column; height: auto; }
+  .xp .pf2 { flex: none; min-height: 96px; }
+  .xp .pf2 .pf2-top, .xp .pf2 .pf2-tags, .xp .pf2 .pf2-yn { min-width: 0; }
+  .xp .pf2:not(.open) .pf2-top, .xp .pf2:not(.open) .pf2-tags, .xp .pf2:not(.open) .pf2-yn { display: none; }
+  .pf2-v { writing-mode: horizontal-tb; transform: translateY(50%); bottom: 50%; font-size: 2.2rem; }
+  .pf2-plus { top: 50%; margin-top: -21px; }
+  .xp .pf2-tags { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .xp .pf2, .xp .pf2 * { transition: none !important; } }

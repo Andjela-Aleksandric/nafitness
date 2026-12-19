@@ -2743,7 +2743,7 @@ document.documentElement.classList.add("js");
   var box = document.querySelector(".pzx");
   if (!duo || !box) return;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
-  if (fine) {
+  if (fine && !duo.classList.contains("xp")) {
     Array.prototype.forEach.call(duo.querySelectorAll(".pf2"), function (c) {
       c.addEventListener("pointermove", function (e) {
         var r = c.getBoundingClientRect();
@@ -2755,7 +2755,7 @@ document.documentElement.classList.add("js");
   }
   Array.prototype.forEach.call(box.querySelectorAll(".pz-card"), function (pc) {
     var k = pc.classList.contains("pz-n") ? "hl-n" : "hl-a";
-    pc.addEventListener("mouseenter", function () { duo.classList.add(k); });
+    pc.addEventListener("mouseenter", function () { duo.classList.add(k); if (duo.xpOpen) duo.xpOpen(k === "hl-n" ? 0 : 1); });
     pc.addEventListener("mouseleave", function () { duo.classList.remove(k); });
   });
   var btns = Array.prototype.slice.call(box.querySelectorAll(".angle-btn"));
@@ -2830,5 +2830,22 @@ document.documentElement.classList.add("js");
     li.setAttribute("tabindex", "0");
     li.addEventListener("click", function () { go(k); });
     li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(k); } });
+  });
+})();
+
+/* O nama: paneli se šire, otvorena je ona koju izabereš */
+(function () {
+  var duo = document.querySelector(".pf2-duo.xp");
+  if (!duo) return;
+  var panels = Array.prototype.slice.call(duo.querySelectorAll(".pf2"));
+  function open(i) {
+    panels.forEach(function (p, k) { p.classList.toggle("open", k === i); p.setAttribute("aria-expanded", k === i ? "true" : "false"); });
+  }
+  duo.xpOpen = open;
+  var hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  panels.forEach(function (p, i) {
+    if (hover) p.addEventListener("mouseenter", function () { open(i); });
+    p.addEventListener("click", function () { open(i); });
+    p.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
   });
 })();

@@ -9965,6 +9965,41 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
 .s8-seg li.pick b { text-shadow: 0 0 18px rgba(214, 165, 133, 0.75); }
 .s8-manual .s8-seg li:not(.lit) { opacity: 0.4; }
 .s8-manual .s8-seg li:not(.lit) i::after { transform: scaleX(0); }
+.pf2-duo.xp { display: flex; gap: clamp(12px, 1.6vw, 18px); height: clamp(440px, 44vw, 520px); grid-template-columns: none; grid-template-rows: none; }
+.xp .pf2 { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; cursor: pointer; border: 0; border-radius: 30px; color: #fff; transform: none !important;
+background: radial-gradient(70% 60% at 100% 0%, rgba(214, 165, 133, 0.3), transparent 60%), radial-gradient(60% 50% at 0% 100%, rgba(160, 90, 120, 0.3), transparent 70%), linear-gradient(160deg, #3a1226, #140810);
+box-shadow: 0 40px 80px -50px rgba(63, 15, 35, 0.75); transition: flex-grow 750ms cubic-bezier(.2,.8,.2,1), box-shadow 400ms ease; }
+.xp .pf2-a { background: radial-gradient(70% 60% at 0% 0%, rgba(214, 165, 133, 0.34), transparent 60%), radial-gradient(60% 50% at 100% 100%, rgba(214, 165, 133, 0.16), transparent 70%), linear-gradient(200deg, #6a1f3b, #1f0c16); }
+.xp .pf2.open { flex-grow: 2.3; cursor: default; box-shadow: 0 50px 100px -50px rgba(63, 15, 35, 0.85), 0 0 0 1px rgba(214, 165, 133, 0.35) inset; }
+.xp .pf2:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.xp .pf2-top { background: none; padding: clamp(28px, 3vw, 40px) clamp(26px, 3vw, 40px) 0; }
+.xp .pf2-tags { padding: 22px clamp(26px, 3vw, 40px) 0; margin-top: auto; }
+.xp .pf2-tags li { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff4ec; }
+.xp .pf2-yn { padding: 16px clamp(26px, 3vw, 40px) clamp(26px, 3vw, 36px); }
+.xp .pf2-y { background: rgba(63, 154, 104, 0.18); }
+.xp .pf2-x { background: rgba(196, 89, 106, 0.18); }
+#vrh .xp .pf2-yn span { color: #fff4ec; }
+.xp .pf2-x span { text-decoration-color: rgba(255, 160, 170, 0.75); }
+#vrh .xp .pf2 h3 { font-size: clamp(3rem, 5.4vw, 4.8rem); }
+.xp .pf2 .pf2-top, .xp .pf2 .pf2-tags, .xp .pf2 .pf2-yn { opacity: 0; transform: translateY(14px); transition: opacity 350ms ease, transform 500ms cubic-bezier(.2,.8,.2,1); min-width: 360px; }
+.xp .pf2.open .pf2-top, .xp .pf2.open .pf2-tags, .xp .pf2.open .pf2-yn { opacity: 1; transform: none; transition-delay: 280ms, 280ms; }
+.xp .pf2.open .pf2-tags { transition-delay: 360ms; } .xp .pf2.open .pf2-yn { transition-delay: 440ms; }
+.pf2-v { position: absolute; left: clamp(22px, 2.4vw, 32px); bottom: clamp(24px, 2.6vw, 34px); writing-mode: vertical-rl; transform: rotate(180deg); font: 500 clamp(2.6rem, 4.4vw, 4rem)/1 var(--display); letter-spacing: -0.01em; color: #fff; white-space: nowrap; transition: opacity 300ms ease; }
+.pf2-plus { position: absolute; top: 22px; right: 22px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: #1f0c16; font: 500 1.5rem/1 var(--body); transition: opacity 300ms ease, transform 500ms cubic-bezier(.3,1.5,.5,1); }
+.xp .pf2:not(.open):hover .pf2-plus { transform: rotate(90deg) scale(1.08); }
+.xp .pf2.open .pf2-v, .xp .pf2.open .pf2-plus { opacity: 0; pointer-events: none; }
+.pf2-duo:not(.xp) .pf2-v, .pf2-duo:not(.xp) .pf2-plus { display: none; }
+.pf2-duo.xp.hl-n .pf2-n, .pf2-duo.xp.hl-a .pf2-a { box-shadow: 0 0 0 2px var(--gold), 0 50px 100px -50px rgba(63, 15, 35, 0.85); }
+@media (max-width: 760px) {
+.pf2-duo.xp { flex-direction: column; height: auto; }
+.xp .pf2 { flex: none; min-height: 96px; }
+.xp .pf2 .pf2-top, .xp .pf2 .pf2-tags, .xp .pf2 .pf2-yn { min-width: 0; }
+.xp .pf2:not(.open) .pf2-top, .xp .pf2:not(.open) .pf2-tags, .xp .pf2:not(.open) .pf2-yn { display: none; }
+.pf2-v { writing-mode: horizontal-tb; transform: translateY(50%); bottom: 50%; font-size: 2.2rem; }
+.pf2-plus { top: 50%; margin-top: -21px; }
+.xp .pf2-tags { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .xp .pf2, .xp .pf2 * { transition: none !important; } }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -10940,13 +10975,13 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
             <span class="kicker">Natalija + Anđela</span>
             <h2>Upoznaj nas <em>za deset sekundi.</em></h2>
           </div>
-          <div class="pf2-duo">
-            <article class="pf2 pf2-n">
+          <div class="pf2-duo xp">
+            <article class="pf2 pf2-n open" tabindex="0" aria-expanded="true"><span class="pf2-v" aria-hidden="true">Natalija</span><span class="pf2-plus" aria-hidden="true">+</span>
               <div class="pf2-top"><span class="pf2-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3><p class="pf2-one">Ishrana po tvojim <span class="hl">nalazima</span>. Gladovanje nije u planu, preliv jeste.</p></div>
               <ul class="pf2-tags"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li><li>Ciklus, IR, Hašimoto i kandida</li></ul>
               <div class="pf2-yn"><div class="pf2-y"><b>Da</b><span>Čokolada u planu</span></div><div class="pf2-x"><b>Ne</b><span>Kupus dijeta „do leta“</span></div></div>
             </article>
-            <article class="pf2 pf2-a">
+            <article class="pf2 pf2-a" tabindex="0" aria-expanded="false"><span class="pf2-v" aria-hidden="true">Anđela</span><span class="pf2-plus" aria-hidden="true">+</span>
               <div class="pf2-top"><span class="pf2-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3><p class="pf2-one">Mlađe nikad nećemo biti, pa hajde da budemo <span class="hl">jače i brže</span>.</p></div>
               <ul class="pf2-tags"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li><li>Stručnjak za podatke</li></ul>
               <div class="pf2-yn"><div class="pf2-y"><b>Da</b><span>Kilaže koje rastu svake nedelje</span></div><div class="pf2-x"><b>Ne</b><span>Isti tegovi treći mesec</span></div></div>
@@ -13793,7 +13828,7 @@ var duo = document.querySelector(".pf2-duo");
 var box = document.querySelector(".pzx");
 if (!duo || !box) return;
 var fine = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
-if (fine) {
+if (fine && !duo.classList.contains("xp")) {
 Array.prototype.forEach.call(duo.querySelectorAll(".pf2"), function (c) {
 c.addEventListener("pointermove", function (e) {
 var r = c.getBoundingClientRect();
@@ -13805,7 +13840,7 @@ c.addEventListener("pointerleave", function () { c.style.transform = ""; });
 }
 Array.prototype.forEach.call(box.querySelectorAll(".pz-card"), function (pc) {
 var k = pc.classList.contains("pz-n") ? "hl-n" : "hl-a";
-pc.addEventListener("mouseenter", function () { duo.classList.add(k); });
+pc.addEventListener("mouseenter", function () { duo.classList.add(k); if (duo.xpOpen) duo.xpOpen(k === "hl-n" ? 0 : 1); });
 pc.addEventListener("mouseleave", function () { duo.classList.remove(k); });
 });
 var btns = Array.prototype.slice.call(box.querySelectorAll(".angle-btn"));
@@ -13879,6 +13914,22 @@ li.setAttribute("role", "button");
 li.setAttribute("tabindex", "0");
 li.addEventListener("click", function () { go(k); });
 li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(k); } });
+});
+})();
+/* O nama: paneli se šire, otvorena je ona koju izabereš */
+(function () {
+var duo = document.querySelector(".pf2-duo.xp");
+if (!duo) return;
+var panels = Array.prototype.slice.call(duo.querySelectorAll(".pf2"));
+function open(i) {
+panels.forEach(function (p, k) { p.classList.toggle("open", k === i); p.setAttribute("aria-expanded", k === i ? "true" : "false"); });
+}
+duo.xpOpen = open;
+var hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+panels.forEach(function (p, i) {
+if (hover) p.addEventListener("mouseenter", function () { open(i); });
+p.addEventListener("click", function () { open(i); });
+p.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
 });
 })();
 </script>
