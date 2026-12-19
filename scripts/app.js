@@ -2498,3 +2498,29 @@ document.documentElement.classList.add("js");
     });
   });
 })();
+
+/* O nama: "Ko ti treba?" ističe Nataliju, Anđelu ili obe */
+(function () {
+  var box = document.getElementById("who");
+  var duo = document.querySelector(".p3-duo");
+  if (!box || !duo) return;
+  var say = box.querySelector(".who-say"), tag = box.querySelector(".who-tag"), txt = box.querySelector(".who-txt");
+  var cards = { n: duo.querySelector(".p3-n"), a: duo.querySelector(".p3-a") };
+  var chips = box.querySelectorAll(".who-c");
+  Array.prototype.forEach.call(chips, function (c) {
+    c.addEventListener("click", function () {
+      var off = c.classList.contains("on");
+      Array.prototype.forEach.call(chips, function (x) { x.classList.toggle("on", !off && x === c); });
+      var w = off ? "" : c.getAttribute("data-who");
+      duo.classList.toggle("picking", !!w);
+      cards.n.classList.toggle("pick", w === "n" || w === "both");
+      cards.a.classList.toggle("pick", w === "a" || w === "both");
+      say.classList.add("swap");
+      setTimeout(function () {
+        tag.textContent = w === "n" ? "Natalija" : w === "a" ? "Anđela" : "Natalija + Anđela";
+        txt.textContent = off ? "Svaka ima svoj teren, a tvoj plan pravimo zajedno." : c.getAttribute("data-say");
+        say.classList.remove("swap");
+      }, 180);
+    });
+  });
+})();

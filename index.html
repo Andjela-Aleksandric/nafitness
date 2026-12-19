@@ -9402,6 +9402,42 @@ transition: background-color 250ms var(--ease), border-color 250ms var(--ease);
 .p3 { grid-row: auto; }
 .p3-badges li { font-size: 0.76rem; padding: 7px 10px; min-height: 36px; }
 }
+.who { margin-top: clamp(32px, 4.5vw, 56px); padding: clamp(22px, 3vw, 34px); border-radius: 28px; background: #fff; box-shadow: 0 30px 60px -48px rgba(63, 15, 35, 0.6); border: 1px solid rgba(63, 15, 35, 0.08); }
+.who-head h3 { margin: 8px 0 18px; font: 500 clamp(1.5rem, 2.6vw, 2.1rem)/1.1 var(--display); color: #1f0d16; }
+#vrh .tone-light .who-head h3 em { color: #5c1a33; }
+.who-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.who-c {
+appearance: none; cursor: pointer; padding: 10px 15px; border-radius: 999px; border: 1px solid rgba(63, 15, 35, 0.16);
+background: #fbf7f3; font: 600 0.88rem/1.2 var(--body); color: #3a2530;
+transition: background-color 250ms var(--ease), border-color 250ms var(--ease), color 250ms var(--ease);
+}
+.who-c:hover { border-color: #5c1a33; background: #fff; }
+.who-c.on { background: #5c1a33; border-color: #5c1a33; color: #fff; }
+.who-say { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 0; padding: 14px 16px; border-radius: 16px; background: #1f0c16; color: #f3e8e2; font: 500 1.02rem/1.4 var(--display); transition: opacity 200ms ease; }
+.who-say.swap { opacity: 0; }
+.who-tag { flex: none; padding: 5px 10px; border-radius: 999px; background: var(--gold); color: #1f0c16; font: 700 0.72rem/1 var(--body); letter-spacing: 0.06em; text-transform: uppercase; }
+.p3 { transition: transform 420ms var(--ease), opacity 420ms var(--ease), box-shadow 420ms var(--ease), filter 420ms var(--ease); }
+.p3-duo.picking .p3:not(.pick) { opacity: 0.45; filter: saturate(0.6); transform: scale(0.98); }
+.p3-duo.picking .p3.pick { box-shadow: 0 0 0 2px var(--gold), 0 40px 80px -50px rgba(63, 15, 35, 0.75); transform: translateY(-4px); }
+.p3-duo { grid-template-rows: repeat(5, auto); margin-top: 22px; }
+.p3 { grid-row: span 5; }
+.p3-green::before, .p3-red::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; vertical-align: 0; }
+.p3-green::before { background: #4fb27d; }
+.p3-red::before { background: #c8475b; }
+.p3-redl { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.p3-redl li { padding: 7px 11px; border-radius: 999px; background: rgba(200, 71, 91, 0.08); color: #8f2537; font: 600 0.82rem/1.2 var(--body); border: 1px solid rgba(200, 71, 91, 0.2); }
+.p3-redl li::before { content: "✕ "; font-size: 0.7rem; opacity: 0.7; }
+@media (max-width: 760px) {
+.p3 { grid-row: auto; }
+.who-c { font-size: 0.8rem; padding: 9px 12px; }
+.who-say { font-size: 0.95rem; }
+}
+#vrh .tone-light .who-say, #vrh .who-say .who-txt { color: #f3e8e2 !important; }
+@media (max-width: 760px) {
+.who-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * clamp(22px, 3vw, 34px)); padding: 2px clamp(22px, 3vw, 34px) 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.who-chips::-webkit-scrollbar { display: none; }
+.who-c { flex: none; white-space: nowrap; scroll-snap-align: start; }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -9610,7 +9646,7 @@ transition: background-color 250ms var(--ease), border-color 250ms var(--ease);
             </article>
             <article class="hs-card hs-c1" data-k="1">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">02</span><h3>Cilj i plan</h3><span class="hs-when">Start saradnje</span></div>
-              <div class="hs-main"><p class="hs-punch">Cilj na papiru i <em>jasan put do njega.</em></p><p class="hs-txt">Postavljamo <strong class="hl">merljiv cilj</strong> i nedeljni ritam koji preživi i najgoru nedelju: trening, kondicija, ishrana i suplementacija.</p></div>
+              <div class="hs-main"><p class="hs-punch">Cilj na papiru i <em>jasan put do njega.</em></p><p class="hs-txt">Postavljamo <strong class="hl">merljiv cilj</strong> i nedeljni ritam koji preživi i najgoru nedelju. <strong class="hl">Trening, kondicija, ishrana i suplementacija</strong> su u jednom planu, usklađeni sa tvojim ciljem. <strong class="hl">Napredak je zagarantovan.</strong></p></div>
             </article>
             <article class="hs-card hs-c2" data-k="2">
               <div class="hs-side"><span class="hs-n" aria-hidden="true">03</span><h3>Nedeljni izveštaj</h3><span class="hs-when">Svake nedelje</span></div>
@@ -10381,17 +10417,33 @@ transition: background-color 250ms var(--ease), border-color 250ms var(--ease);
           </figure>
         </div>
 
+        <div class="who rv" id="who">
+          <div class="who-head"><span class="kicker">Ko ti treba?</span><h3>Reci šta te muči, <em>mi kažemo ko preuzima.</em></h3></div>
+          <div class="who-chips" role="group" aria-label="Šta te muči">
+            <button type="button" class="who-c" data-who="n" data-say="Natalijin teren. Tanjir se slaže po tvom treningu, a kupus dijeta ostaje u prošlom veku.">Ne znam šta da jedem oko treninga</button>
+            <button type="button" class="who-c" data-who="a" data-say="Anđelin teren. Kilaže rastu po planu, a kese iz marketa postaju sve lakše.">Hoću jače noge i leđa</button>
+            <button type="button" class="who-c" data-who="n" data-say="Natalijin teren. Plan koji radi sa tvojim nalazima, uz preporuke tvog lekara.">IR, Hašimoto ili kandida</button>
+            <button type="button" class="who-c" data-who="a" data-say="Anđelin teren. Od prvog kilometra do cilja, uz snagu koja čuva kolena.">Hoću da istrčim prvih 10 km</button>
+            <button type="button" class="who-c" data-who="a" data-say="Anđelin teren. Sat skuplja brojke, ona ih pretvara u plan za sledeću nedelju.">Sat mi pokazuje brojke, ja ne znam šta s njima</button>
+            <button type="button" class="who-c" data-who="both" data-say="Obe. Natalija slaže ishranu i suplemente, Anđela trening po tvojoj energiji i snu.">Perimenopauza mi menja san i energiju</button>
+            <button type="button" class="who-c" data-who="both" data-say="Obe. Plan koji preživi tvoj kalendar, sa Planom B od 25 minuta za dan kad sve gori.">Nemam vremena ni za šta</button>
+          </div>
+          <p class="who-say" aria-live="polite"><span class="who-tag">Natalija + Anđela</span><span class="who-txt">Svaka ima svoj teren, a tvoj plan pravimo zajedno.</span></p>
+        </div>
+
         <div class="p3-duo tm-duo">
           <article class="p3 p3-n">
             <header class="p3-head"><span class="p3-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3><p class="p3-quote">Ishrana kao <span class="hl">stil života</span>. Dijete dolaze i odlaze, a život je realno prekratak za salatu bez preliva.</p><ul class="p3-badges"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li><li>Hormoni i nalazi</li></ul></header>
-            <div class="p3-sec"><span class="p3-lbl">Kod nje dobijaš</span><ul class="p3-does"><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg></span><span><b>Ishrana po tvom ritmu</b>Ukusna i jednostavna, pa kuhinja prestaje da bude tvoj drugi posao.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.5l5 7"/></svg></span><span><b>Suplementi koje je nauka dokazala</b>Ne prodaje ti ništa i ne naseda na marketing. Novčanik ti već zahvaljuje.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></span><span><b>Ciklus, perimenopauza, IR, Hašimoto i kandida</b>Plan koji radi sa njima, pa i nalazi konačno kreću na bolje.</span></li></ul></div>
+            <div class="p3-sec"><span class="p3-lbl p3-green">Zelene zastavice</span><ul class="p3-does"><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/></svg></span><span><b>Ishrana po tvom ritmu</b>Ukusna i jednostavna, pa kuhinja prestaje da bude tvoj drugi posao.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.5l5 7"/></svg></span><span><b>Suplementi koje je nauka dokazala</b>Ne prodaje ti ništa i ne naseda na marketing. Novčanik ti već zahvaljuje.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></span><span><b>Ciklus, perimenopauza, IR, Hašimoto i kandida</b>Plan koji radi sa njima, pa i nalazi konačno kreću na bolje.</span></li></ul></div>
+            <div class="p3-sec p3-redsec"><span class="p3-lbl p3-red">Crvene zastavice</span><ul class="p3-redl"><li>Dijeta do petka</li><li>Suplementi iz reklame</li><li>Kafa kao doručak</li></ul></div>
             <div class="p3-sec"><span class="p3-lbl">Statistika</span><ul class="tm-stats"><li><span>Ishrana i nalazi</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Hormoni</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Tolerancija za salatu bez preliva</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
           
             <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Nataliju</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Nešto pravo, sat-dva pre. Kafa je divna, ali nije obrok. Ni ona druga kafa.">Šta da jedem pre treninga?</button><button type="button" class="p3-q" data-a="Oni koje traže tvoji nalazi. Ostalo je skup marketing u lepoj kutiji, a tvoj budžet zaslužuje bolje.">Koji suplementi imaju smisla?</button><button type="button" class="p3-q" data-a="Plan koji radi sa tvojim nalazima, uz preporuke tvog lekara. Čudesne dijete ostavljamo Instagramu, tamo im je lepo.">Imam IR, Hašimoto ili kandidu?</button></div><p class="p3-ans" aria-live="polite">Nešto pravo, sat-dva pre. Kafa je divna, ali nije obrok. Ni ona druga kafa.</p></div>
           </article>
           <article class="p3 p3-a">
             <header class="p3-head"><span class="p3-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3><p class="p3-quote">Mlađe nikad nećemo biti, pa hajde da budemo <span class="hl">jače i brže</span>. Ona programira, ti samo dođeš i odradiš.</p><ul class="p3-badges"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li><li>Stručnjak za podatke</li></ul></header>
-            <div class="p3-sec"><span class="p3-lbl">Kod nje dobijaš</span><ul class="p3-does"><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span><b>Snaga sa progresijom</b>Kilaže rastu po planu, a kese iz marketa postaju sve lakše.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span><b>Kondicija koja traje</b>Trčanje, triatlon, HYROX ili stepenice do kancelarije, bez zadihivanja.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M9 3h6M9 21h6"/></svg></span><span><b>San, puls i sat</b>Sat skuplja brojke, ona ih pretvara u jasne odluke i merljive ciljeve.</span></li></ul></div>
+            <div class="p3-sec"><span class="p3-lbl p3-green">Zelene zastavice</span><ul class="p3-does"><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span><b>Snaga sa progresijom</b>Kilaže rastu po planu, a kese iz marketa postaju sve lakše.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span><b>Kondicija koja traje</b>Trčanje, triatlon, HYROX ili stepenice do kancelarije, bez zadihivanja.</span></li><li><span class="p3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M9 3h6M9 21h6"/></svg></span><span><b>San, puls i sat</b>Sat skuplja brojke, ona ih pretvara u jasne odluke i merljive ciljeve.</span></li></ul></div>
+            <div class="p3-sec p3-redsec"><span class="p3-lbl p3-red">Crvene zastavice</span><ul class="p3-redl"><li>Pogađanje kilaža</li><li>Trčanje bez snage</li><li>Preskočeno zagrevanje</li></ul></div>
             <div class="p3-sec"><span class="p3-lbl">Statistika</span><ul class="tm-stats"><li><span>Programiranje snage</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Kilometri u nogama</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Strpljenje za „od ponedeljka“</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
           
             <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Anđelu</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Toliko da poslednja dva ponavljanja budu ozbiljan razgovor. Kilaže te već čekaju u aplikaciji, pogađanje prepusti lotou.">Koliko kila da dižem?</button><button type="button" class="p3-q" data-a="Prvo sporije nego što ti ego dozvoljava. Pa snaga. Pa brže. Redosled nije na pregovorima.">Kako da trčim brže?</button><button type="button" class="p3-q" data-a="Da li danas guramo ili čuvamo snagu. Sat skuplja brojke, ja ih pretvaram u plan. On je samo glasnik.">Šta mi govori sat?</button></div><p class="p3-ans" aria-live="polite">Toliko da poslednja dva ponavljanja budu ozbiljan razgovor. Kilaže te već čekaju u aplikaciji, pogađanje prepusti lotou.</p></div>
@@ -13021,6 +13073,31 @@ Array.prototype.forEach.call(qs, function (x) { x.classList.toggle("on", x === q
 ans.classList.add("swap");
 setTimeout(function () { ans.textContent = q.getAttribute("data-a"); ans.classList.remove("swap"); }, 180);
 });
+});
+});
+})();
+/* O nama: "Ko ti treba?" ističe Nataliju, Anđelu ili obe */
+(function () {
+var box = document.getElementById("who");
+var duo = document.querySelector(".p3-duo");
+if (!box || !duo) return;
+var say = box.querySelector(".who-say"), tag = box.querySelector(".who-tag"), txt = box.querySelector(".who-txt");
+var cards = { n: duo.querySelector(".p3-n"), a: duo.querySelector(".p3-a") };
+var chips = box.querySelectorAll(".who-c");
+Array.prototype.forEach.call(chips, function (c) {
+c.addEventListener("click", function () {
+var off = c.classList.contains("on");
+Array.prototype.forEach.call(chips, function (x) { x.classList.toggle("on", !off && x === c); });
+var w = off ? "" : c.getAttribute("data-who");
+duo.classList.toggle("picking", !!w);
+cards.n.classList.toggle("pick", w === "n" || w === "both");
+cards.a.classList.toggle("pick", w === "a" || w === "both");
+say.classList.add("swap");
+setTimeout(function () {
+tag.textContent = w === "n" ? "Natalija" : w === "a" ? "Anđela" : "Natalija + Anđela";
+txt.textContent = off ? "Svaka ima svoj teren, a tvoj plan pravimo zajedno." : c.getAttribute("data-say");
+say.classList.remove("swap");
+}, 180);
 });
 });
 })();
