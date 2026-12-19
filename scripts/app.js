@@ -629,9 +629,9 @@ document.documentElement.classList.add("js");
      5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
      ------------------------------------------------------------------------ */
   var SCENARIOS = [
-    { problem: "Kafa mi je doručak, ručak i plan za večeru.", natalija: "Kafu niko ne dira. Samo je skidamo sa pozicije glavnog obroka i dajemo joj ulogu koju zaslužuje: sporednu.", andjela: "Pošto sad imaš goriva, trening stavljamo u deo dana kad telo konačno može da isporuči.", result: "Energija ti traje i posle tri popodne, pa treća kafa dobija otkaz bez otpremnine." },
-    { problem: "Pet dana sam na putu, a imam samo kofer, laptop i nula vremena.", natalija: "Meni restorana pročitamo pre tebe, pa konobaru ne moraš da objašnjavaš zašto hleb iz korpe nije predjelo.", andjela: "Hotelska soba postaje teretana od 25 minuta, a izgovore ostavljaš na recepciji, zajedno sa ključem.", result: "Vraćaš se u boljoj formi nego što si otišla, a kofer na policu dižeš sama." },
-    { problem: "Budim se u tri ujutru i odgovaram na mejlove. U glavi.", natalija: "Večeru i suplemente slažemo po tvojim nalazima, jer kamilica, koliko god se trudila, nije strategija.", andjela: "Teške treninge sklanjamo iz kasnih večeri, jer telo ne zna da je to bio „samo još jedan mejl“.", result: "Ti spavaš do jutra, a mejlovi lepo sačekaju radno vreme, kao i svi pristojni ljudi." }
+    { problem: "Kafa mi je doručak, ručak i večera.", natalija: "Kafa ostaje, ali kao piće, a obroke od sada rešavamo mi.", andjela: "Sa gorivom u rezervoaru, trening konačno ide punom snagom.", result: "Energija traje i posle tri popodne, a treća kafa dobija otkaz." },
+    { problem: "Pet dana sam na putu, sa koferom i nula vremena.", natalija: "Meni restorana čitamo pre tebe, pa hleb iz korpe ostaje u korpi.", andjela: "Hotelska soba postaje teretana od 25 minuta, a izgovori ostaju na recepciji.", result: "Vraćaš se u formi i kofer na policu dižeš sama." },
+    { problem: "Budim se u tri i odgovaram na mejlove. U glavi.", natalija: "Večera i suplementi idu po tvojim nalazima, jer kamilica nije strategija.", andjela: "Teške treninge sklanjamo iz kasnih večeri, da telo ne radi prekovremeno.", result: "Ti spavaš do jutra, a mejlovi čekaju radno vreme." }
   ];
 
   var angleBtns = $$(".angle-btn");
