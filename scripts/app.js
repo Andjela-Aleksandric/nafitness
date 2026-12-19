@@ -629,7 +629,7 @@ document.documentElement.classList.add("js");
      5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
      ------------------------------------------------------------------------ */
   var SCENARIOS = [
-    { problem: "Deca, posao, kuća. Ja sam uvek na kraju liste.", natalija: "Obroci koji se spremaju brže nego što deca kažu „gladan sam“.", andjela: "Treninzi koji staju između dva roditeljska.", result: "Vraćaš se na vrh liste." },
+    { problem: "Deca, posao, kuća. Ja sam uvek na kraju liste.", natalija: "Ručak za 15 minuta, a deca misle da si kuvala ceo dan.", andjela: "Trening od 30 minuta, taman dok traje crtani.", result: "Opet si na listi. I to na vrhu." },
     { problem: "Krećem od ponedeljka. Već treću godinu.", natalija: "Prvi obrok po planu stiže odmah, ponedeljak neka se snađe.", andjela: "Prvi trening je danas, a i utorak je sasvim pristojan dan.", result: "Ti 1 : Ponedeljak 0." },
     { problem: "Treniram tri meseca, a vaga se nije ni pomerila.", natalija: "Vaga meri kilograme, a mi merimo sve ostalo.", andjela: "Čučanj je jači za 20 kilograma, a kilometar brži za ceo minut. Vaga to, nažalost, ne vidi.", result: "Farmerke ti kažu ono što vaga ne zna." }
   ];
