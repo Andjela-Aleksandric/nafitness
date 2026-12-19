@@ -10244,6 +10244,20 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
 #vrh .pf3 .pf3-x li { color: #8f7b84; text-decoration: line-through; text-decoration-color: rgba(181, 98, 111, 0.45); text-decoration-thickness: 1px; }
 #vrh .pf3-one .pf3-yn { gap: 26px; justify-content: center; align-content: center; }
 #vrh .pzx .pz-a .pz-who { color: #5c1a33 !important; }
+#vrh .pzx .pz { max-width: 760px; grid-template-columns: 1fr !important; grid-template-areas: "prob" "n" "a" "res" !important; margin-top: 18px; border-radius: 24px; }
+#vrh .pzx .pz-prob { padding: 26px clamp(22px, 4vw, 44px) 22px !important; }
+#vrh .pzx .pz-prob .pz-who { margin-bottom: 6px; }
+#vrh .pzx .pz-prob p { font-size: clamp(1.3rem, 2.2vw, 1.7rem) !important; }
+#vrh .pzx .pz-card, #vrh .pzx .s4-res { display: grid !important; grid-template-columns: 128px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 16px clamp(22px, 4vw, 44px) !important; text-align: left !important; border-left: 0 !important; border-top: 1px solid rgba(92, 26, 51, 0.08) !important; margin: 0 !important; }
+#vrh .pzx .pz-card .pz-who, #vrh .pzx .s4-res .s3-tag { margin: 0 !important; font-size: 0.68rem; color: #5c1a33 !important; }
+#vrh .pzx .pz-card p { font-size: 1.05rem !important; line-height: 1.4; }
+#vrh .pzx .s4-res { background: #fcf9f6; padding-top: 18px !important; padding-bottom: 20px !important; }
+#vrh .pzx .s4-res .s3-tag { color: #b07a5c !important; }
+#vrh .pzx .s4-res > div { display: contents; }
+#vrh .pzx .s4-res p { font-size: clamp(1.15rem, 1.8vw, 1.3rem) !important; }
+@media (max-width: 560px) {
+#vrh .pzx .pz-card, #vrh .pzx .s4-res { grid-template-columns: 1fr; gap: 6px; }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -11210,8 +11224,8 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
             <div class="angle-tabs pz-sw" role="tablist" aria-label="Izaberi situaciju"><span class="pz-thumb" aria-hidden="true"></span><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Na kraju liste</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Od ponedeljka</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Vaga stoji</button></div>
             <div class="s4 pz" id="angle-board" aria-live="polite">
             <div class="pz-prob"><span class="pz-who">Ti kažeš</span><p id="angle-problem">„Deca, posao, kuća. Ja sam uvek na kraju liste.“</p></div>
-            <div class="pz-card pz-n"><span class="pz-who">Natalijin potez</span><p id="angle-natalija">Obroci koji se spremaju brže nego što deca kažu „gladan sam“.</p></div>
-            <div class="pz-card pz-a"><span class="pz-who">Anđelin potez</span><p id="angle-andjela">Treninzi koji staju između dva roditeljska.</p></div>
+            <div class="pz-card pz-n"><span class="pz-who">Natalija</span><p id="angle-natalija">Obroci koji se spremaju brže nego što deca kažu „gladan sam“.</p></div>
+            <div class="pz-card pz-a"><span class="pz-who">Anđela</span><p id="angle-andjela">Treninzi koji staju između dva roditeljska.</p></div>
             <div class="s4-res"><div><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Vraćaš se na vrh liste.</p></div></div>
             </div>
           </div>

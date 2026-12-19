@@ -11824,3 +11824,19 @@ html body .seg-list li strong { white-space: nowrap; }
 #vrh .pf3 .pf3-x li { color: #8f7b84; text-decoration: line-through; text-decoration-color: rgba(181, 98, 111, 0.45); text-decoration-thickness: 1px; }
 #vrh .pf3-one .pf3-yn { gap: 26px; justify-content: center; align-content: center; }
 #vrh .pzx .pz-a .pz-who { color: #5c1a33 !important; }
+
+/* R37: situacije sažetije: uska kartica, potezi u redovima */
+#vrh .pzx .pz { max-width: 760px; grid-template-columns: 1fr !important; grid-template-areas: "prob" "n" "a" "res" !important; margin-top: 18px; border-radius: 24px; }
+#vrh .pzx .pz-prob { padding: 26px clamp(22px, 4vw, 44px) 22px !important; }
+#vrh .pzx .pz-prob .pz-who { margin-bottom: 6px; }
+#vrh .pzx .pz-prob p { font-size: clamp(1.3rem, 2.2vw, 1.7rem) !important; }
+#vrh .pzx .pz-card, #vrh .pzx .s4-res { display: grid !important; grid-template-columns: 128px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 16px clamp(22px, 4vw, 44px) !important; text-align: left !important; border-left: 0 !important; border-top: 1px solid rgba(92, 26, 51, 0.08) !important; margin: 0 !important; }
+#vrh .pzx .pz-card .pz-who, #vrh .pzx .s4-res .s3-tag { margin: 0 !important; font-size: 0.68rem; color: #5c1a33 !important; }
+#vrh .pzx .pz-card p { font-size: 1.05rem !important; line-height: 1.4; }
+#vrh .pzx .s4-res { background: #fcf9f6; padding-top: 18px !important; padding-bottom: 20px !important; }
+#vrh .pzx .s4-res .s3-tag { color: #b07a5c !important; }
+#vrh .pzx .s4-res > div { display: contents; }
+#vrh .pzx .s4-res p { font-size: clamp(1.15rem, 1.8vw, 1.3rem) !important; }
+@media (max-width: 560px) {
+  #vrh .pzx .pz-card, #vrh .pzx .s4-res { grid-template-columns: 1fr; gap: 6px; }
+}
