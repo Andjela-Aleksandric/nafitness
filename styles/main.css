@@ -10686,3 +10686,4 @@ html body .seg-list li strong { white-space: nowrap; }
 #vrh strong.hl, #vrh .hl { --hl-mark: rgba(226, 160, 118, 0.62); --hl-mark2: rgba(226, 160, 118, 0.42); }
 #vrh .tone-light .hl, #vrh .light-sec .hl { color: #1f0d16; }
 #vrh .yn-yes strong { background: linear-gradient(100deg, rgba(214, 165, 133, 0.5), rgba(214, 165, 133, 0.3)) no-repeat 0 78% / 100% 0.5em !important; padding: 0 0.1em; border-radius: 0.2em; }
+.plan-note { margin: 14px 0 0; font-size: 0.9rem; color: var(--l-muted); }
