@@ -2878,3 +2878,22 @@ document.documentElement.classList.add("js");
     if (Math.abs(dx) > 50) open(dx < 0 ? 1 : 0);
   }, { passive: true });
 })();
+
+/* Situacije: klizač ispod izabrane situacije */
+(function () {
+  var sw = document.querySelector(".pz-sw");
+  if (!sw) return;
+  var th = sw.querySelector(".pz-thumb");
+  function place() {
+    var a = sw.querySelector(".angle-btn.active");
+    if (!a || !th) return;
+    th.style.width = a.offsetWidth + "px";
+    th.style.transform = "translateX(" + (a.offsetLeft - 5) + "px)";
+  }
+  sw.addEventListener("click", function () { setTimeout(place, 0); });
+  window.addEventListener("resize", place, { passive: true });
+  var pg = sw.closest(".site-page");
+  if (pg) new MutationObserver(function () { setTimeout(place, 60); }).observe(pg, { attributes: true, attributeFilter: ["hidden"] });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) place(); }).observe(sw);
+  place();
+})();

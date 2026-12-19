@@ -11704,3 +11704,68 @@ html body .seg-list li strong { white-space: nowrap; }
   #vrh .pf3-one .pf3-yn { grid-template-columns: 1fr 1fr; gap: 12px; border-left: 0; border-top: 1px solid rgba(92, 26, 51, 0.09); padding: 20px 22px 24px; }
 }
 @media (prefers-reduced-motion: reduce) { #vrh .pf3-one .pf2, .pf3-thumb { transition: none !important; } #vrh .pf3-one .pf2.on * { animation: none !important; } }
+
+/* R31: situacije, kreativnije: citat levo, dva poteza na liniji desno, pečat 180 */
+.pzx .pz-sw { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid rgba(92, 26, 51, 0.12); box-shadow: 0 20px 40px -32px rgba(63, 15, 35, 0.5); flex-wrap: nowrap; overflow: visible; }
+.pzx-head + .pz-sw, .pzx .pz-sw { margin-left: auto; margin-right: auto; }
+.pzx { text-align: center; }
+.pzx > .pz { text-align: left; }
+.pz-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: 0; border-radius: 999px; background: #1f0d16; box-shadow: 0 10px 22px -12px rgba(31, 13, 22, 0.8); transition: transform 520ms cubic-bezier(.5,1.5,.4,1), width 420ms ease; }
+#vrh .pzx .pz-sw .angle-btn, #vrh .pzx .pz-sw .angle-btn.active { position: relative; z-index: 1; background: none !important; border: 0 !important; box-shadow: none !important; padding: 11px 20px; white-space: nowrap; font: 500 1rem/1 var(--display); color: #5c1a33; transition: color 300ms ease; }
+#vrh .pzx .pz-sw .angle-btn.active { color: #fff; }
+#vrh .pzx .pz { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "prob n" "prob a" "prob res"; text-align: left; }
+#vrh .pzx .pz-prob { position: relative; justify-content: center; align-items: flex-start; text-align: left; padding: clamp(32px, 4vw, 56px) clamp(26px, 3.4vw, 48px); background: #f5eee7 !important; border-bottom: 0; border-right: 1px solid rgba(92, 26, 51, 0.08); overflow: hidden; }
+#vrh .pzx .pz-prob::before { content: "\201E"; position: absolute; left: clamp(14px, 2vw, 28px); top: -0.32em; font: 500 13rem/1 var(--display); color: rgba(214, 165, 133, 0.35); pointer-events: none; }
+#vrh .pzx .pz-prob > * { position: relative; }
+#vrh .pzx .pz-prob p { font-size: clamp(1.5rem, 2.8vw, 2.25rem) !important; line-height: 1.18; letter-spacing: -0.01em; text-align: left; }
+#vrh .pzx .pz-card { position: relative; padding: clamp(24px, 2.8vw, 32px) clamp(24px, 3vw, 40px) 8px clamp(56px, 5vw, 72px); border-left: 0 !important; }
+#vrh .pzx .pz-card::before { display: block !important; content: ""; position: absolute; left: clamp(28px, 2.6vw, 38px); top: calc(clamp(24px, 2.8vw, 32px) + 2px); width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 2px solid #5c1a33; box-sizing: border-box; transform: scale(1); }
+#vrh .pzx .pz-a::before { border-color: var(--gold); }
+#vrh .pzx .pz-card::after { content: ""; position: absolute; left: calc(clamp(28px, 2.6vw, 38px) + 5px); top: calc(clamp(24px, 2.8vw, 32px) + 16px); bottom: -14px; width: 1px; background: linear-gradient(rgba(92, 26, 51, 0.25), rgba(214, 165, 133, 0.6)); transform-origin: top; }
+#vrh .pzx .s4-res { justify-content: flex-start; align-items: center; gap: 16px; background: none; padding: 18px clamp(24px, 3vw, 40px) clamp(24px, 3vw, 34px) clamp(14px, 1.6vw, 24px); }
+#vrh .pzx .s4-res .s3-tag { color: #b07a5c; }
+#vrh .pzx .s4-res p { font-size: clamp(1.25rem, 2vw, 1.55rem) !important; color: #5c1a33 !important; }
+.pz-stamp { position: relative; flex: none; display: grid !important; place-items: center; width: 74px !important; height: 74px !important; border-radius: 50%; color: #5c1a33 !important; transform: rotate(-12deg); }
+.pz-stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: pzSpin 22s linear infinite; }
+.pz-stamp circle { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.pz-stamp circle + circle { stroke-width: 0.8; stroke-dasharray: 2 3; }
+.pz-stamp text { font: 700 8.4px var(--body); letter-spacing: 1.6px; fill: currentColor; }
+.pz-stamp b { font: 500 1.15rem/1 var(--display); color: var(--gold); }
+@keyframes pzSpin { to { transform: rotate(360deg); } }
+.s4.pz.rev .pz-stamp { animation: pzStamp 620ms cubic-bezier(.3,1.6,.5,1) 520ms both; }
+@keyframes pzStamp { from { opacity: 0; transform: rotate(-30deg) scale(1.7); } to { opacity: 1; transform: rotate(-12deg) scale(1); } }
+.s4.pz.rev .pz-card::after { animation: pzLine 500ms ease 200ms both; }
+@keyframes pzLine { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+#vrh .s4.pz.rev .pz-n, #vrh .s4.pz.rev .pz-a { animation-name: pzIn; }
+@keyframes pzIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  #vrh .pzx .pz { grid-template-columns: 1fr; grid-template-areas: "prob" "n" "a" "res"; }
+  #vrh .pzx .pz-prob { border-right: 0; padding: 30px 24px 28px; }
+  #vrh .pzx .pz-prob::before { font-size: 9rem; }
+  #vrh .pzx .pz-a { border-top: 0 !important; }
+  #vrh .pzx .pz-card { padding-left: 52px; }
+  #vrh .pzx .pz-card::before { left: 24px; } #vrh .pzx .pz-card::after { left: 29px; }
+  .pzx .pz-sw { display: grid; width: 100%; box-sizing: border-box; }
+  #vrh .pzx .pz-sw .angle-btn { padding: 11px 6px; font-size: 0.88rem; }
+  .pz-stamp { width: 62px !important; height: 62px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .pz-stamp svg, .s4.pz.rev .pz-stamp, .s4.pz.rev .pz-card::after { animation: none !important; } .pz-thumb { transition: none; } }
+.pzx .pz-sw { position: relative !important; display: inline-grid; grid-template-columns: repeat(3, auto); margin: 6px auto 0; overflow: visible; }
+#vrh .pzx .pz-prob::before { left: auto; right: clamp(14px, 2vw, 28px); }
+@media (max-width: 760px) {
+  .pzx .pz-sw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  #vrh .pzx .pz-sw .angle-btn { padding: 11px 4px; font-size: 0.86rem; }
+}
+@media (max-width: 760px) { #vrh .pzx .pz-sw .angle-btn { padding: 11px 2px; font-size: 0.8rem; } }
+/* R32: Da / Ne opet u bojama (zeleno / crveno), isti tekst */
+#vrh .pf3 .pf3-h { display: none; }
+#vrh .pf3 .pf3-col ul { gap: 8px; }
+#vrh .pf3 .pf3-col li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 14px; font: 600 0.92rem/1.3 var(--body); text-decoration: none; }
+#vrh .pf3 .pf3-col li::before { content: "DA"; position: static; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; transform: none; background: #3f9a68; color: #fff; font: 700 0.66rem/1 var(--body); letter-spacing: 0.04em; }
+#vrh .pf3 .pf3-y li { background: rgba(63, 154, 104, 0.1); color: #2a1520; }
+#vrh .pf3 .pf3-x li { background: rgba(196, 89, 106, 0.1); color: #2a1520; }
+#vrh .pf3 .pf3-x li::before { content: "NE"; background: #c4596a; }
+#vrh .pf3 .pf3-x li { text-decoration: line-through; text-decoration-color: rgba(196, 89, 106, 0.6); text-decoration-thickness: 1.5px; }
+#vrh .pf3-one .pf3-yn { background: #fff; }
+@media (max-width: 760px) { #vrh .pf3-one .pf3-yn { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { #vrh .pzx .pz-sw .angle-btn, #vrh .pzx .pz-sw .angle-btn.active { font-size: 0.8rem !important; padding: 11px 2px !important; } }
