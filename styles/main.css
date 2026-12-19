@@ -10866,3 +10866,28 @@ html body .seg-list li strong { white-space: nowrap; }
 .zp-live .appx-tap { z-index: 30; }
 .appx-zoom-phone .zp-box ~ img, .appx-zoom-phone img[hidden] { display: none; }
 .appx-zoom.swap .appx-zoom-phone .zp-box { animation: zoomSwap 480ms var(--ease) both; }
+/* R11: O nama kartice, pitanja kao lista, odgovor kao poruka */
+.p3-qs { display: grid; gap: 6px; }
+.p3-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; text-align: left; padding: 10px 14px; border-radius: 12px;
+}
+.p3-q::after { content: "→"; font-weight: 600; opacity: .45; transition: transform 250ms var(--ease), opacity 250ms var(--ease); }
+.p3-q:hover { transform: none; background: #fbf7f3; }
+.p3-q:hover::after { transform: translateX(3px); opacity: .9; }
+.p3-q.on { background: #5c1a33; }
+.p3-q.on::after { opacity: 1; color: var(--gold); }
+#vrh .tone-light .p3-ans { min-height: 5.9em; margin-top: 10px; display: flex; align-items: center; }
+.p3-creds { justify-content: flex-start; }
+@media (max-width: 760px) {
+  .p3-creds { flex-wrap: nowrap; gap: 5px; }
+  .p3-creds li { padding: 6px 9px; font-size: 0.72rem; }
+  #vrh .tone-light .p3-ans { min-height: 7.2em; }
+}
+@media (max-width: 760px) {
+  .p3-creds li { padding: 6px 8px; font-size: 0.68rem; letter-spacing: -0.01em; }
+}
+@media (max-width: 360px) { .p3-creds { flex-wrap: wrap; } }
+/* R11: DA strana složena isto kao NE (naslov, pa jedna linija ispod) */
+#vrh .yn-yes > div > strong { display: table; margin: 0 0 6px -0.14em; }
+#vrh .yn-yes > div { font-size: 0.95rem; line-height: 1.4; color: rgba(248, 241, 236, 0.82); }
