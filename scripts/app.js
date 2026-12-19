@@ -630,6 +630,7 @@ document.documentElement.classList.add("js");
      ------------------------------------------------------------------------ */
   var SCENARIOS = [
     {
+      problem: "Koleno se javlja posle svakog trčanja.",
       natalija:
         "Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
       andjela:
@@ -638,6 +639,7 @@ document.documentElement.classList.add("js");
         "Osiguravamo da koleno prestane da bude tema svakog okupljanja.",
     },
     {
+      problem: "Pet dana hotela, aerodroma i poslovnih večera.",
       natalija:
         "Pre puta prolazimo izbore za restoran i aerodrom. I ne, ne naručuješ samo salatu.",
       andjela:
@@ -646,6 +648,7 @@ document.documentElement.classList.add("js");
         "Vraćaš se sa puta u formi, a ne na početku.",
     },
     {
+      problem: "Budiš se u tri ujutru, a umor ne prolazi.",
       natalija:
         "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima. Marketinški trikovi ne prolaze.",
       andjela:
@@ -654,6 +657,7 @@ document.documentElement.classList.add("js");
         "Spavaš mirnije i budiš se bistrije glave.",
     },
     {
+      problem: "Sat skuplja podatke, nalazi stoje u fioci.",
       natalija:
         "Spajam nalaze sa dnevnikom ishrane, pa odmah vidimo odakle dolazi umor i podešavamo plan.",
       andjela:
@@ -662,6 +666,7 @@ document.documentElement.classList.add("js");
         "Brojke koje već skupljaš napokon rade za tebe.",
     },
     {
+      problem: "Hoćeš prvi zgib i polumaraton u istoj sezoni.",
       natalija:
         "Planiramo gorivo za duge treninge i dan trke unapred. Dan trke nije dan za novi gel od drugarice.",
       andjela:
@@ -718,6 +723,8 @@ document.documentElement.classList.add("js");
           if (angleNat) angleNat.textContent = data.natalija;
           if (angleAnd) angleAnd.textContent = data.andjela;
           if (angleRes) angleRes.textContent = data.result;
+          var angleProb = document.getElementById("angle-problem");
+          if (angleProb && data.problem) angleProb.textContent = data.problem;
           angleBoard.classList.remove("swapping");
         }, 170);
       });
@@ -2008,20 +2015,19 @@ document.documentElement.classList.add("js");
       ticking = false;
       var sp = span();
       var p = sp > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / sp)) : 1;
-      var dist = Math.max(0, rail.scrollWidth - view.clientWidth);
-      rail.style.transform = "translate3d(" + (-p * dist).toFixed(1) + "px,0,0)";
+      var n = cards.length;
       steps.forEach(function (el, k) {
-        var f = Math.min(1, Math.max(0, p * 4.4 - k));
+        var f = Math.min(1, Math.max(0, p * n - k));
         el.style.setProperty("--f", f.toFixed(3));
       });
-      setIdx(Math.min(cards.length - 1, Math.floor(p * 4.4 * 0.999)));
+      setIdx(Math.min(n - 1, Math.floor(p * n * 0.999)));
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
     steps.forEach(function (el, k) {
       el.addEventListener("click", function () {
-        var y = track.getBoundingClientRect().top + window.scrollY + span() * ((k + 0.5) / 4.4);
+        var y = track.getBoundingClientRect().top + window.scrollY + span() * ((k + 0.5) / cards.length);
         if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
       });
     });
@@ -2296,4 +2302,45 @@ document.documentElement.classList.add("js");
     });
   }, { threshold: 0.55 });
   io.observe(box);
+})();
+
+/* Sistem 180: luk se puni 45° -> 180° kako koja karta stigne */
+(function () {
+  var cards = document.querySelectorAll("#gs-stack .gs-card");
+  if (!cards.length) return;
+  if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(cards, function (c) { c.classList.add("arc-on"); }); return; }
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("arc-on"); });
+  }, { threshold: 0.6 });
+  Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
+})();
+
+/* Podvučeni delovi: linija se iscrta kad tekst uđe u ekran */
+(function () {
+  var els = document.querySelectorAll("#vrh .hl");
+  if (!els.length) return;
+  if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add("hl-on"); }); return; }
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      setTimeout(function () { el.classList.add("hl-on"); }, 250);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.6, rootMargin: "0px 0px -10% 0px" });
+  Array.prototype.forEach.call(els, function (e) { io.observe(e); });
+})();
+
+/* Ostale strane: svaka sekcija uplovi kad dođe na red */
+(function () {
+  var secs = document.querySelectorAll(".site-page:not(.home-flow) > section");
+  if (!secs.length || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("sx-in"); });
+  }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+  Array.prototype.forEach.call(secs, function (s) {
+    if (s.querySelector(".cinema-scroll-track, .scrolly-track")) return;
+    s.classList.add("sx");
+    io.observe(s);
+  });
 })();

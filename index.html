@@ -8907,6 +8907,203 @@ color: #fff;
 @media (prefers-reduced-motion: reduce) {
 .js .s7-head > *, .js .s7-panel, .js .s7-pillars li, .js .s7-ic, .js .s7-extra li { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+.hs-track.hs-on { height: calc(100vh + 260vh); }
+.hs-track.hs-on .hs-view { overflow: visible; }
+.hs-track.hs-on .hs-rail {
+position: relative;
+display: grid;
+width: auto;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 clamp(20px, 4vw, 64px);
+transform: none !important;
+}
+.hs-track.hs-on .hs-card {
+grid-area: 1 / 1;
+width: 100%;
+opacity: 0;
+transform: translateX(80px) scale(0.98);
+pointer-events: none;
+transition: opacity 600ms var(--ease), transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hs-track.hs-on .hs-card.is-done { transform: translateX(-80px) scale(0.98); }
+.hs-track.hs-on .hs-card.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.hs-card:not(.hs-end) {
+display: grid;
+grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+align-items: center;
+gap: clamp(20px, 4vw, 64px);
+padding: clamp(28px, 4vw, 56px);
+min-height: min(46vh, 380px);
+}
+.hs-side { display: grid; gap: 10px; justify-items: start; align-content: center; }
+.hs-side .hs-n { font-size: clamp(4.4rem, 9vw, 7.5rem); color: #5c1a33; -webkit-text-stroke: 0; }
+.hs-c3 .hs-side .hs-n { color: var(--gold); }
+#vrh #koraci .hs-side h3 { margin: 0; font: 500 clamp(1.5rem, 2.4vw, 2rem)/1.1 var(--display); letter-spacing: -0.01em; text-transform: none; color: #1f0d16; }
+#vrh #koraci .hs-c3 .hs-side h3 { color: #fff; }
+.hs-main { display: grid; gap: 14px; padding-left: clamp(0px, 3vw, 40px); border-left: 1px solid rgba(92, 26, 51, 0.14); }
+.hs-c3 .hs-main { border-left-color: rgba(214, 165, 133, 0.3); }
+#vrh #koraci .hs-main .hs-punch { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.1; }
+#vrh #koraci .hs-main .hs-txt { font-size: clamp(1rem, 1.3vw, 1.12rem); }
+.hs-track.hs-on .hs-end { width: 100%; align-items: center; text-align: center; min-height: min(46vh, 380px); }
+.hs-track.hs-on .hs-end .hs-punch { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.hs-track.hs-free .hs-card:not(.hs-end) { width: min(760px, 86vw); }
+@media (max-width: 760px) {
+.hs-card:not(.hs-end) { grid-template-columns: 1fr; gap: 14px; padding: 24px 22px; min-height: 0; align-content: start; }
+.hs-side { grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; }
+.hs-side .hs-n { grid-row: 1 / 3; font-size: 3.6rem; }
+.hs-main { border-left: 0; padding-left: 0; border-top: 1px solid rgba(92, 26, 51, 0.14); padding-top: 14px; }
+.hs-c3 .hs-main { border-top-color: rgba(214, 165, 133, 0.3); }
+#vrh #koraci .hs-main .hs-punch { font-size: 1.5rem; }
+.hs-track.hs-on .hs-rail { padding: 0 18px; }
+.hs-track.hs-on .hs-card { transform: translateX(40px); }
+.hs-track.hs-on .hs-card.is-done { transform: translateX(-40px); }
+.hs-track.hs-on .hs-card.is-active { transform: none; }
+.hs-step span { display: block; font-size: 0.68rem; }
+}
+.gs-arc { position: relative; display: block; width: 110px; }
+.gs-arc svg { display: block; width: 110px; height: auto; overflow: visible; }
+.gs-arc path { fill: none; stroke-width: 5; stroke-linecap: round; }
+.gs-arc-bg { stroke: rgba(92, 26, 51, 0.12); }
+.gs-arc-fill { stroke: #5c1a33; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1300ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms; }
+.gs-card.arc-on .gs-arc-fill { stroke-dashoffset: var(--off); }
+.gs-arc b { position: absolute; left: 0; right: 0; bottom: -4px; text-align: center; font: 500 1.5rem/1 var(--display); color: #1f0d16; }
+.gs-arc-cap { font-size: 0.86rem; line-height: 1.35; color: var(--l-muted); max-width: 160px; }
+.gs-c3 .gs-arc-bg { stroke: rgba(255, 255, 255, 0.14); }
+.gs-c3 .gs-arc-fill { stroke: var(--gold); }
+.gs-c3 .gs-arc b { color: #fff; }
+.gs-c3 .gs-arc-cap { color: #d9c9cf; }
+.gs2 .gs2-label { justify-content: center; gap: 12px; }
+.gs2 .gs2-label .gs2-name { order: -1; }
+@media (max-width: 900px) {
+.gs2 .gs2-label { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-start; }
+.gs2 .gs2-label .gs2-name { width: 100%; }
+.gs-arc, .gs-arc svg { width: 80px; }
+.gs-arc b { font-size: 1.15rem; }
+.gs-arc-cap { max-width: none; flex: 1; }
+}
+#vrh strong.hl, #vrh .hl {
+font-weight: 600;
+padding: 0 0 0.06em;
+background: linear-gradient(var(--hl-line, #c98f6b), var(--hl-line, #c98f6b)) no-repeat 0 100% / var(--hl-w, 100%) 2px !important;
+transition: background-size 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.js #vrh .hl:not(.hl-on) { --hl-w: 0%; }
+#vrh :is(.dark-sec, .tm-top, .hs-c3, .gs-c3, .s7-panel, .hero-turn-front, .appx-zoom, .sit-result, .yn-yes, .cinema-stage, .rule-180) .hl { --hl-line: #d6a585; }
+@media (prefers-reduced-motion: reduce) { .js #vrh .hl:not(.hl-on) { --hl-w: 100%; } }
+@media (hover: hover) and (min-width: 901px) {
+.js .appx.is-open .appx-row:hover .appx-item:not(:hover) { opacity: 0.45; filter: saturate(0.7); }
+.appx-item img { transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 500ms var(--ease); }
+.appx-item:hover img { transform: translateY(-18px) scale(1.06); filter: drop-shadow(0 30px 40px rgba(214, 165, 133, 0.28)); }
+.appx-item:hover strong { color: var(--gold); }
+.appx-item::after { content: "Otvori ekran ↗"; width: auto; height: auto; padding: 8px 12px; border-radius: 999px; font: 700 0.74rem/1 var(--body); top: auto; bottom: 74px; left: 50%; right: auto; transform: translate(-50%, 8px); white-space: nowrap; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6); }
+.appx-item:hover::after { transform: translate(-50%, 0); }
+.appx-item.is-cur::after { opacity: 0; }
+.appx-item:hover.is-cur::after { opacity: 1; }
+}
+.js .appx-item { transition: opacity 500ms var(--ease), transform 900ms var(--ease), filter 500ms var(--ease); }
+.t2 {
+display: grid;
+margin-top: clamp(36px, 5vw, 64px);
+border-radius: 30px;
+overflow: hidden;
+background: #fff;
+border: 1px solid rgba(63, 15, 35, 0.1);
+box-shadow: 0 34px 70px -50px rgba(63, 15, 35, 0.6);
+}
+.t2-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); align-items: center; border-top: 1px solid rgba(63, 15, 35, 0.08); }
+.t2-row:first-child { border-top: 0; }
+.t2-cell { padding: 22px clamp(20px, 3vw, 36px); }
+.t2-cell.t2-n { text-align: right; }
+.t2-cell.t2-n .tm-stats li { direction: rtl; }
+.t2-cell.t2-n .tm-stats li > * { direction: ltr; }
+.t2-cell.t2-n .tm-stats em { margin-left: auto; transform-origin: right; }
+.t2-cell.t2-n .tm-creds, .t2-cell.t2-n .t2-list { justify-content: flex-end; }
+.t2-mid { align-self: stretch; display: grid; place-items: center; padding: 10px; background: rgba(92, 26, 51, 0.035); }
+.t2-lbl { text-align: center; font: 700 0.68rem/1.25 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: #5c1a33; }
+.t2-headrow { background: radial-gradient(70% 120% at 50% 0%, rgba(214, 165, 133, 0.3), transparent 70%), linear-gradient(160deg, #34121f, #1c0a14); }
+.t2-headrow .t2-mid { background: transparent; }
+.t2-headrow .t2-cell { padding-top: 32px; padding-bottom: 30px; }
+.t2-amp { font: 500 3.2rem/1 var(--display); color: var(--gold); }
+.t2-role { display: block; font: 700 0.68rem/1.3 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+#vrh .tone-light .t2-headrow h3 { margin: 8px 0 0; font: 500 clamp(2.2rem, 4.6vw, 3.4rem)/0.95 var(--display); color: #fff !important; }
+#vrh .tone-light .t2 .t2-power { margin: 0; font: 400 1.12rem/1.4 var(--display); color: #1f0d16; }
+#vrh .tone-light .t2 .t2-quote { margin: 0; font: 500 1.1rem/1.35 var(--display); color: #5c1a33; }
+.t2-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.t2-list li { font-size: 0.95rem; line-height: 1.35; color: #3a2530; }
+.t2-n .t2-list li::after { content: " ·"; color: var(--gold); font-weight: 700; }
+.t2-a .t2-list li::before { content: "· "; color: var(--gold); font-weight: 700; }
+.t2 .tm-creds { border-top: 0; padding-top: 0; }
+.t2.is-in .tm-stats em, .tm-duo.is-in .tm-stats em { transform: scaleX(1); }
+@media (max-width: 760px) {
+.t2-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.t2-mid { grid-column: 1 / -1; grid-row: 1; padding: 8px; }
+.t2-headrow .t2-mid { display: none; }
+.t2-cell { padding: 14px 14px 16px; }
+.t2-cell.t2-n { text-align: left; border-right: 1px solid rgba(63, 15, 35, 0.08); }
+.t2-headrow .t2-cell.t2-n { border-right-color: rgba(255, 255, 255, 0.1); }
+.t2-cell.t2-n .tm-stats li { direction: ltr; }
+.t2-cell.t2-n .tm-stats em { margin-left: 0; transform-origin: left; }
+.t2-cell.t2-n .tm-creds, .t2-cell.t2-n .t2-list { justify-content: flex-start; }
+.t2-n .t2-list li::after { content: none; }
+.t2-n .t2-list li::before { content: "· "; color: var(--gold); font-weight: 700; }
+.t2-headrow .t2-cell { padding: 20px 14px; }
+#vrh .tone-light .t2-headrow h3 { font-size: 1.9rem; }
+.t2-role { font-size: 0.6rem; }
+#vrh .tone-light .t2 .t2-power { font-size: 0.98rem; }
+#vrh .tone-light .t2 .t2-quote { font-size: 0.96rem; }
+.t2-list li { font-size: 0.84rem; }
+.t2 .tm-stats span { font-size: 0.76rem; }
+.t2 .tm-creds li { font-size: 0.72rem; padding: 6px 9px; }
+}
+.sit2-grid { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); align-items: start; margin-top: clamp(24px, 3vw, 40px); }
+.sit2-tabs { display: grid; gap: 8px; margin: 0; }
+#vrh .sit2-tabs .angle-btn {
+display: flex; align-items: center; gap: 12px;
+width: 100%;
+padding: 14px 16px;
+border-radius: 16px;
+border: 1px solid rgba(63, 15, 35, 0.12);
+background: #fff;
+color: #3a2530;
+font: 600 0.95rem/1.2 var(--body);
+text-align: left;
+cursor: pointer;
+transition: background-color 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease), transform 300ms var(--ease);
+}
+#vrh .sit2-tabs .angle-btn b { font: 500 0.8rem/1 var(--body); color: var(--l-faint); }
+#vrh .sit2-tabs .angle-btn:hover { border-color: rgba(92, 26, 51, 0.4); transform: translateX(3px); }
+#vrh .sit2-tabs .angle-btn.active { background: #5c1a33; border-color: #5c1a33; color: #fff; }
+#vrh .sit2-tabs .angle-btn.active b { color: var(--gold); }
+.sit2-case { border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid rgba(63, 15, 35, 0.1); box-shadow: 0 30px 60px -46px rgba(63, 15, 35, 0.55); transition: opacity 170ms ease; }
+.sit2-case.swapping { opacity: 0.25; }
+.sit2-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 20px 26px; border-top: 1px solid rgba(63, 15, 35, 0.08); }
+.sit2-row:first-child { border-top: 0; }
+.sit2-lbl { font: 500 1.15rem/1.1 var(--display); color: #1f0d16; }
+.sit2-lbl small { display: block; margin-top: 4px; font: 600 0.66rem/1.2 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--l-faint); }
+#vrh .tone-light .sit2-row p { margin: 0; font-size: 0.98rem; line-height: 1.55; color: #3a2530; }
+.sit2-prob { background: rgba(92, 26, 51, 0.04); }
+.sit2-prob .sit2-lbl { font: 700 0.7rem/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: #5c1a33; }
+#vrh .tone-light .sit2-prob p { font: 500 1.25rem/1.3 var(--display); color: #1f0d16; }
+.sit2-res { background: linear-gradient(150deg, #5c1a33, #3a0f22); }
+.sit2-res .sit2-lbl { color: var(--gold); font: 700 0.7rem/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; }
+#vrh .tone-light .sit2-res p { font: 500 1.2rem/1.35 var(--display); color: #fff; }
+@media (max-width: 860px) {
+.sit2-grid { grid-template-columns: 1fr; }
+.sit2-tabs { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 2px 20px 6px; }
+.sit2-tabs::-webkit-scrollbar { display: none; }
+#vrh .sit2-tabs .angle-btn { width: auto; flex: 0 0 auto; padding: 11px 14px; font-size: 0.86rem; }
+#vrh .sit2-tabs .angle-btn:hover { transform: none; }
+.sit2-row { grid-template-columns: 1fr; gap: 6px; padding: 16px 18px; }
+#vrh .tone-light .sit2-prob p { font-size: 1.1rem; }
+}
+.js .site-page:not(.home-flow) > section.sx > .wrap { opacity: 0; transform: translateY(56px) scale(0.985); transition: opacity 900ms var(--ease), transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.js .site-page:not(.home-flow) > section.sx.sx-in > .wrap { opacity: 1; transform: none; }
+.js .site-page:not(.home-flow) > section.sx { transition: background-color 800ms var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+.js .site-page:not(.home-flow) > section.sx > .wrap { opacity: 1; transform: none; transition: none; }
+}
+.t2.tm-duo { grid-template-columns: minmax(0, 1fr); gap: 0; }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -8990,9 +9187,6 @@ color: #fff;
               <span>Snaga</span><i aria-hidden="true">+</i><span>Kondicija</span><i aria-hidden="true">+</i><span>Ishrana i suplementacija</span>
             </p>
             <p class="lead hero-eq-sub">Na poslu imaš budžet, rokove i tim. U teretani dobru volju i savete sa Instagrama. <strong class="hl">Mi to slažemo u jedan plan.</strong></p>
-            <div class="hero-actions">
-              <a class="btn btn-dark btn-lg" href="#koraci" data-scroll="#koraci">Želim više da saznam <span class="arr" aria-hidden="true">↓</span></a>
-            </div>
           </div>
 
           <div class="hero-visual">
@@ -9108,39 +9302,27 @@ color: #fff;
               <span class="kicker">Kako izgleda saradnja</span>
               <h2>Proces koji preživi <em>tvoj kalendar.</em></h2>
             </div>
-            <nav class="hs-bar" aria-label="Koraci saradnje"><button type="button" class="hs-step" data-k="0"><b>01</b><span>Upoznavanje</span><i></i></button><button type="button" class="hs-step" data-k="1"><b>02</b><span>Tvoj plan</span><i></i></button><button type="button" class="hs-step" data-k="2"><b>03</b><span>Nedeljni izveštaj</span><i></i></button><button type="button" class="hs-step" data-k="3"><b>04</b><span>Stalno praćenje</span><i></i></button></nav>
+            <nav class="hs-bar" aria-label="Koraci saradnje"><button type="button" class="hs-step" data-k="0"><b>01</b><span>Uvodni poziv</span><i></i></button><button type="button" class="hs-step" data-k="1"><b>02</b><span>Cilj i plan</span><i></i></button><button type="button" class="hs-step" data-k="2"><b>03</b><span>Nedeljni izveštaj</span><i></i></button><button type="button" class="hs-step" data-k="3"><b>04</b><span>Stalno praćenje</span><i></i></button></nav>
           </div>
           <div class="hs-view">
             <div class="hs-rail" id="hs-rail">
             <article class="hs-card hs-c0" data-k="0">
-              <div class="hs-card-top"><span class="hs-n" aria-hidden="true">01</span><span class="hs-when">Pre prvog treninga</span></div>
-              <h3>Upoznavanje</h3>
-              <p class="hs-punch">Ne pišemo vežbe dok ne vidimo <em>celu sliku.</em></p>
-              <p class="hs-txt">Pričamo o <strong class="hl">ciljevima, trenutnom stanju</strong> i početnom planu. Ti pričaš, mi beležimo.</p>
-              <ul class="hs-tags"><li>Stari bolovi</li><li>Nalazi i hormoni</li><li>Sat, san i puls</li></ul>
+              <div class="hs-side"><span class="hs-n" aria-hidden="true">01</span><h3>Uvodni poziv</h3><span class="hs-when">30 minuta, bez obaveze</span></div>
+              <div class="hs-main"><p class="hs-punch">Ne pišemo vežbe dok ne vidimo <em>celu sliku.</em></p><p class="hs-txt">Pričamo o <strong class="hl">ciljevima</strong>, trenutnom stanju, starim bolovima i nalazima.</p></div>
             </article>
             <article class="hs-card hs-c1" data-k="1">
-              <div class="hs-card-top"><span class="hs-n" aria-hidden="true">02</span><span class="hs-when">Start saradnje</span></div>
-              <h3>Tvoj plan</h3>
-              <p class="hs-punch">Cilj na papiru, put <em>iscrtan do detalja.</em></p>
-              <p class="hs-txt"><strong class="hl">Merljiv cilj</strong> i nedeljni ritam: trening, kondicija, ishrana i suplementacija.</p>
-              <ul class="hs-tags"><li>Prvi zgib</li><li>Prvi polumaraton</li><li>Plan B od 25 min</li></ul>
+              <div class="hs-side"><span class="hs-n" aria-hidden="true">02</span><h3>Cilj i plan</h3><span class="hs-when">Start saradnje</span></div>
+              <div class="hs-main"><p class="hs-punch">Cilj na papiru, put <em>iscrtan do detalja.</em></p><p class="hs-txt">Postavljamo <strong class="hl">merljiv cilj</strong> i nedeljni ritam: trening, kondicija, ishrana i suplementacija.</p></div>
             </article>
             <article class="hs-card hs-c2" data-k="2">
-              <div class="hs-card-top"><span class="hs-n" aria-hidden="true">03</span><span class="hs-when">Svake nedelje</span></div>
-              <h3>Nedeljni izveštaj</h3>
-              <p class="hs-punch">Ono što ne meriš, <em>ne možeš ni da ostvariš.</em></p>
-              <p class="hs-txt">Pošalješ izveštaj, mi <strong class="hl">podesimo plan</strong>: nova trčanja, nove kilaže, ishrana po potrebi.</p>
-              <ul class="hs-tags"><li>5 min u aplikaciji</li><li>Nove kilaže</li><li>Nova trčanja</li></ul>
+              <div class="hs-side"><span class="hs-n" aria-hidden="true">03</span><h3>Nedeljni izveštaj</h3><span class="hs-when">Svake nedelje</span></div>
+              <div class="hs-main"><p class="hs-punch">Ono što ne meriš, <em>ne možeš ni da ostvariš.</em></p><p class="hs-txt">Pet minuta u aplikaciji, pa <strong class="hl">podešavamo plan</strong>: nova trčanja, nove kilaže, ishrana po potrebi.</p></div>
             </article>
             <article class="hs-card hs-c3" data-k="3">
-              <div class="hs-card-top"><span class="hs-n" aria-hidden="true">04</span><span class="hs-when">Uvek</span></div>
-              <h3>Stalno praćenje</h3>
-              <p class="hs-punch">Ti javljaš, <em>mi reagujemo.</em></p>
-              <p class="hs-txt">Poruka ili poziv kad god zatreba. <strong class="hl">Držimo te odgovornom</strong> da napredak ne stane.</p>
-              <ul class="hs-tags"><li>Put i gužva</li><li>Kad nešto zaboli</li><li>Povratna sprega ↻</li></ul>
+              <div class="hs-side"><span class="hs-n" aria-hidden="true">04</span><h3>Stalno praćenje</h3><span class="hs-when">Uvek</span></div>
+              <div class="hs-main"><p class="hs-punch">Ti javljaš, <em>mi reagujemo.</em></p><p class="hs-txt">Poruka ili poziv kad god zatreba. <strong class="hl">Držimo te odgovornom</strong> da napredak ne stane.</p></div>
             </article>
-            <div class="hs-card hs-end">
+            <div class="hs-card hs-end" data-k="4">
               <p class="hs-punch">Sve ovo zajedno <em>je Sistem 180.</em></p>
               <a class="btn btn-dark" href="#program" data-route="program">Upoznaj Sistem 180 <span class="arr" aria-hidden="true">→</span></a>
             </div>
@@ -9150,49 +9332,7 @@ color: #fff;
       </div>
     </section>
 
-    <!-- SISTEM 180: šta dobijaš (kartice se slažu na skrol) -->
-    <section class="sec sec-c light-sec tone-light" id="ukljuceno" data-tone="ivory" aria-label="Šta dobijaš u Sistemu 180">
-      <div class="wrap">
-        <div class="sec-head gs-head rv">
-          <span class="kicker">Šta dobijaš</span>
-          <h2>Četiri stuba. <em>Jedan plan.</em></h2>
-        </div>
-        <div class="gs-stack gs2" id="gs-stack">
-          <article class="gs-card gs-c0" style="--k:0">
-            <div class="gs2-label"><span class="gs-n">01</span><span class="gs2-name">Snaga bez bola</span></div>
-            <div class="gs2-main">
-              <h3>Jača kolena. <em>Manje bola.</em></h3>
-              <p>Znaš kad dižeš više i zašto. Kolena, leđa i ramena prestaju da ti se javljaju posle treninga.</p>
-            </div>
-            <blockquote class="gs2-quote"><span>U praksi</span>Nećeš se nabildovati. Samo ćeš prestati da tražiš pomoć za kofer.</blockquote>
-          </article>
-          <article class="gs-card gs-c1" style="--k:1">
-            <div class="gs2-label"><span class="gs-n">02</span><span class="gs2-name">Kondicija koja traje</span></div>
-            <div class="gs2-main">
-              <h3>Treći sprat <em>bez pauze na drugom.</em></h3>
-              <p>Trčanje, brzi hod, bicikl ili plivanje, spojeno sa snagom. Energije ti ostane i kad se posao završi.</p>
-            </div>
-            <blockquote class="gs2-quote"><span>U praksi</span>Polumaraton, HYROX ili stepenice bez zadihivanja.</blockquote>
-          </article>
-          <article class="gs-card gs-c2" style="--k:2">
-            <div class="gs2-label"><span class="gs-n">03</span><span class="gs2-name">Ishrana i suplementacija</span></div>
-            <div class="gs2-main">
-              <h3>Treniraš kao Ferari, a sipaš <em>gorivo za Jugo?</em></h3>
-              <p>Hrana po tvojim ciljevima i nalazima. Suplementi samo kad imaju smisla, bez marketinških trikova.</p>
-            </div>
-            <blockquote class="gs2-quote"><span>U praksi</span>Salata nije obrok. Salata je dekoracija za obrok.</blockquote>
-          </article>
-          <article class="gs-card gs-c3" style="--k:3">
-            <div class="gs2-label"><span class="gs-n">04</span><span class="gs2-name">Telo u kom se dobro osećaš</span></div>
-            <div class="gs2-main">
-              <h3>Vaga ne zna da si unela gajbu vode na treći sprat. <em>Mi znamo.</em></h3>
-              <p>Pratimo snagu, kondiciju i brojke svake nedelje i osiguravamo progres.</p>
-            </div>
-            <blockquote class="gs2-quote"><span>U praksi</span>Svake godine jača nego prošle. Jedino što se smanjuje su izgovori.</blockquote>
-          </article>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- FILM -->
     <section class="sec sec-c light-sec tone-light home-film-sec" data-tone="ivory">
@@ -9611,23 +9751,23 @@ color: #fff;
         <ol class="yn" id="yn">
           <li class="yn-row" style="--k:0">
             <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Minus 10 kg za dve nedelje.</strong><em>To radi samo Photoshop.</em></div></div>
-            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Napredak koji se meri.</strong> Kilaže, tempo i energija rastu iz nedelje u nedelju.</div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong class="hl">Napredak koji se meri.</strong> Kilaže, tempo i energija rastu iz nedelje u nedelju.</div></div>
           </li>
           <li class="yn-row" style="--k:1">
             <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>PDF, pa snađi se.</strong><em>PDF ne odgovara na poruke. Mi odgovaramo.</em></div></div>
-            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Dva stručnjaka na tvojoj strani.</strong> Svake nedelje gledamo tvoje brojke i podešavamo plan.</div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong class="hl">Dva stručnjaka na tvojoj strani.</strong> Svake nedelje gledamo tvoje brojke i podešavamo plan.</div></div>
           </li>
           <li class="yn-row" style="--k:2">
             <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Dijeta do petka, pa pica.</strong><em>Kupus dijeta nikad nije napravila nijednu jaku ženu.</em></div></div>
-            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Pravi obroci koje voliš.</strong> Salata je dekoracija za obrok. Obrok je obrok.</div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong class="hl">Pravi obroci koje voliš.</strong> Salata je dekoracija za obrok. Obrok je obrok.</div></div>
           </li>
           <li class="yn-row" style="--k:3">
             <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Plan za idealnu nedelju.</strong><em>Takva ne postoji. Proverile smo.</em></div></div>
-            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Plan koji preživi tvoj kalendar.</strong> Plan B od 25 minuta za gužvu, put i dan kad sve gori.</div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong class="hl">Plan koji preživi tvoj kalendar.</strong> Plan B od 25 minuta za gužvu, put i dan kad sve gori.</div></div>
           </li>
           <li class="yn-row" style="--k:4">
             <div class="yn-no"><span class="yn-x" aria-hidden="true">✕</span><div><strong>Još jedan „krećem od ponedeljka“.</strong><em>Ponedeljak je ionako precenjen.</em></div></div>
-            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong>Krećemo odmah.</strong> Prvi korak je uvodni razgovor od 30 minuta.</div></div>
+            <div class="yn-yes"><span class="yn-v" aria-hidden="true">✓</span><div><strong class="hl">Krećemo odmah.</strong> Prvi korak je uvodni razgovor od 30 minuta.</div></div>
           </li>
         </ol>
         
@@ -9639,7 +9779,7 @@ color: #fff;
       <div class="wrap pregled-cta-inner rv">
         <h2>Što da <em>ne počnemo?</em></h2>
         <p class="lead">Cilj bez plana je samo želja. <strong class="hl">Tvoj stavljamo na papir</strong>, pa ga ostvarujemo. Prvi korak je uvodni poziv od 30 minuta.</p>
-        <a class="btn btn-dark btn-lg" href="#prijava" data-apply>Ajde da se upoznamo <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-dark btn-lg" href="#prijava" data-apply>Ajde da popričamo <span class="arr" aria-hidden="true">→</span></a>
         <div class="cta-more">
           <a class="cta-more-link" href="#o-nama" data-route="o-nama"><span>Ko smo mi?</span>Upoznaj nas →</a>
           <a class="cta-more-link" href="#pitanja" data-route="pitanja"><span>Imaš pitanje?</span>Pitaj nas →</a>
@@ -9671,32 +9811,47 @@ color: #fff;
       </div>
     </section>
 
-    <section class="sec light-sec tone-light tone-sand sec-sheet s180-rules s7-rules" id="kako">
+    <!-- SISTEM 180: šta dobijaš (kartice se slažu na skrol) -->
+    <section class="sec light-sec tone-light tone-sand sec-sheet s7-stubs" id="kako" aria-label="Četiri stuba Sistema 180">
       <div class="wrap">
-        <div class="sec-head rv">
-          <span class="kicker">Naš stav</span>
-          <h2>Tri pravila koja okrećemo <em>za 180°.</em></h2>
+        <div class="sec-head gs-head rv">
+          <span class="kicker">Četiri stuba, jedan plan</span>
+          <h2>Od 0° do 180°. <em>Stub po stub.</em></h2>
         </div>
-        <ol class="rules">
-          <li class="rule rv" style="--rv-d:0ms">
-            <button class="rule-in" type="button" aria-pressed="false">
-              <span class="rule-face rule-0"><span class="rule-tag">0° · Stara priča</span><strong>„Bol je normalan, istrpi.“</strong><span class="rule-go">Okreni za 180° ↻</span></span>
-              <span class="rule-face rule-180"><span class="rule-tag">180° · Naš pristup</span><strong>Bol je signal, ne plan.</strong><span class="rule-go">Nazad ↻</span></span>
-            </button>
-          </li>
-          <li class="rule rv" style="--rv-d:90ms">
-            <button class="rule-in" type="button" aria-pressed="false">
-              <span class="rule-face rule-0"><span class="rule-tag">0° · Stara priča</span><strong>Improvizacija bez plana.</strong><span class="rule-go">Okreni za 180° ↻</span></span>
-              <span class="rule-face rule-180"><span class="rule-tag">180° · Naš pristup</span><strong>Jedan sistem i nedeljni pregled.</strong><span class="rule-go">Nazad ↻</span></span>
-            </button>
-          </li>
-          <li class="rule rv" style="--rv-d:180ms">
-            <button class="rule-in" type="button" aria-pressed="false">
-              <span class="rule-face rule-0"><span class="rule-tag">0° · Stara priča</span><strong>Jedi manje, treniraj do iznemoglosti.</strong><span class="rule-go">Okreni za 180° ↻</span></span>
-              <span class="rule-face rule-180"><span class="rule-tag">180° · Naš pristup</span><strong>Gorivo za tvoj stvaran napor.</strong><span class="rule-go">Nazad ↻</span></span>
-            </button>
-          </li>
-        </ol>
+        <div class="gs-stack gs2" id="gs-stack">
+          <article class="gs-card gs-c0" style="--k:0">
+            <div class="gs2-label"><span class="gs-arc"><svg viewBox="0 0 88 50" aria-hidden="true"><path class="gs-arc-bg" d="M 8 44 A 36 36 0 0 1 80 44"/><path class="gs-arc-fill" d="M 8 44 A 36 36 0 0 1 80 44" pathLength="100" style="--off:75"/></svg><b class="tabular">45°</b></span><span class="gs-arc-cap">Snaga gradi temelj.</span><span class="gs2-name">Snaga bez bola</span></div>
+            <div class="gs2-main">
+              <h3>Jača kolena. <em>Manje bola.</em></h3>
+              <p>Znaš kad dižeš više i zašto. Kolena, leđa i ramena prestaju da ti se javljaju posle treninga.</p>
+            </div>
+            <blockquote class="gs2-quote"><span>U praksi</span>Nećeš se nabildovati. Samo ćeš prestati da tražiš pomoć za kofer.</blockquote>
+          </article>
+          <article class="gs-card gs-c1" style="--k:1">
+            <div class="gs2-label"><span class="gs-arc"><svg viewBox="0 0 88 50" aria-hidden="true"><path class="gs-arc-bg" d="M 8 44 A 36 36 0 0 1 80 44"/><path class="gs-arc-fill" d="M 8 44 A 36 36 0 0 1 80 44" pathLength="100" style="--off:50"/></svg><b class="tabular">90°</b></span><span class="gs-arc-cap">Snaga + kondicija, pola okreta.</span><span class="gs2-name">Kondicija koja traje</span></div>
+            <div class="gs2-main">
+              <h3>Treći sprat <em>bez pauze na drugom.</em></h3>
+              <p>Trčanje, brzi hod, bicikl ili plivanje, spojeno sa snagom. Energije ti ostane i kad se posao završi.</p>
+            </div>
+            <blockquote class="gs2-quote"><span>U praksi</span>Polumaraton, HYROX ili stepenice bez zadihivanja.</blockquote>
+          </article>
+          <article class="gs-card gs-c2" style="--k:2">
+            <div class="gs2-label"><span class="gs-arc"><svg viewBox="0 0 88 50" aria-hidden="true"><path class="gs-arc-bg" d="M 8 44 A 36 36 0 0 1 80 44"/><path class="gs-arc-fill" d="M 8 44 A 36 36 0 0 1 80 44" pathLength="100" style="--off:25"/></svg><b class="tabular">135°</b></span><span class="gs-arc-cap">Gorivo zatvara krug.</span><span class="gs2-name">Ishrana i suplementacija</span></div>
+            <div class="gs2-main">
+              <h3>Treniraš kao Ferari, a sipaš <em>gorivo za Jugo?</em></h3>
+              <p>Hrana po tvojim ciljevima i nalazima. Suplementi samo kad imaju smisla, bez marketinških trikova.</p>
+            </div>
+            <blockquote class="gs2-quote"><span>U praksi</span>Salata nije obrok. Salata je dekoracija za obrok.</blockquote>
+          </article>
+          <article class="gs-card gs-c3" style="--k:3">
+            <div class="gs2-label"><span class="gs-arc"><svg viewBox="0 0 88 50" aria-hidden="true"><path class="gs-arc-bg" d="M 8 44 A 36 36 0 0 1 80 44"/><path class="gs-arc-fill" d="M 8 44 A 36 36 0 0 1 80 44" pathLength="100" style="--off:0"/></svg><b class="tabular">180°</b></span><span class="gs-arc-cap">Pun zaokret. Novi ritam.</span><span class="gs2-name">Telo u kom se dobro osećaš</span></div>
+            <div class="gs2-main">
+              <h3>Vaga ne zna da si unela gajbu vode na treći sprat. <em>Mi znamo.</em></h3>
+              <p>Pratimo snagu, kondiciju i brojke svake nedelje i osiguravamo progres.</p>
+            </div>
+            <blockquote class="gs2-quote"><span>U praksi</span>Svake godine jača nego prošle. Jedino što se smanjuje su izgovori.</blockquote>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -9925,65 +10080,55 @@ color: #fff;
           </figure>
         </div>
 
-        <div class="tm-duo">
-          <article class="tm tm-n">
-            <header class="tm-top">
-              <div class="tm-id"><span class="tm-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3></div>
-              <span class="tm-180" aria-hidden="true">180</span>
-              <p class="tm-power"><span>Supermoć</span>Pretvara tvoje nalaze u <strong class="hl">plan za ručak</strong>.</p>
-            </header>
-            <div class="tm-body">
-              <p class="tm-quote">„Život je realno prekratak za salatu bez preliva.“</p>
-              <div class="tm-block"><span class="tm-lbl">Statistika</span><ul class="tm-stats"><li><span>Ishrana i nalazi</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Hormoni</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Tolerancija za salatu bez preliva</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
-              <div class="tm-block"><span class="tm-lbl">Kod nje dobijaš</span><ol class="tm-does"><li><b>Ishranu po tvom ritmu</b><span>Ukusna i jednostavna, kuhinja nije drugi posao.</span></li><li><b>Suplemente koje je nauka dokazala</b><span>Bez marketinških trikova.</span></li><li><b>Plan za tvoje nalaze</b><span>Ciklus, perimenopauza, IR, Hašimoto i kandida.</span></li></ol></div>
-              <ul class="tm-creds"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li></ul>
-            </div>
-          </article>
-          <article class="tm tm-a">
-            <header class="tm-top">
-              <div class="tm-id"><span class="tm-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3></div>
-              <span class="tm-180" aria-hidden="true">180</span>
-              <p class="tm-power"><span>Supermoć</span>Pretvara brojke sa sata u <strong class="hl">jače noge</strong>.</p>
-            </header>
-            <div class="tm-body">
-              <p class="tm-quote">„Hajde da budemo jače i brže.“</p>
-              <div class="tm-block"><span class="tm-lbl">Statistika</span><ul class="tm-stats"><li><span>Programiranje snage</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Kilometri u nogama</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Strpljenje za „krećem od ponedeljka“</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
-              <div class="tm-block"><span class="tm-lbl">Kod nje dobijaš</span><ol class="tm-does"><li><b>Snagu sa progresijom</b><span>Jasan plan napretka i ciljevi.</span></li><li><b>Kondiciju koja traje</b><span>Trčanje, triatlon, HYROX ili stepenice.</span></li><li><b>Odluke iz brojki</b><span>San, puls i sat u merljivim ciljevima.</span></li></ol></div>
-              <ul class="tm-creds"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li></ul>
-            </div>
-          </article>
+        <div class="t2 tm-duo">
+          <div class="t2-row t2-headrow">
+            <div class="t2-cell t2-n"><span class="t2-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3></div>
+            <div class="t2-mid"><span class="t2-amp" aria-hidden="true">&amp;</span></div>
+            <div class="t2-cell t2-a"><span class="t2-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3></div>
+          </div>
+          <div class="t2-row">
+            <div class="t2-cell t2-n"><p class="t2-power">Pretvara tvoje nalaze u <strong class="hl">plan za ručak</strong>.</p></div>
+            <div class="t2-mid"><span class="t2-lbl">Supermoć</span></div>
+            <div class="t2-cell t2-a"><p class="t2-power">Pretvara brojke sa sata u <strong class="hl">jače noge</strong>.</p></div>
+          </div>
+          <div class="t2-row">
+            <div class="t2-cell t2-n"><ul class="tm-stats"><li><span>Ishrana i nalazi</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Hormoni</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Salata bez preliva</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
+            <div class="t2-mid"><span class="t2-lbl">Statistika</span></div>
+            <div class="t2-cell t2-a"><ul class="tm-stats"><li><span>Programiranje snage</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Kilometri u nogama</span><b class="tabular">100</b><i><em style="--v:100%"></em></i></li><li><span>Strpljenje za „od ponedeljka“</span><b class="tabular">0</b><i><em style="--v:4%"></em></i></li></ul></div>
+          </div>
+          <div class="t2-row">
+            <div class="t2-cell t2-n"><ul class="t2-list"><li>Ishranu po tvom ritmu</li><li>Suplemente po nalazu</li><li>Plan za ciklus, IR, Hašimoto i kandidu</li></ul></div>
+            <div class="t2-mid"><span class="t2-lbl">Kod nje dobijaš</span></div>
+            <div class="t2-cell t2-a"><ul class="t2-list"><li>Snagu sa progresijom</li><li>Kondiciju koja traje</li><li>San, puls i sat u jasnim odlukama</li></ul></div>
+          </div>
+          <div class="t2-row">
+            <div class="t2-cell t2-n"><ul class="tm-creds"><li>Nutricionista</li><li>Personalni i online trener</li><li>Polumaratonka</li></ul></div>
+            <div class="t2-mid"><span class="t2-lbl">Iza toga stoji</span></div>
+            <div class="t2-cell t2-a"><ul class="tm-creds"><li>Bivša odbojkašica</li><li>Personalni i online trener</li><li>Od polumaratona do ultre</li></ul></div>
+          </div>
+          <div class="t2-row">
+            <div class="t2-cell t2-n"><p class="t2-quote">„Život je realno prekratak za salatu bez preliva.“</p></div>
+            <div class="t2-mid"><span class="t2-lbl">Moto</span></div>
+            <div class="t2-cell t2-a"><p class="t2-quote">„Hajde da budemo jače i brže.“</p></div>
+          </div>
         </div>
         <div class="about-promise2 rv">
           <p class="ap-big">Ako nas slušaš, napredak je siguran. <em>To ti obećavamo.</em></p>
           <p class="ap-small">Ako nas ne slušaš, i dalje smo tu. Samo malo glasnije.</p>
         </div>
 
-        <div class="sit rv" id="angle-studio">
+        <div class="sit sit2 rv" id="angle-studio">
           <div class="sit-head">
             <span class="kicker">Jedna situacija, dva ugla</span>
             <h2>Kako radimo <em>udvoje.</em></h2>
           </div>
-          <div class="angle-tabs sit-tabs" role="tablist" aria-label="Izaberi situaciju">
-            <button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Bol u kolenu</button>
-            <button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Poslovni put</button>
-            <button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Perimenopauza i san</button>
-            <button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3">Sat i nalazi</button>
-            <button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="4">Zgib + polumaraton</button>
-          </div>
-          <div class="sit-board" id="angle-board" aria-live="polite">
-            <div class="sit-cell">
-              <span class="sit-who"><b>Natalija</b>Ishrana i oporavak</span>
-              <p id="angle-natalija">Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.</p>
-            </div>
-            <span class="sit-plus" aria-hidden="true">+</span>
-            <div class="sit-cell">
-              <span class="sit-who"><b>Anđela</b>Snaga i podaci</span>
-              <p id="angle-andjela">Smanjujemo volumen brzih deonica, dodajemo volumen za kvadriceps, kukove i listove, povećavamo mobilnost i podešavamo obim trčanja.</p>
-            </div>
-            <span class="sit-plus" aria-hidden="true">=</span>
-            <div class="sit-cell sit-result">
-              <span class="sit-who"><b>Ti</b>Šta dobijaš</span>
-              <p id="angle-result">Osiguravamo da koleno prestane da bude tema svakog okupljanja.</p>
+          <div class="sit2-grid">
+            <div class="angle-tabs sit2-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0"><b class="tabular">01</b>Bol u kolenu</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1"><b class="tabular">02</b>Poslovni put</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2"><b class="tabular">03</b>Perimenopauza i san</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3"><b class="tabular">04</b>Sat i nalazi</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="4"><b class="tabular">05</b>Zgib + polumaraton</button></div>
+            <div class="sit2-case" id="angle-board" aria-live="polite">
+              <div class="sit2-row sit2-prob"><span class="sit2-lbl">Situacija</span><p id="angle-problem">Koleno se javlja posle svakog trčanja.</p></div>
+              <div class="sit2-row"><span class="sit2-lbl">Natalija<small>ishrana i oporavak</small></span><p id="angle-natalija">Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.</p></div>
+              <div class="sit2-row"><span class="sit2-lbl">Anđela<small>snaga i podaci</small></span><p id="angle-andjela">Smanjujemo volumen brzih deonica, dodajemo volumen za kvadriceps, kukove i listove, povećavamo mobilnost i podešavamo obim trčanja.</p></div>
+              <div class="sit2-row sit2-res"><span class="sit2-lbl">Ti dobijaš</span><p id="angle-result">Osiguravamo da koleno prestane da bude tema svakog okupljanja.</p></div>
             </div>
           </div>
         </div>
@@ -10826,6 +10971,7 @@ setProcessStep(i);
 ------------------------------------------------------------------------ */
 var SCENARIOS = [
 {
+problem: "Koleno se javlja posle svakog trčanja.",
 natalija:
 "Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
 andjela:
@@ -10834,6 +10980,7 @@ result:
 "Osiguravamo da koleno prestane da bude tema svakog okupljanja.",
 },
 {
+problem: "Pet dana hotela, aerodroma i poslovnih večera.",
 natalija:
 "Pre puta prolazimo izbore za restoran i aerodrom. I ne, ne naručuješ samo salatu.",
 andjela:
@@ -10842,6 +10989,7 @@ result:
 "Vraćaš se sa puta u formi, a ne na početku.",
 },
 {
+problem: "Budiš se u tri ujutru, a umor ne prolazi.",
 natalija:
 "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima. Marketinški trikovi ne prolaze.",
 andjela:
@@ -10850,6 +10998,7 @@ result:
 "Spavaš mirnije i budiš se bistrije glave.",
 },
 {
+problem: "Sat skuplja podatke, nalazi stoje u fioci.",
 natalija:
 "Spajam nalaze sa dnevnikom ishrane, pa odmah vidimo odakle dolazi umor i podešavamo plan.",
 andjela:
@@ -10858,6 +11007,7 @@ result:
 "Brojke koje već skupljaš napokon rade za tebe.",
 },
 {
+problem: "Hoćeš prvi zgib i polumaraton u istoj sezoni.",
 natalija:
 "Planiramo gorivo za duge treninge i dan trke unapred. Dan trke nije dan za novi gel od drugarice.",
 andjela:
@@ -10909,6 +11059,8 @@ setTimeout(function () {
 if (angleNat) angleNat.textContent = data.natalija;
 if (angleAnd) angleAnd.textContent = data.andjela;
 if (angleRes) angleRes.textContent = data.result;
+var angleProb = document.getElementById("angle-problem");
+if (angleProb && data.problem) angleProb.textContent = data.problem;
 angleBoard.classList.remove("swapping");
 }, 170);
 });
@@ -12110,20 +12262,19 @@ function update() {
 ticking = false;
 var sp = span();
 var p = sp > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / sp)) : 1;
-var dist = Math.max(0, rail.scrollWidth - view.clientWidth);
-rail.style.transform = "translate3d(" + (-p * dist).toFixed(1) + "px,0,0)";
+var n = cards.length;
 steps.forEach(function (el, k) {
-var f = Math.min(1, Math.max(0, p * 4.4 - k));
+var f = Math.min(1, Math.max(0, p * n - k));
 el.style.setProperty("--f", f.toFixed(3));
 });
-setIdx(Math.min(cards.length - 1, Math.floor(p * 4.4 * 0.999)));
+setIdx(Math.min(n - 1, Math.floor(p * n * 0.999)));
 }
 function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 window.addEventListener("scroll", req, { passive: true });
 window.addEventListener("resize", req);
 steps.forEach(function (el, k) {
 el.addEventListener("click", function () {
-var y = track.getBoundingClientRect().top + window.scrollY + span() * ((k + 0.5) / 4.4);
+var y = track.getBoundingClientRect().top + window.scrollY + span() * ((k + 0.5) / cards.length);
 if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
 });
 });
@@ -12392,6 +12543,44 @@ setTimeout(function () { if (!touched) b.setAttribute("aria-pressed", "true"); }
 });
 }, { threshold: 0.55 });
 io.observe(box);
+})();
+/* Sistem 180: luk se puni 45° -> 180° kako koja karta stigne */
+(function () {
+var cards = document.querySelectorAll("#gs-stack .gs-card");
+if (!cards.length) return;
+if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(cards, function (c) { c.classList.add("arc-on"); }); return; }
+var io = new IntersectionObserver(function (en) {
+en.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("arc-on"); });
+}, { threshold: 0.6 });
+Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
+})();
+/* Podvučeni delovi: linija se iscrta kad tekst uđe u ekran */
+(function () {
+var els = document.querySelectorAll("#vrh .hl");
+if (!els.length) return;
+if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add("hl-on"); }); return; }
+var io = new IntersectionObserver(function (en) {
+en.forEach(function (e) {
+if (!e.isIntersecting) return;
+var el = e.target;
+setTimeout(function () { el.classList.add("hl-on"); }, 250);
+io.unobserve(el);
+});
+}, { threshold: 0.6, rootMargin: "0px 0px -10% 0px" });
+Array.prototype.forEach.call(els, function (e) { io.observe(e); });
+})();
+/* Ostale strane: svaka sekcija uplovi kad dođe na red */
+(function () {
+var secs = document.querySelectorAll(".site-page:not(.home-flow) > section");
+if (!secs.length || !("IntersectionObserver" in window)) return;
+var io = new IntersectionObserver(function (en) {
+en.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("sx-in"); });
+}, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+Array.prototype.forEach.call(secs, function (s) {
+if (s.querySelector(".cinema-scroll-track, .scrolly-track")) return;
+s.classList.add("sx");
+io.observe(s);
+});
 })();
 </script>
 <!-- NA_INLINE_JS_END -->
