@@ -349,7 +349,7 @@ document.documentElement.classList.add("js");
         var nx = (e.clientX - r.left) / r.width - 0.5;
         var ny = (e.clientY - r.top) / r.height - 0.5;
         heroTurnTilt.style.transform =
-          "rotateX(" + (-ny * 4.5).toFixed(2) + "deg) rotateY(" + (nx * 5.5).toFixed(2) + "deg)";
+          "rotateX(" + (-ny * 1.2).toFixed(2) + "deg) rotateY(" + (nx * 1.6).toFixed(2) + "deg)";
       });
       heroTurnTilt.addEventListener("pointerleave", function () {
         heroTurnTilt.style.transform = "";
@@ -2072,12 +2072,136 @@ document.documentElement.classList.add("js");
     centerFirst();
     var zoom = document.getElementById("appx-zoom");
     var zi = 0;
+    var zLive = null, zScreens = [], zNav = [];
+    function zSet(k) {
+      zScreens.forEach(function (sc, j) { sc.classList.toggle("active", j === k); sc.scrollTop = 0; });
+      var navK = [0, 1, 1, 2, 3][k];
+      zNav.forEach(function (n, j) { n.classList.toggle("on", j === navK); });
+      if (k === 0) zRings();
+    }
+    function zRings() {
+      if (!zLive) return;
+      Array.prototype.forEach.call(zLive.querySelectorAll("[data-ring-pct]"), function (c) {
+        var r = parseFloat(c.getAttribute("r")) || 40, cc = 2 * Math.PI * r;
+        var pct = parseFloat(c.getAttribute("data-ring-pct")) || 0;
+        c.style.transition = "none";
+        c.style.strokeDasharray = String(cc);
+        c.style.strokeDashoffset = String(cc);
+        c.getBoundingClientRect();
+        c.style.transition = "";
+        c.style.strokeDashoffset = String(cc * (1 - pct));
+      });
+    }
+    function zCopy(k) {
+      var it = items[k];
+      document.getElementById("appx-zoom-n").textContent = "0" + (k + 1) + " / 0" + items.length;
+      document.getElementById("appx-zoom-t").textContent = it.getAttribute("data-t");
+      document.getElementById("appx-zoom-p").textContent = it.getAttribute("data-p");
+      document.getElementById("appx-zoom-d").textContent = it.getAttribute("data-d");
+    }
+    function zGo(k) {
+      zi = k;
+      zSet(k);
+      zCopy(k);
+    }
+    function zFit() {
+      if (!zLive) return;
+      var h = window.innerWidth <= 700 ? Math.min(window.innerHeight * 0.5, 440) : Math.min(window.innerHeight * 0.72, 620);
+      var sc = h / 652;
+      zLive.parentNode.style.setProperty("--zs", sc.toFixed(3));
+    }
+    function zBuild() {
+      var fig = zoom && zoom.querySelector(".appx-zoom-phone");
+      var rigScr = document.querySelector("#phone-rig .iphone-screen");
+      var weekBody = document.querySelector("#week-iphone .app-body");
+      var weekNav = document.querySelector("#week-iphone .app-bottom-nav");
+      if (!fig || !rigScr || !weekBody || !weekNav) return;
+      var phone = document.createElement("div");
+      phone.className = "iphone zp-live";
+      var scr = document.createElement("div");
+      scr.className = "iphone-screen";
+      phone.appendChild(scr);
+      scr.appendChild(rigScr.querySelector(".ios-bar").cloneNode(true));
+      var d = document.createElement("div");
+      d.className = "screen-view zp-danas";
+      d.appendChild(weekBody.cloneNode(true));
+      scr.appendChild(d);
+      Array.prototype.forEach.call(rigScr.querySelectorAll(".screen-view"), function (v) {
+        scr.appendChild(v.cloneNode(true));
+      });
+      var nav = weekNav.cloneNode(true);
+      nav.removeAttribute("aria-hidden");
+      scr.appendChild(nav);
+      Array.prototype.forEach.call(phone.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+      Array.prototype.forEach.call(phone.querySelectorAll("[style*='stroke-dash']"), function (n) { n.style.strokeDasharray = ""; n.style.strokeDashoffset = ""; });
+      zScreens = Array.prototype.slice.call(scr.querySelectorAll(".screen-view"));
+      zScreens.forEach(function (v) { v.classList.remove("active"); v.removeAttribute("data-screen"); });
+      zNav = Array.prototype.slice.call(nav.querySelectorAll(".app-nav-it"));
+      zNav.forEach(function (n) { n.setAttribute("role", "button"); n.tabIndex = 0; });
+      var img = fig.querySelector("img");
+      if (img) img.hidden = true;
+      var box = document.createElement("div");
+      box.className = "zp-box";
+      box.appendChild(phone);
+      fig.appendChild(box);
+      zLive = phone;
+      zFit();
+      window.addEventListener("resize", zFit, { passive: true });
+      phone.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var t = e.target;
+        var n = t.closest(".app-nav-it");
+        if (n) {
+          var j = zNav.indexOf(n);
+          var target = [0, zi === 1 ? 2 : 1, 3, 4][j];
+          zGo(target);
+          return;
+        }
+        var day = t.closest(".app-day");
+        if (day) {
+          var days = Array.prototype.slice.call(phone.querySelectorAll(".app-day"));
+          days.forEach(function (x) { x.classList.toggle("today", x === day); });
+          var f = parseInt(day.getAttribute("data-day-focus") || "0", 10);
+          Array.prototype.forEach.call(phone.querySelectorAll(".today-item"), function (x, j) { x.classList.toggle("active-card", j === f); });
+          return;
+        }
+        var ti = t.closest(".today-item");
+        if (ti) {
+          var tis = Array.prototype.slice.call(phone.querySelectorAll(".today-item"));
+          zGo([1, 2, 3][tis.indexOf(ti)] || 1);
+          return;
+        }
+        var chk = t.closest(".wl-chk");
+        if (chk) {
+          var on = !chk.classList.contains("on");
+          chk.classList.toggle("on", on);
+          chk.setAttribute("aria-pressed", on ? "true" : "false");
+          var row = chk.closest(".wl-row");
+          if (row) row.classList.toggle("done", on);
+          return;
+        }
+        var meal = t.closest(".meal-row, .pr-row, .macro-box, .run-stat, .rings-legend li");
+        if (meal) meal.classList.toggle("zp-sel");
+      });
+      phone.addEventListener("pointerdown", function (e) {
+        var r = phone.getBoundingClientRect(), s = r.width / 320;
+        var dot = document.createElement("span");
+        dot.className = "appx-tap";
+        dot.style.left = ((e.clientX - r.left) / s) + "px";
+        dot.style.top = ((e.clientY - r.top) / s) + "px";
+        phone.appendChild(dot);
+        setTimeout(function () { if (dot.parentNode) dot.parentNode.removeChild(dot); }, 700);
+      });
+    }
     function showZoom(k) {
       if (!zoom) return;
       zi = (k + items.length) % items.length;
       var it = items[zi];
-      document.getElementById("appx-zoom-img").src = it.querySelector("img").getAttribute("src");
-      document.getElementById("appx-zoom-img").alt = it.querySelector("img").alt;
+      if (zLive) zSet(zi);
+      else {
+        document.getElementById("appx-zoom-img").src = it.querySelector("img").getAttribute("src");
+        document.getElementById("appx-zoom-img").alt = it.querySelector("img").alt;
+      }
       document.getElementById("appx-zoom-n").textContent = "0" + (zi + 1) + " / 0" + items.length;
       document.getElementById("appx-zoom-t").textContent = it.getAttribute("data-t");
       document.getElementById("appx-zoom-p").textContent = it.getAttribute("data-p");
@@ -2115,26 +2239,9 @@ document.documentElement.classList.add("js");
         else if (e.key === "ArrowRight") showZoom(zi + 1);
         else if (e.key === "ArrowLeft") showZoom(zi - 1);
       });
-      /* Tap po telefonu: meni dole menja ekran kao u aplikaciji, tap po sadržaju vodi na sledeći ekran */
-      var zPhone = zoom.querySelector(".appx-zoom-phone");
-      if (zPhone) {
-        zPhone.addEventListener("click", function (e) {
-          var r = zPhone.getBoundingClientRect();
-          var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-          var dot = document.createElement("span");
-          dot.className = "appx-tap";
-          dot.style.left = (e.clientX - r.left) + "px";
-          dot.style.top = (e.clientY - r.top) + "px";
-          zPhone.appendChild(dot);
-          setTimeout(function () { if (dot.parentNode) dot.parentNode.removeChild(dot); }, 700);
-          var target;
-          if (fy > 0.88) target = [0, 1, 3, 4][Math.min(3, Math.max(0, Math.floor(fx * 4)))];
-          else target = zi + 1;
-          setTimeout(function () { showZoom(target); }, 160);
-        });
-      }
+      zBuild();
       var sx = null;
-      zoom.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      zoom.addEventListener("touchstart", function (e) { sx = (e.target.closest && e.target.closest(".zp-live")) ? null : e.touches[0].clientX; }, { passive: true });
       zoom.addEventListener("touchend", function (e) {
         if (sx === null) return;
         var dx = e.changedTouches[0].clientX - sx;

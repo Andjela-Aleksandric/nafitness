@@ -10826,3 +10826,43 @@ html body .seg-list li strong { white-space: nowrap; }
   .s8 .s8-arc-fill, .s8 .s8-sig path { stroke-dashoffset: 0; }
   .js .s8 .s8-eq > * { opacity: 1; transform: none; }
 }
+
+/* R11: calmer home card hover, tighter home section rhythm */
+.ht-tiles li { transition: border-color 260ms var(--ease), background-color 260ms var(--ease); }
+.ht-tiles li:hover, .ht-tiles-zero li:hover { transform: none; }
+.hero-turn-tilt { transition: transform 700ms cubic-bezier(.22,.61,.36,1); }
+#vrh [data-page="home"] > section:not(.hero):not(#koraci):not(.cinema-stage) { padding-top: 64px; padding-bottom: 64px; }
+#vrh [data-page="home"] > section.sec-c { padding-bottom: 0; }
+#vrh [data-page="home"] > section.cinema-stage { padding-bottom: 0; }
+#vrh [data-page="home"] > #za-tebe { padding-top: 40px; }
+#vrh [data-page="home"] > section.hero { padding-bottom: 48px; }
+@media (max-width: 700px) {
+  #vrh [data-page="home"] > section:not(.hero):not(#koraci):not(.cinema-stage) { padding-top: 36px; padding-bottom: 36px; }
+  #vrh [data-page="home"] > section.sec-c { padding-bottom: 0; }
+  #vrh [data-page="home"] > section.hero { padding-bottom: 28px; } #vrh [data-page="home"] > section.cinema-stage { padding-bottom: 0; }
+}
+#vrh .story-panel h2 em.hl { font-style: normal; }
+#vrh .story-panel:not(.active) .hl { --hl-w: 0% !important; transition-duration: 200ms; }
+#vrh .story-panel.active .hl { transition-delay: 350ms; }
+/* R11: živi telefon u zumu, klikovi rade kao u aplikaciji */
+.appx-zoom-phone .zp-box { width: calc(320px * var(--zs, 0.9)); height: calc(652px * var(--zs, 0.9)); position: relative; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5)); }
+.appx-zoom-phone .zp-live {
+  position: absolute; left: 0; top: 0; transform: scale(var(--zs, 0.9)); transform-origin: 0 0; will-change: auto; cursor: default;
+  --bg: #170910; --surface: #1f0c16; --subtle: #29121d; --hover: #331a26;
+  --ink: #f8f1ec; --ink-2: #ebe0d9; --muted: #c6b4bb; --faint: #9a8791;
+  --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.28);
+  --accent: #edded4; --accent-soft: rgba(237,222,212,.14);
+}
+.zp-live .screen-view { transition: opacity 220ms ease, transform 220ms ease; transform: none; visibility: visible; }
+.zp-live .screen-view:not(.active) { visibility: hidden; }
+.zp-live .zp-danas { padding: 0; }
+.zp-live .zp-danas .app-body { padding: 6px 14px 12px; display: flex; flex-direction: column; gap: 9px; }
+.zp-live .wk-b { display: none; }
+.zp-live :is(.app-nav-it, .app-day, .today-item, .wl-chk, .meal-row, .pr-row, .macro-box, .run-stat, .rings-legend li) { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 180ms ease, box-shadow 180ms ease, transform 120ms ease; }
+.zp-live :is(.app-nav-it, .app-day, .today-item, .meal-row, .pr-row, .macro-box, .run-stat):active { transform: scale(0.97); }
+.zp-live .app-nav-it:hover span, .zp-live .app-nav-it:hover svg { color: #fff; }
+.zp-live .zp-sel { box-shadow: inset 0 0 0 1.5px rgba(214, 165, 133, 0.75); border-radius: 10px; background-color: rgba(214, 165, 133, 0.08); }
+.zp-live .today-item.active-card { box-shadow: 0 0 0 1.5px #edded4; }
+.zp-live .appx-tap { z-index: 30; }
+.appx-zoom-phone .zp-box ~ img, .appx-zoom-phone img[hidden] { display: none; }
+.appx-zoom.swap .appx-zoom-phone .zp-box { animation: zoomSwap 480ms var(--ease) both; }
