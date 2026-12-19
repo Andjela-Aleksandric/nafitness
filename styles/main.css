@@ -11453,3 +11453,36 @@ html body .seg-list li strong { white-space: nowrap; }
 .appx.appx-scrub.is-open .appx-item:hover img { animation-play-state: paused; filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 26px rgba(214, 165, 133, 0.35)); }
 .appx.appx-scrub .appx-item:nth-child(3) img { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 34px rgba(214, 165, 133, 0.28)); }
 @keyframes appxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* R25: O nama, profil kartice (manje teksta, jasno na prvi pogled) */
+.pf2-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: clamp(16px, 2.4vw, 28px); margin-top: clamp(26px, 4vw, 44px); }
+.pf2 { grid-row: span 3; display: grid; grid-template-rows: subgrid; overflow: hidden; border-radius: 28px; background: #fff; border: 1px solid rgba(92, 26, 51, 0.08); box-shadow: 0 40px 80px -56px rgba(63, 15, 35, 0.55); transition: transform 450ms var(--ease), box-shadow 450ms var(--ease); }
+.pf2:hover { transform: translateY(-4px); box-shadow: 0 50px 90px -56px rgba(63, 15, 35, 0.7); }
+.pf2-top { position: relative; padding: clamp(26px, 3.4vw, 40px) clamp(22px, 3vw, 36px) clamp(24px, 3vw, 32px); color: #fff; background: radial-gradient(70% 90% at 100% 0%, rgba(214, 165, 133, 0.28), transparent 60%), linear-gradient(155deg, #3a1226, #170910); }
+.pf2-a .pf2-top { background: radial-gradient(70% 90% at 0% 0%, rgba(214, 165, 133, 0.32), transparent 60%), linear-gradient(205deg, #5c1a33, #1f0c16); }
+.pf2-role { display: block; font: 700 0.7rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+#vrh .pf2 h3 { margin: 12px 0 10px; font: 500 clamp(2.8rem, 5vw, 4.2rem)/0.95 var(--display); letter-spacing: -0.02em; color: #fff; }
+#vrh .pf2-one { margin: 0; font: 500 clamp(1.1rem, 1.6vw, 1.3rem)/1.35 var(--display); color: rgba(255, 244, 236, 0.9) !important; max-width: 30ch; }
+#vrh .pf2-one .hl { color: #fff; background: linear-gradient(transparent 80%, rgba(214, 165, 133, 0.8) 80%); }
+.pf2-tags { list-style: none; margin: 0; padding: 20px clamp(22px, 3vw, 36px) 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+.pf2-tags li { padding: 7px 12px; border-radius: 999px; background: #f5eee7; color: #3a1a28; font: 600 0.82rem/1.2 var(--body); }
+.pf2-yn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px clamp(22px, 3vw, 36px) clamp(22px, 3vw, 30px); }
+.pf2-yn > div { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; }
+.pf2-y { background: rgba(63, 154, 104, 0.1); }
+.pf2-x { background: rgba(196, 89, 106, 0.1); }
+.pf2-yn b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font: 700 0.74rem/1 var(--body); letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.pf2-y b { background: #3f9a68; }
+.pf2-x b { background: #c4596a; }
+.pf2-yn span { font: 600 0.92rem/1.3 var(--body); color: #2a1520; }
+.pf2-x span { text-decoration: line-through; text-decoration-color: rgba(196, 89, 106, 0.6); text-decoration-thickness: 1.5px; }
+@media (max-width: 760px) {
+  .pf2-duo { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 18px; }
+  .pf2 { grid-row: auto; display: block; }
+  .pf2-yn { grid-template-columns: 1fr; }
+}
+/* R25: potezi kraći i kompaktniji */
+#vrh .pz-prob p { font-size: clamp(1.6rem, 3vw, 2.4rem) !important; }
+#vrh .pz-card p { font: 500 clamp(1.05rem, 1.5vw, 1.2rem)/1.35 var(--display) !important; color: #1f0d16 !important; }
+#vrh .pz .s4-res p { font-size: clamp(1.15rem, 2vw, 1.4rem) !important; }
+#vrh .pf2 .pf2-top h3 { color: #fff !important; }
+#vrh .pf2-one .hl { background: linear-gradient(transparent 84%, rgba(214, 165, 133, 0.9) 84%) !important; color: #fff !important; padding: 0; }
