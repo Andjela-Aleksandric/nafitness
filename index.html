@@ -10274,6 +10274,25 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
 #vrh .pf3 .pf2-tags li::before, #vrh .pf3 .pf2-tags li + li::before { content: "" !important; flex: none; width: 6px; height: 6px; margin: 0.45em 0 0 !important; border-radius: 50%; background: var(--gold); }
 @media (max-width: 760px) { #vrh .pf3 .pf2-tags { gap: 8px 14px; } #vrh .pf3 .pf2-tags li { font-size: 0.85rem !important; } }
 @media (max-width: 480px) { #vrh .pf3 .pf2-tags { grid-template-columns: 1fr; gap: 8px; } }
+#vrh .pzx .pz { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-areas: "prob prob" "n a" "res res" !important; column-gap: 28px; row-gap: 0; padding: 0 clamp(18px, 3vw, 32px) clamp(18px, 3vw, 28px); max-width: 820px; }
+#vrh .pzx .pz-prob { margin: 0 calc(-1 * clamp(18px, 3vw, 32px)) 22px; }
+#vrh .pzx .pz-card { display: block !important; position: relative; padding: 18px 20px !important; border: 0 !important; border-radius: 16px; background: #f8f3ee; transition: transform 260ms cubic-bezier(.2,.8,.2,1), background-color 260ms ease; }
+#vrh .pzx .pz-card .pz-who { display: block; margin: 0 0 8px !important; font-size: 0.66rem; letter-spacing: 0.16em; color: #5c1a33 !important; }
+#vrh .pzx .pz-card p { font-size: 1.04rem !important; line-height: 1.42; }
+#vrh .pzx .pz-n::after { content: "+"; display: grid !important; place-items: center; position: absolute; right: -24px; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: none; color: var(--gold); font: 500 1.4rem/1 var(--display); left: auto; bottom: auto; transform: none; }
+@media (hover: hover) and (pointer: fine) { #vrh .pzx .pz-card:hover { transform: translateY(-3px); background: #f4ece4; } }
+#vrh .pzx .s4-res { display: flex !important; flex-direction: column; align-items: center; gap: 6px; margin-top: 18px !important; padding: 18px 20px 20px !important; border: 0 !important; border-radius: 16px; background: #5c1a33 !important; text-align: center !important; }
+#vrh .pzx .s4-res > div { display: block; }
+#vrh .pzx .s4-res .s3-tag { display: block; margin: 0 0 6px !important; color: var(--gold) !important; }
+#vrh .pzx .s4-res p { color: #fff !important; font-size: clamp(1.2rem, 2vw, 1.45rem) !important; }
+#vrh .pzx .s4-res::before { content: "="; display: grid; place-items: center; position: absolute; left: 50%; top: -14px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: #fff; color: var(--gold); border: 1px solid rgba(214, 165, 133, 0.6); font: 500 1.1rem/1 var(--display); }
+#vrh .pzx .s4-res { position: relative; }
+@media (max-width: 640px) {
+#vrh .pzx .pz { grid-template-columns: 1fr !important; grid-template-areas: "prob" "n" "a" "res" !important; row-gap: 22px; }
+#vrh .pzx .pz-prob { margin-bottom: 0; }
+#vrh .pzx .pz-n::after { right: 50%; top: auto; bottom: -22px; margin: 0 -10px 0 0; }
+#vrh .pzx .s4-res { margin-top: 0 !important; }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -10991,7 +11010,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
     <section class="sec sec-c light-sec tone-light sec-sheet pregled-cta" id="pocnimo" data-tone="ivory" data-rail="Počnimo" aria-label="Zakaži uvodni poziv">
       <div class="wrap pregled-cta-inner rv">
         <h2>Šta čekaš? <em>Što pre, to bolje.</em></h2>
-        <p class="lead">Cilj bez plana je samo želja. <strong class="hl">Prvi korak je poziv od 30 minuta.</strong></p>
+        <p class="lead">Cilj bez plana je samo želja. <strong class="hl">Prvi korak je besplatan poziv od 30 minuta.</strong></p>
         <a class="btn btn-dark btn-lg" href="#prijava" data-apply>Ajde da se upoznamo <span class="arr" aria-hidden="true">→</span></a>
         <div class="cta-more">
           <a class="cta-more-link" href="#o-nama" data-route="o-nama"><span>Ko smo mi</span><b aria-hidden="true">→</b></a>
@@ -11240,8 +11259,8 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
             <div class="angle-tabs pz-sw" role="tablist" aria-label="Izaberi situaciju"><span class="pz-thumb" aria-hidden="true"></span><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Na kraju liste</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Od ponedeljka</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Vaga stoji</button></div>
             <div class="s4 pz" id="angle-board" aria-live="polite">
             <div class="pz-prob"><span class="pz-who">Ti kažeš</span><p id="angle-problem">„Deca, posao, kuća. Ja sam uvek na kraju liste.“</p></div>
-            <div class="pz-card pz-n"><span class="pz-who">Natalija</span><p id="angle-natalija">Obroci koji se spremaju brže nego što deca kažu „gladan sam“.</p></div>
-            <div class="pz-card pz-a"><span class="pz-who">Anđela</span><p id="angle-andjela">Treninzi koji staju između dva roditeljska.</p></div>
+            <div class="pz-card pz-n"><span class="pz-who">Natalija · ishrana</span><p id="angle-natalija">Obroci koji se spremaju brže nego što deca kažu „gladan sam“.</p></div>
+            <div class="pz-card pz-a"><span class="pz-who">Anđela · trening</span><p id="angle-andjela">Treninzi koji staju između dva roditeljska.</p></div>
             <div class="s4-res"><div><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Vraćaš se na vrh liste.</p></div></div>
             </div>
           </div>
@@ -11357,7 +11376,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
 
           <div class="final-card rv" style="--rv-d:90ms">
             <div class="final-card-head">
-              <span class="kicker">Uvodni poziv · 30 min</span>
+              <span class="kicker">Uvodni poziv · 30 min · besplatno</span>
               <h3>Zakaži razgovor sa nama</h3>
               <p>Ostavi ime i email, biramo termin. Nismo call centar, obećavamo.</p>
             </div>

@@ -11858,3 +11858,24 @@ html body .seg-list li strong { white-space: nowrap; }
 #vrh .pf3 .pf2-tags li::before, #vrh .pf3 .pf2-tags li + li::before { content: "" !important; flex: none; width: 6px; height: 6px; margin: 0.45em 0 0 !important; border-radius: 50%; background: var(--gold); }
 @media (max-width: 760px) { #vrh .pf3 .pf2-tags { gap: 8px 14px; } #vrh .pf3 .pf2-tags li { font-size: 0.85rem !important; } }
 @media (max-width: 480px) { #vrh .pf3 .pf2-tags { grid-template-columns: 1fr; gap: 8px; } }
+
+/* R39: situacije pregledno: citat, Natalija + Anđela, = rezultat */
+#vrh .pzx .pz { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-areas: "prob prob" "n a" "res res" !important; column-gap: 28px; row-gap: 0; padding: 0 clamp(18px, 3vw, 32px) clamp(18px, 3vw, 28px); max-width: 820px; }
+#vrh .pzx .pz-prob { margin: 0 calc(-1 * clamp(18px, 3vw, 32px)) 22px; }
+#vrh .pzx .pz-card { display: block !important; position: relative; padding: 18px 20px !important; border: 0 !important; border-radius: 16px; background: #f8f3ee; transition: transform 260ms cubic-bezier(.2,.8,.2,1), background-color 260ms ease; }
+#vrh .pzx .pz-card .pz-who { display: block; margin: 0 0 8px !important; font-size: 0.66rem; letter-spacing: 0.16em; color: #5c1a33 !important; }
+#vrh .pzx .pz-card p { font-size: 1.04rem !important; line-height: 1.42; }
+#vrh .pzx .pz-n::after { content: "+"; display: grid !important; place-items: center; position: absolute; right: -24px; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: none; color: var(--gold); font: 500 1.4rem/1 var(--display); left: auto; bottom: auto; transform: none; }
+@media (hover: hover) and (pointer: fine) { #vrh .pzx .pz-card:hover { transform: translateY(-3px); background: #f4ece4; } }
+#vrh .pzx .s4-res { display: flex !important; flex-direction: column; align-items: center; gap: 6px; margin-top: 18px !important; padding: 18px 20px 20px !important; border: 0 !important; border-radius: 16px; background: #5c1a33 !important; text-align: center !important; }
+#vrh .pzx .s4-res > div { display: block; }
+#vrh .pzx .s4-res .s3-tag { display: block; margin: 0 0 6px !important; color: var(--gold) !important; }
+#vrh .pzx .s4-res p { color: #fff !important; font-size: clamp(1.2rem, 2vw, 1.45rem) !important; }
+#vrh .pzx .s4-res::before { content: "="; display: grid; place-items: center; position: absolute; left: 50%; top: -14px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: #fff; color: var(--gold); border: 1px solid rgba(214, 165, 133, 0.6); font: 500 1.1rem/1 var(--display); }
+#vrh .pzx .s4-res { position: relative; }
+@media (max-width: 640px) {
+  #vrh .pzx .pz { grid-template-columns: 1fr !important; grid-template-areas: "prob" "n" "a" "res" !important; row-gap: 22px; }
+  #vrh .pzx .pz-prob { margin-bottom: 0; }
+  #vrh .pzx .pz-n::after { right: 50%; top: auto; bottom: -22px; margin: 0 -10px 0 0; }
+  #vrh .pzx .s4-res { margin-top: 0 !important; }
+}
