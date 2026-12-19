@@ -2524,3 +2524,41 @@ document.documentElement.classList.add("js");
     });
   });
 })();
+
+/* O nama: okretanje kartica + poravnanje redova između dve kartice */
+(function () {
+  var duo = document.querySelector(".p3-duo");
+  if (!duo) return;
+  var cards = duo.querySelectorAll(".p3");
+  Array.prototype.forEach.call(cards, function (card) {
+    var front = card.querySelector(".p3-front"), back = card.querySelector(".p3-back");
+    Array.prototype.forEach.call(card.querySelectorAll(".p3-flip"), function (b) {
+      b.addEventListener("click", function () {
+        var on = !card.classList.contains("flipped");
+        card.classList.toggle("flipped", on);
+        front.setAttribute("aria-hidden", on ? "true" : "false");
+        back.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+    });
+  });
+  var sel = [".p3-front .p3-head", ".p3-front .p3-sec:nth-of-type(1)", ".p3-back .p3-head", ".p3-back .p3-bio", ".p3-back .p3-redsec"];
+  function align() {
+    sel.forEach(function (q) {
+      var els = duo.querySelectorAll(q);
+      Array.prototype.forEach.call(els, function (e) { e.style.minHeight = ""; });
+      if (window.innerWidth <= 760 || els.length < 2) return;
+      var h = 0;
+      Array.prototype.forEach.call(els, function (e) { h = Math.max(h, e.offsetHeight); });
+      Array.prototype.forEach.call(els, function (e) { e.style.minHeight = h + "px"; });
+    });
+  }
+  align();
+  window.addEventListener("load", align);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) align(); }).observe(duo);
+  window.addEventListener("resize", function () { clearTimeout(align.t); align.t = setTimeout(align, 150); });
+  var who = document.getElementById("who");
+  if (who) who.addEventListener("click", function (e) {
+    if (!e.target.closest(".who-c")) return;
+    Array.prototype.forEach.call(cards, function (c) { if (c.classList.contains("flipped")) c.querySelector(".p3-front .p3-flip").click(); });
+  });
+})();
