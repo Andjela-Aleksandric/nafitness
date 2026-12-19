@@ -629,9 +629,9 @@ document.documentElement.classList.add("js");
      5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
      ------------------------------------------------------------------------ */
   var SCENARIOS = [
-    { problem: "Kafa mi je doručak, ručak i večera.", natalija: "Kafa ostaje u timu, ali više nije direktor ishrane.", andjela: "Trening zakazujemo kad imaš goriva, jer ni Ferari ne ide na pare.", result: "Energija i posle tri popodne, a treća kafa dobija otkaz." },
-    { problem: "Pet dana sam na putu, sa koferom i nula vremena.", natalija: "Meni restorana čitamo pre tebe, a hleb iz korpe ostaje u korpi.", andjela: "Hotelska soba postaje teretana, a peškir je jedina oprema koja ti treba.", result: "Vraćaš se u formi, a kofer na policu dižeš sama." },
-    { problem: "Budim se u tri i odgovaram na mejlove. U glavi.", natalija: "Večera i suplementi po tvojim nalazima, jer kamilica nije strategija.", andjela: "Teški treninzi idu ranije, da telo ne radi prekovremeno bez plate.", result: "Ti spavaš do jutra, a mejlovi čekaju radno vreme." }
+    { problem: "Deca, posao, kuća. Ja sam uvek na kraju liste.", natalija: "Obroci koji se spremaju brže nego što deca kažu „gladan sam“.", andjela: "Treninzi koji staju između dva roditeljska.", result: "Vraćaš se na vrh liste." },
+    { problem: "Krećem od ponedeljka. Već treću godinu.", natalija: "Prvi obrok po planu stiže odmah, ponedeljak neka se snađe.", andjela: "Prvi trening je danas, a i utorak je sasvim pristojan dan.", result: "Ti 1 : Ponedeljak 0." },
+    { problem: "Treniram tri meseca, a vaga se nije ni pomerila.", natalija: "Vaga meri kilograme, a mi merimo sve ostalo.", andjela: "Čučanj je jači za 20 kilograma, a kilometar brži za ceo minut. Vaga to, nažalost, ne vidi.", result: "Farmerke ti kažu ono što vaga ne zna." }
   ];
 
   var angleBtns = $$(".angle-btn");
