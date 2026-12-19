@@ -11511,3 +11511,11 @@ html body .seg-list li strong { white-space: nowrap; }
   .pzx .pz-n { margin-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .pzx.auto .angle-btn.active .pzx-prog { animation: none; } }
+
+/* R26: stavke ispod naslova okreću iglu */
+.s8-seg li { cursor: pointer; border-radius: 6px; transition: opacity 400ms ease, transform 300ms ease; }
+.s8-seg li:hover { opacity: 1; transform: translateY(-2px); }
+.s8-seg li:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.s8-seg li.pick b { text-shadow: 0 0 18px rgba(214, 165, 133, 0.75); }
+.s8-manual .s8-seg li:not(.lit) { opacity: 0.4; }
+.s8-manual .s8-seg li:not(.lit) i::after { transform: scaleX(0); }

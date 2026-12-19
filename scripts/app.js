@@ -2420,7 +2420,7 @@ document.documentElement.classList.add("js");
     setAng(0);
     var MOVE = 560, DWELL = 280, START = 450, t0 = null, lit = -1;
     function step(t) {
-      if (my !== sweepId) return;
+      if (my !== sweepId || s7.classList.contains("s8-manual")) return;
       if (t0 === null) t0 = t;
       var e = t - t0 - START, ang = 0;
       if (e > 0) {
@@ -2786,4 +2786,50 @@ document.documentElement.classList.add("js");
       if (seen && auto) { restart(); timer = setInterval(next, 6000); } else box.classList.remove("auto");
     }, { threshold: 0.5 }).observe(box);
   }
+})();
+
+/* Sistem 180: klik na 45° / 90° / 135° / 180° okreće iglu na skali */
+(function () {
+  var sec = document.getElementById("program");
+  if (!sec) return;
+  var lis = Array.prototype.slice.call(sec.querySelectorAll(".s8-seg li"));
+  var needle = document.getElementById("s8-needle"), fill = document.getElementById("s8-fill"), deg = document.getElementById("s8-deg");
+  var dial = sec.querySelector(".s8-dial");
+  if (!lis.length || !needle) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ang = 180, raf = 0;
+  function set(a) {
+    needle.setAttribute("transform", "rotate(" + a.toFixed(2) + " 100 100)");
+    if (fill) fill.style.strokeDashoffset = String(100 - (a / 180) * 100);
+    if (deg) deg.textContent = Math.round(a) + "°";
+  }
+  function mark(k) {
+    lis.forEach(function (li, i) { li.classList.toggle("lit", i <= k); li.classList.toggle("pick", i === k); });
+    if (dial) Array.prototype.forEach.call(dial.querySelectorAll("[data-k]"), function (e) {
+      e.classList.toggle("on", parseInt(e.getAttribute("data-k"), 10) <= k);
+    });
+  }
+  function go(k) {
+    sec.classList.add("s8-manual");
+    var from = ang, to = (k + 1) * 45, t0 = null, dur = reduce ? 0 : 700;
+    cancelAnimationFrame(raf);
+    mark(k);
+    if (!dur) { ang = to; set(to); return; }
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      /* malo prebaci pa se vrati, kao prava igla */
+      var over = Math.sin(p * Math.PI) * 4 * (to > from ? 1 : -1);
+      ang = from + (to - from) * e + over * (1 - p);
+      set(ang);
+      if (p < 1) raf = requestAnimationFrame(step); else { ang = to; set(to); }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  lis.forEach(function (li, k) {
+    li.setAttribute("role", "button");
+    li.setAttribute("tabindex", "0");
+    li.addEventListener("click", function () { go(k); });
+    li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(k); } });
+  });
 })();
