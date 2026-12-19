@@ -11568,3 +11568,10 @@ html body .seg-list li strong { white-space: nowrap; }
 .xp .pf2-yn { margin-top: auto; }
 .pf2-duo.xp { height: clamp(500px, 48vw, 580px); }
 @media (max-width: 760px) { .pf2-duo.xp { height: auto !important; } }
+/* R27c: kraći završni poziv, sitni linkovi */
+#vrh #pocnimo .cta-more { display: flex; justify-content: center; gap: 22px; margin-top: 22px; }
+#vrh #pocnimo .cta-more-link { padding: 0; background: none; border: 0; gap: 6px; }
+#vrh #pocnimo .cta-more-link:hover { background: none; transform: none; }
+#vrh #pocnimo .cta-more-link span { font: 600 0.95rem/1.2 var(--body) !important; color: rgba(255, 244, 236, 0.8) !important; border-bottom: 1px solid rgba(214, 165, 133, 0.5); padding-bottom: 2px; }
+#vrh #pocnimo .cta-more-link:hover span { color: #fff !important; }
+@media (max-width: 600px) { #vrh #pocnimo .cta-more { display: flex; } }
