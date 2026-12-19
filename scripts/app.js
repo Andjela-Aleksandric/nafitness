@@ -2761,7 +2761,7 @@ document.documentElement.classList.add("js");
   var btns = Array.prototype.slice.call(box.querySelectorAll(".angle-btn"));
   btns.forEach(function (b) { var i = document.createElement("i"); i.className = "pzx-prog"; i.setAttribute("aria-hidden", "true"); b.appendChild(i); });
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || btns.length < 2) return;
-  var auto = true, timer = null, seen = false, programmatic = false;
+  var auto = false, timer = null, seen = false, programmatic = false;
   function restart() {
     box.classList.remove("auto"); void box.offsetWidth;
     if (auto && seen) box.classList.add("auto");
