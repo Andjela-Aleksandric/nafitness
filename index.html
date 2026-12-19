@@ -9887,6 +9887,21 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
 #vrh #pocnimo .cta-more-link span { color: #fff !important; font: 600 1.05rem/1.2 var(--display) !important; }
 #vrh #pocnimo .cta-more-link small { color: rgba(255, 244, 236, 0.6) !important; font: 500 0.78rem/1.2 var(--body) !important; }
 @media (max-width: 600px) { #vrh #pocnimo .cta-more { grid-template-columns: minmax(0, 1fr); width: 100%; } }
+.srail { position: fixed; right: clamp(10px, 1.4vw, 22px); top: 50%; z-index: 60; transform: translateY(-50%); display: none; flex-direction: column; gap: 4px; padding: 10px 6px; border-radius: 999px; background: rgba(251, 247, 243, 0.72); border: 1px solid rgba(92, 26, 51, 0.1); box-shadow: 0 16px 40px -24px rgba(63, 15, 35, 0.5); }
+.srail.srail-on { display: flex; }
+.srail button { position: relative; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.srail button i { display: block; width: 6px; height: 6px; border-radius: 6px; background: rgba(92, 26, 51, 0.28); transition: height 400ms cubic-bezier(.2,.7,.2,1), background 300ms ease; }
+.srail button:hover i { background: rgba(92, 26, 51, 0.6); }
+.srail button.on i { height: 18px; background: #5c1a33; }
+.srail-l { position: absolute; right: 32px; top: 50%; transform: translate(6px, -50%); white-space: nowrap; padding: 6px 11px; border-radius: 999px; background: #2a0f1d; color: #fff4ec; font: 600 0.74rem/1 var(--body); letter-spacing: 0.02em; opacity: 0; pointer-events: none; transition: opacity 250ms ease, transform 250ms ease; }
+.srail button:hover .srail-l, .srail button:focus-visible .srail-l { opacity: 1; transform: translate(0, -50%); }
+.srail button.on .srail-l { opacity: 1; transform: translate(0, -50%); background: rgba(42, 15, 29, 0.88); }
+.srail:hover button.on:not(:hover) .srail-l { opacity: 0; }
+@media (max-width: 1100px) { .srail.srail-on { display: none; } }
+@media (prefers-reduced-motion: reduce) { .srail * { transition: none !important; } }
+.pz { column-gap: 52px; }
+.pz-arr { right: -46px; }
+@media (max-width: 760px) { .pz { row-gap: 14px; } .pz-n { margin-top: 26px; } .pz-arr { bottom: -33px; } }
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -9960,7 +9975,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
        Light Hero + Dark Curated Paths + Light Saradnja & Booking
        ====================================================================== -->
   <div class="site-page active home-flow" data-page="home">
-    <section class="hero light-sec" data-tone="ivory">
+    <section class="hero light-sec" data-tone="ivory" data-rail="Početak">
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
@@ -10073,7 +10088,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
     </section>
 
     <!-- KAKO IZGLEDA SARADNJA: 4 koraka -->
-    <section class="sec s8 s8-home" id="program" data-tone="ivory" aria-label="Sistem 180">
+    <section class="sec s8 s8-home" id="program" data-tone="ivory" data-rail="Sistem 180" aria-label="Sistem 180">
       <div class="wrap s8-grid">
         <div class="s8-copy">
           <span class="s8-kicker">Sistem 180 · online mentorstvo</span>
@@ -10136,7 +10151,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
           <article class="gs-card gs-c3" style="--k:3">
             <div class="gs2-label"><span class="gs-arc"><svg viewBox="0 0 88 50" aria-hidden="true"><path class="gs-arc-bg" d="M 8 44 A 36 36 0 0 1 80 44"/><path class="gs-arc-fill" d="M 8 44 A 36 36 0 0 1 80 44" pathLength="100" style="--off:0"/></svg><b class="tabular">180°</b></span><span class="gs-arc-cap">Pun zaokret. Novi ritam.</span><span class="gs2-name">Stalno praćenje, podešavanje i podrška</span></div>
             <div class="gs2-main">
-              <h3>Vaga ne zna da si unela gajbu vode na treći sprat. <em>Mi znamo.</em></h3>
+              <h3>Vaga ne zna da si unela kofere na treći sprat. <em>Mi znamo.</em></h3>
               <p>Pratimo snagu, kondiciju i brojke svake nedelje i osiguravamo progres.</p>
             </div>
             <blockquote class="gs2-quote"><span>U praksi</span>Svake godine jača nego prošle. Jedino što se smanjuje su izgovori.</blockquote>
@@ -10147,7 +10162,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
     </section>
 
 
-    <section class="sec sec-c light-sec tone-light tone-sand" id="koraci" data-tone="sand" aria-label="Kako izgleda saradnja">
+    <section class="sec sec-c light-sec tone-light tone-sand" id="koraci" data-tone="sand" data-rail="Saradnja" aria-label="Kako izgleda saradnja">
       <div class="hs-track" id="hs-track">
         <div class="hs-pin">
           <div class="wrap hs-head">
@@ -10188,7 +10203,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
     
 
     <!-- FILM -->
-    <section class="sec sec-c light-sec tone-light home-film-sec" data-tone="ivory">
+    <section class="sec sec-c light-sec tone-light home-film-sec" data-tone="ivory" data-rail="Film">
       <div class="wrap">
         <div class="hero-film-wrap rv">
           <div class="film-head">
@@ -10211,7 +10226,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
     </section>
 
     <!-- APLIKACIJA: svi ekrani odjednom -->
-    <section class="sec sec-c dark-sec sec-sheet home-app-sec" id="app-pocetna" data-tone="plum" aria-label="Aplikacija Sistem 180">
+    <section class="sec sec-c dark-sec sec-sheet home-app-sec" id="app-pocetna" data-tone="plum" data-rail="Aplikacija" aria-label="Aplikacija Sistem 180">
       <div class="wrap">
         <div class="appx-head rv">
           <span class="kicker">Aplikacija</span>
@@ -10588,7 +10603,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
     </section>
 
     <!-- ŠTA DA (NE) OČEKUJEŠ: prekidač NE -> DA -->
-    <section class="sec sec-c light-sec tone-light" id="za-tebe" data-tone="sand" aria-label="Šta da očekuješ">
+    <section class="sec sec-c light-sec tone-light" id="za-tebe" data-tone="sand" data-rail="Šta očekuješ" aria-label="Šta da očekuješ">
       <div class="wrap">
         <div class="yn-head rv">
           <div>
@@ -10628,14 +10643,14 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
     </section>
 
     <!-- CTA -->
-    <section class="sec sec-c light-sec tone-light sec-sheet pregled-cta" id="pocnimo" data-tone="ivory" aria-label="Zakaži uvodni poziv">
+    <section class="sec sec-c light-sec tone-light sec-sheet pregled-cta" id="pocnimo" data-tone="ivory" data-rail="Počnimo" aria-label="Zakaži uvodni poziv">
       <div class="wrap pregled-cta-inner rv">
         <h2>Šta čekaš? <em>Što pre počnemo, to bolje.</em></h2>
         <p class="lead">Cilj bez plana je samo želja. <strong class="hl">Mi ciljeve stavljamo na papir i bacamo se na posao.</strong> Prvi korak: uvodni poziv od 30 minuta.</p>
         <a class="btn btn-dark btn-lg" href="#prijava" data-apply>Dozvoli da te upoznamo <span class="arr" aria-hidden="true">→</span></a>
         <div class="cta-more">
-          <a class="cta-more-link" href="#o-nama" data-route="o-nama"><i aria-hidden="true">N+A</i><span><small>Ko smo mi?</small>Upoznaj nas</span><b aria-hidden="true">→</b></a>
-          <a class="cta-more-link" href="#pitanja" data-route="pitanja"><i aria-hidden="true">?</i><span><small>Imaš pitanje?</small>Pitaj nas</span><b aria-hidden="true">→</b></a>
+          <a class="cta-more-link" href="#o-nama" data-route="o-nama"><i aria-hidden="true">N+A</i><span><small>Ko smo mi?</small>Upoznaj nas malo bolje</span><b aria-hidden="true">→</b></a>
+          <a class="cta-more-link" href="#pitanja" data-route="pitanja"><i aria-hidden="true">?</i><span><small>Imaš pitanja?</small>Mi odgovaramo</span><b aria-hidden="true">→</b></a>
         </div>
         <a class="final-ig-link" href="https://instagram.com/nafitness.rs" target="_blank" rel="noopener">ili nam piši na @nafitness.rs ↗</a>
       </div>
@@ -10839,7 +10854,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
        Light Multi-Photo Editorial Spreads + Live 2-Angle Bar -> Dark Bridge
        ====================================================================== -->
   <div class="site-page" data-page="o-nama" hidden>
-    <section class="sec light-sec tone-light page-lead-sec about-dark" id="o-nama">
+    <section class="sec light-sec tone-light page-lead-sec about-dark" id="o-nama" data-rail="O nama">
       <div class="wrap">
         <div class="about-hero">
           <div class="about-hero-copy rv">
@@ -10858,7 +10873,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
           </figure>
         </div>
 
-        <div class="sit sit3 idk-sec">
+        <div class="sit sit3 idk-sec" data-rail="Lične karte">
           <div class="sit-head">
             <span class="kicker">Natalija + Anđela</span>
             <h2>Dve glave. <em>Dve lične karte.</em></h2>
@@ -10873,7 +10888,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
             </article>
             <article class="idk idk-a">
               <div class="idk-top"><span>Lična karta · Sistem 180</span><span class="idk-no tabular">Br. 180-A</span></div>
-              <div class="idk-id"><span class="idk-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3><p class="idk-moto">„Mlađe nikad nećemo biti, pa hajde da budemo <span class="hl">jače i brže</span>. Ja programiram snagu i kondiciju, ti samo dođeš i odradiš.“</p><span class="idk-stamp" aria-hidden="true">180°</span></div>
+              <div class="idk-id"><span class="idk-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3><p class="idk-moto">„Mlađe nikad nećemo biti, pa hajde da budemo <span class="hl">jače i brže</span>. Ja programiram i mislim, da ti ne bi morala. Ti samo dođeš i odradiš.“</p><span class="idk-stamp" aria-hidden="true">180°</span></div>
               <dl class="idk-f"><div><dt>Zanimanje</dt><dd>Personalni i online trener, stručnjak za podatke</dd></div><div><dt>Sport</dt><dd>Bivša odbojkašica, sad od polumaratona do ultre</dd></div><div><dt>Specijalnost</dt><dd>Programiranje snage i kondicije</dd></div><div><dt>Posebni znaci</dt><dd>Brojke sa tvog sata pretvara u plan</dd></div></dl>
               <div class="idk-flags"><div class="idk-g"><span class="idk-lbl">Zelene zastavice</span><ul><li>Kese iz marketa u jednoj turi</li><li>Stepenice bez zadihivanja</li><li>Napredak crno na belo, svake nedelje</li></ul></div><div class="idk-r"><span class="idk-lbl">Crvene zastavice</span><ul><li>Isti tegovi treći mesec</li><li>Kardio bez snage</li><li>„Krećem od ponedeljka“</li></ul></div></div>
               <div class="idk-stat"><span>Strpljenje za izgovore</span><i><em></em></i><b class="tabular">0</b></div>
@@ -10881,7 +10896,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
           </div>
         </div>
 
-        <div class="sit sit3 pz-sec" id="angle-studio">
+        <div class="sit sit3 pz-sec" id="angle-studio" data-rail="Potezi">
           <div class="sit-head">
             <span class="kicker">Tvoja muka, naš potez</span>
             <h2>Reci šta te muči. <em>Svaka ima svoj potez.</em></h2>
@@ -10936,7 +10951,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
       </div>
     </section>
 
-    <section class="sec light-sec tone-light tone-sand sec-sheet" id="pitanja">
+    <section class="sec light-sec tone-light tone-sand sec-sheet" id="pitanja" data-rail="Pitanja">
       <div class="wrap">
         <div class="faq-wrap rv">
           <details class="faq-item">
@@ -10982,7 +10997,7 @@ box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
       </div>
     </section>
 
-    <section class="final-cta light-sec sec-sheet" aria-label="Saradnja i zakazivanje">
+    <section class="final-cta light-sec sec-sheet" aria-label="Saradnja i zakazivanje" data-rail="Zakaži">
       <div class="wrap">
         <div class="final-split">
           <div class="final-left rv">
@@ -11722,10 +11737,10 @@ setProcessStep(i);
 5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
 ------------------------------------------------------------------------ */
 var SCENARIOS = [
-{ problem: "Kafa mi je doručak, ručak i strategija.", natalija: "Kafa ostaje u timu, ali više ne vodi ceo projekat. Uvodimo doručak koji ne stiže sa benzinske.", andjela: "Trening stavljam u deo dana kad imaš goriva. Kalendar se prilagođava, pregovori su kratki.", result: "Energija i posle tri popodne. Treća kafa ide na godišnji." },
-{ problem: "Sledeće nedelje sam pet dana na poslovnom putu.", natalija: "Pre puta prolazimo meni restorana. Spoiler: ne naručuješ samo salatu.", andjela: "Hotelska soba postaje teretana od 25 minuta. Peškir je oprema.", result: "Vraćaš se u formi, a kofer podižeš sama." },
-{ problem: "Budim se u tri ujutru i rešavam mejlove u glavi.", natalija: "Večera i suplementi po tvojim nalazima. Magični čajevi ostaju na polici.", andjela: "Teške treninge sklanjam iz kasnih večeri, a posle pakla od dana ide lakši.", result: "Spavaš do jutra. Mejlovi lepo sačekaju radno vreme." },
-{ problem: "Hoću prvi zgib i polumaraton. Iste sezone.", natalija: "Gorivo za duge treninge i dan trke planiramo unapred, da ti na 15. kilometru ne nestane benzina.", andjela: "Zgib i kilometre slažem tako da jedno gura drugo. Guma za zgib ide u penziju.", result: "Zgib bez gume i fotka sa cilja. Sa osmehom, obavezno." }
+{ problem: "Kafa mi je doručak, ručak i strategija.", natalija: "Kafa ostaje, ali je skidamo sa pozicije direktora. Doručak dobija stalni ugovor.", andjela: "Trening zakazujem kad imaš goriva. Sastanak sa sobom se ne pomera.", result: "Energija i posle tri popodne. Treća kafa dobija otkaz." },
+{ problem: "Pet dana poslovnog puta. Kofer, laptop i nula vremena.", natalija: "Pre puta skeniramo meni restorana. Spoiler: hleb iz korpe nije predjelo.", andjela: "Hotelska soba postaje teretana od 25 minuta. Peškir je oprema, krevet je klupa.", result: "Vraćaš se u formi, a kofer na policu dižeš sama." },
+{ problem: "Budim se u tri ujutru i odgovaram na mejlove. U glavi.", natalija: "Večera i suplementi po tvojim nalazima. Magični čajevi idu u penziju.", andjela: "Teške treninge sklanjam iz kasnih večeri. Telo ne zna da je to bio „samo jedan mejl“.", result: "Spavaš do jutra. Mejlovi lepo sačekaju radno vreme." },
+{ problem: "Hoću prvi zgib i polumaraton. Iste sezone, naravno.", natalija: "Gorivo za trku planiramo unapred, da na 15. kilometru ne gledaš čežnjivo u pekaru.", andjela: "Zgib i kilometre slažem tako da jedno gura drugo. Guma za zgib ide u penziju.", result: "Medalja ide na zid, guma za zgib u podrum." }
 ];
 var angleBtns = $$(".angle-btn");
 var angleBoard = $("#angle-board");
@@ -13648,6 +13663,53 @@ if (window.naLenis) window.naLenis.scrollTo(t, { offset: -70 });
 else t.scrollIntoView({ behavior: "smooth" });
 });
 });
+})();
+/* Bočna navigacija: tačkice prate sekcije trenutne stranice */
+(function () {
+if (!document.querySelector("[data-rail]")) return;
+var rail = document.createElement("nav");
+rail.className = "srail"; rail.setAttribute("aria-label", "Sekcije stranice");
+document.body.appendChild(rail);
+var items = [], cur = -1, curPage = null;
+function activePage() { return document.querySelector(".site-page:not([hidden])"); }
+function build() {
+var pg = activePage();
+if (pg === curPage && items.length) return;
+curPage = pg; rail.innerHTML = ""; items = []; cur = -1;
+if (!pg) return;
+Array.prototype.forEach.call(pg.querySelectorAll("[data-rail]"), function (sec) {
+var b = document.createElement("button");
+b.type = "button";
+b.innerHTML = '<span class="srail-l"></span><i aria-hidden="true"></i>';
+b.firstChild.textContent = sec.getAttribute("data-rail");
+b.setAttribute("aria-label", sec.getAttribute("data-rail"));
+b.addEventListener("click", function () {
+if (window.naLenis) window.naLenis.scrollTo(sec, { offset: -70 });
+else sec.scrollIntoView({ behavior: "smooth" });
+});
+rail.appendChild(b);
+items.push({ sec: sec, btn: b });
+});
+rail.classList.toggle("srail-on", items.length > 1);
+update();
+}
+function update() {
+if (!items.length) return;
+var line = window.innerHeight * 0.42, k = 0;
+items.forEach(function (it, i) { if (it.sec.getBoundingClientRect().top <= line) k = i; });
+if (k === cur) return;
+cur = k;
+items.forEach(function (it, i) { it.btn.classList.toggle("on", i === k); });
+}
+var tick = false;
+window.addEventListener("scroll", function () {
+if (tick) return; tick = true;
+requestAnimationFrame(function () { tick = false; build(); update(); });
+}, { passive: true });
+Array.prototype.forEach.call(document.querySelectorAll(".site-page"), function (pg) {
+new MutationObserver(function () { setTimeout(build, 30); }).observe(pg, { attributes: true, attributeFilter: ["hidden"] });
+});
+build();
 })();
 </script>
 <!-- NA_INLINE_JS_END -->

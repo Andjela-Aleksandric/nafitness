@@ -11426,3 +11426,22 @@ html body .seg-list li strong { white-space: nowrap; }
 #vrh #pocnimo .cta-more-link span { color: #fff !important; font: 600 1.05rem/1.2 var(--display) !important; }
 #vrh #pocnimo .cta-more-link small { color: rgba(255, 244, 236, 0.6) !important; font: 500 0.78rem/1.2 var(--body) !important; }
 @media (max-width: 600px) { #vrh #pocnimo .cta-more { grid-template-columns: minmax(0, 1fr); width: 100%; } }
+
+/* R24: bočna navigacija kroz sekcije */
+.srail { position: fixed; right: clamp(10px, 1.4vw, 22px); top: 50%; z-index: 60; transform: translateY(-50%); display: none; flex-direction: column; gap: 4px; padding: 10px 6px; border-radius: 999px; background: rgba(251, 247, 243, 0.72); border: 1px solid rgba(92, 26, 51, 0.1); box-shadow: 0 16px 40px -24px rgba(63, 15, 35, 0.5); }
+.srail.srail-on { display: flex; }
+.srail button { position: relative; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.srail button i { display: block; width: 6px; height: 6px; border-radius: 6px; background: rgba(92, 26, 51, 0.28); transition: height 400ms cubic-bezier(.2,.7,.2,1), background 300ms ease; }
+.srail button:hover i { background: rgba(92, 26, 51, 0.6); }
+.srail button.on i { height: 18px; background: #5c1a33; }
+.srail-l { position: absolute; right: 32px; top: 50%; transform: translate(6px, -50%); white-space: nowrap; padding: 6px 11px; border-radius: 999px; background: #2a0f1d; color: #fff4ec; font: 600 0.74rem/1 var(--body); letter-spacing: 0.02em; opacity: 0; pointer-events: none; transition: opacity 250ms ease, transform 250ms ease; }
+.srail button:hover .srail-l, .srail button:focus-visible .srail-l { opacity: 1; transform: translate(0, -50%); }
+.srail button.on .srail-l { opacity: 1; transform: translate(0, -50%); background: rgba(42, 15, 29, 0.88); }
+.srail:hover button.on:not(:hover) .srail-l { opacity: 0; }
+@media (max-width: 1100px) { .srail.srail-on { display: none; } }
+@media (prefers-reduced-motion: reduce) { .srail * { transition: none !important; } }
+
+/* R24: strelica u potezima ne prelazi preko kartica */
+.pz { column-gap: 52px; }
+.pz-arr { right: -46px; }
+@media (max-width: 760px) { .pz { row-gap: 14px; } .pz-n { margin-top: 26px; } .pz-arr { bottom: -33px; } }

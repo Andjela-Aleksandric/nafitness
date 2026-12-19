@@ -629,10 +629,10 @@ document.documentElement.classList.add("js");
      5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
      ------------------------------------------------------------------------ */
   var SCENARIOS = [
-    { problem: "Kafa mi je doručak, ručak i strategija.", natalija: "Kafa ostaje u timu, ali više ne vodi ceo projekat. Uvodimo doručak koji ne stiže sa benzinske.", andjela: "Trening stavljam u deo dana kad imaš goriva. Kalendar se prilagođava, pregovori su kratki.", result: "Energija i posle tri popodne. Treća kafa ide na godišnji." },
-    { problem: "Sledeće nedelje sam pet dana na poslovnom putu.", natalija: "Pre puta prolazimo meni restorana. Spoiler: ne naručuješ samo salatu.", andjela: "Hotelska soba postaje teretana od 25 minuta. Peškir je oprema.", result: "Vraćaš se u formi, a kofer podižeš sama." },
-    { problem: "Budim se u tri ujutru i rešavam mejlove u glavi.", natalija: "Večera i suplementi po tvojim nalazima. Magični čajevi ostaju na polici.", andjela: "Teške treninge sklanjam iz kasnih večeri, a posle pakla od dana ide lakši.", result: "Spavaš do jutra. Mejlovi lepo sačekaju radno vreme." },
-    { problem: "Hoću prvi zgib i polumaraton. Iste sezone.", natalija: "Gorivo za duge treninge i dan trke planiramo unapred, da ti na 15. kilometru ne nestane benzina.", andjela: "Zgib i kilometre slažem tako da jedno gura drugo. Guma za zgib ide u penziju.", result: "Zgib bez gume i fotka sa cilja. Sa osmehom, obavezno." }
+    { problem: "Kafa mi je doručak, ručak i strategija.", natalija: "Kafa ostaje, ali je skidamo sa pozicije direktora. Doručak dobija stalni ugovor.", andjela: "Trening zakazujem kad imaš goriva. Sastanak sa sobom se ne pomera.", result: "Energija i posle tri popodne. Treća kafa dobija otkaz." },
+    { problem: "Pet dana poslovnog puta. Kofer, laptop i nula vremena.", natalija: "Pre puta skeniramo meni restorana. Spoiler: hleb iz korpe nije predjelo.", andjela: "Hotelska soba postaje teretana od 25 minuta. Peškir je oprema, krevet je klupa.", result: "Vraćaš se u formi, a kofer na policu dižeš sama." },
+    { problem: "Budim se u tri ujutru i odgovaram na mejlove. U glavi.", natalija: "Večera i suplementi po tvojim nalazima. Magični čajevi idu u penziju.", andjela: "Teške treninge sklanjam iz kasnih večeri. Telo ne zna da je to bio „samo jedan mejl“.", result: "Spavaš do jutra. Mejlovi lepo sačekaju radno vreme." },
+    { problem: "Hoću prvi zgib i polumaraton. Iste sezone, naravno.", natalija: "Gorivo za trku planiramo unapred, da na 15. kilometru ne gledaš čežnjivo u pekaru.", andjela: "Zgib i kilometre slažem tako da jedno gura drugo. Guma za zgib ide u penziju.", result: "Medalja ide na zid, guma za zgib u podrum." }
   ];
 
   var angleBtns = $$(".angle-btn");
@@ -2663,4 +2663,52 @@ document.documentElement.classList.add("js");
       else t.scrollIntoView({ behavior: "smooth" });
     });
   });
+})();
+
+/* Bočna navigacija: tačkice prate sekcije trenutne stranice */
+(function () {
+  if (!document.querySelector("[data-rail]")) return;
+  var rail = document.createElement("nav");
+  rail.className = "srail"; rail.setAttribute("aria-label", "Sekcije stranice");
+  document.body.appendChild(rail);
+  var items = [], cur = -1, curPage = null;
+  function activePage() { return document.querySelector(".site-page:not([hidden])"); }
+  function build() {
+    var pg = activePage();
+    if (pg === curPage && items.length) return;
+    curPage = pg; rail.innerHTML = ""; items = []; cur = -1;
+    if (!pg) return;
+    Array.prototype.forEach.call(pg.querySelectorAll("[data-rail]"), function (sec) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = '<span class="srail-l"></span><i aria-hidden="true"></i>';
+      b.firstChild.textContent = sec.getAttribute("data-rail");
+      b.setAttribute("aria-label", sec.getAttribute("data-rail"));
+      b.addEventListener("click", function () {
+        if (window.naLenis) window.naLenis.scrollTo(sec, { offset: -70 });
+        else sec.scrollIntoView({ behavior: "smooth" });
+      });
+      rail.appendChild(b);
+      items.push({ sec: sec, btn: b });
+    });
+    rail.classList.toggle("srail-on", items.length > 1);
+    update();
+  }
+  function update() {
+    if (!items.length) return;
+    var line = window.innerHeight * 0.42, k = 0;
+    items.forEach(function (it, i) { if (it.sec.getBoundingClientRect().top <= line) k = i; });
+    if (k === cur) return;
+    cur = k;
+    items.forEach(function (it, i) { it.btn.classList.toggle("on", i === k); });
+  }
+  var tick = false;
+  window.addEventListener("scroll", function () {
+    if (tick) return; tick = true;
+    requestAnimationFrame(function () { tick = false; build(); update(); });
+  }, { passive: true });
+  Array.prototype.forEach.call(document.querySelectorAll(".site-page"), function (pg) {
+    new MutationObserver(function () { setTimeout(build, 30); }).observe(pg, { attributes: true, attributeFilter: ["hidden"] });
+  });
+  build();
 })();
