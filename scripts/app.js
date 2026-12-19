@@ -629,11 +629,13 @@ document.documentElement.classList.add("js");
      5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
      ------------------------------------------------------------------------ */
   var SCENARIOS = [
-    { problem: "Koleno se javlja posle svakog trčanja, kao kolega sa pitanjem „imaš minut?“", natalija: "Proveravam da li jedeš dovoljno za kilometre koje trčiš i dodajem ciljanu podršku za tetive i zglobove. Gladne noge se sporo oporavljaju.", andjela: "Spuštamo brze deonice, jačamo kvadriceps, kukove i listove i podešavamo obim trčanja. Koleno dobija pojačanje u timu.", result: "Koleno prestaje da bude glavna tema svakog okupljanja." },
-    { problem: "Pet dana hotela, aerodroma i poslovnih večera, a teretana postoji samo u brošuri.", natalija: "Pre puta prolazimo meni restorana i ponudu na aerodromu. I ne, ne naručuješ samo salatu da bi bila „dobra“.", andjela: "U aplikaciji te čekaju treninzi od 25 minuta za hotelsku sobu. Dovoljno kratki da ih ne preskočiš, dovoljno jaki da se računaju.", result: "Vraćaš se sa puta u formi, sa koferom koji sama podižeš." },
-    { problem: "Budiš se u tri ujutru i misliš na mejlove, a umor ne prolazi ni posle druge kafe.", natalija: "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima. Čajevi „za sve“ ostaju na polici.", andjela: "Menjamo odnos teških i lakih dana, pa trening gradi kosti i mišiće, a tebi ostavlja energije i za ostatak dana.", result: "Spavaš mirnije, a mejlovi čekaju jutro, kako i dolikuje." },
-    { problem: "Sat skuplja podatke, a nalazi skupljaju prašinu u fioci.", natalija: "Spajam nalaze sa onim što jedeš, pa odmah vidimo odakle dolazi umor i šta menjamo.", andjela: "Čitam san, puls i treninge sa sata i prevodim ih u jasnu odluku: danas guramo ili čuvamo snagu.", result: "Brojke koje već skupljaš napokon imaju posao." },
-    { problem: "Hoćeš prvi zgib i polumaraton u istoj sezoni. Ambiciozno. Sviđa nam se.", natalija: "Planiramo gorivo za duge treninge i dan trke unapred. Dan trke nije dan za probu novog gela od drugarice.", andjela: "Spajam progresiju za prvi zgib sa pametnim planom trčanja, pa se jedno i drugo pojačavaju.", result: "Zgib bez gume i cilj trke u istoj sezoni. Fotka sa cilja je obavezna." }
+    { problem: "Kafa mi je doručak, ručak i plan", natalija: "Kafa ostaje, ali dobija društvo: pravi doručak i ručak koji ne kupuješ na pumpi.", andjela: "Trening slažemo kad imaš goriva, pa jutro više ne liči na borbu.", result: "Energije imaš i posle tri popodne, bez treće kafe." },
+    { problem: "Koleno se javlja posle svakog trčanja", natalija: "Gledam da li jedeš dovoljno za kilometre koje trčiš. Gladne noge se sporo oporavljaju.", andjela: "Spuštamo brze deonice i jačamo kukove, kvadriceps i listove.", result: "Koleno prestaje da bude glavna tema svakog okupljanja." },
+    { problem: "Pet dana poslovnog puta", natalija: "Pre puta prolazimo meni restorana. I ne, ne naručuješ samo salatu.", andjela: "U aplikaciji te čekaju treninzi od 25 minuta za hotelsku sobu.", result: "Vraćaš se u formi, sa koferom koji sama podižeš." },
+    { problem: "Budim se u tri ujutru", natalija: "Večera i suplementi za san po tvojim nalazima. Čajevi „za sve“ ostaju na polici.", andjela: "Teške i lake dane raspoređujemo tako da ti trening vraća energiju.", result: "Spavaš mirnije, a mejlovi čekaju jutro." },
+    { problem: "Sat meri sve, ja ne znam ništa", natalija: "Spajam tvoje nalaze sa onim što jedeš, pa vidimo odakle dolazi umor.", andjela: "San, puls i treninge sa sata prevodim u odluku: danas guramo ili čuvamo snagu.", result: "Brojke koje skupljaš napokon imaju posao." },
+    { problem: "Kalendar gušći od Excel tabele", natalija: "Obroci koji se spreme brže nego što stigne dostava.", andjela: "Plan B od 25 minuta za dan kad sve gori.", result: "Plan koji preživi i najgoru nedelju." },
+    { problem: "Prvi zgib i polumaraton iste sezone", natalija: "Gorivo za duge treninge i dan trke planiramo unapred.", andjela: "Zgib i trčanje slažemo tako da jedno pojačava drugo.", result: "Zgib bez gume i fotka sa cilja. Obavezno." }
   ];
 
   var angleBtns = $$(".angle-btn");
@@ -686,6 +688,9 @@ document.documentElement.classList.add("js");
           var angleProb = document.getElementById("angle-problem");
           if (angleProb && data.problem) angleProb.textContent = data.problem;
           angleBoard.classList.remove("swapping");
+          angleBoard.classList.remove("rev");
+          void angleBoard.offsetWidth;
+          angleBoard.classList.add("rev");
         }, 170);
       });
     });
@@ -2588,7 +2593,7 @@ document.documentElement.classList.add("js");
   function update() {
     var r = track.getBoundingClientRect();
     var span = Math.max(1, track.offsetHeight - pin.offsetHeight);
-    var p = Math.min(1, Math.max(0, (90 - r.top) / span));
+    var p = Math.min(1, Math.max(0, ((parseFloat(pin.style.top) || 90) - r.top) / span));
     var n = cards.length;
     setIdx(Math.min(n - 1, Math.floor(p * n * 0.999)));
     btns.forEach(function (b, j) { b.style.setProperty("--f", Math.min(1, Math.max(0, p * n - j)).toFixed(3)); });
@@ -2603,6 +2608,21 @@ document.documentElement.classList.add("js");
       if (window.naLenis) window.naLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
     });
   });
+  var extra = document.querySelector(".s7-extra-end"), extraHome = extra ? extra.parentNode : null, extraNext = extra ? extra.nextSibling : null;
+  function placeExtra() {
+    if (!extra) return;
+    var inPin = window.innerWidth > 900;
+    if (inPin && extra.parentNode !== pin) { pin.appendChild(extra); extra.classList.add("in-pin"); }
+    else if (!inPin && extra.parentNode === pin) { extraHome.insertBefore(extra, extraNext); extra.classList.remove("in-pin"); }
+  }
+  function centerPin() {
+    var top = Math.max(window.innerWidth > 900 ? 96 : 72, Math.round((window.innerHeight - pin.offsetHeight) / 2 + 30));
+    pin.style.top = top + "px";
+  }
+  placeExtra();
+  centerPin();
+  window.addEventListener("resize", function () { placeExtra(); centerPin(); }, { passive: true });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) centerPin(); }).observe(track);
   setIdx(0);
   update();
 })();

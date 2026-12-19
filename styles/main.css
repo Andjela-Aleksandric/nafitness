@@ -11144,3 +11144,51 @@ html body .seg-list li strong { white-space: nowrap; }
   #o-nama .about-promise2 { margin: 40px auto 36px; }
   .s3-pair { gap: 10px; }
 }
+/* R17: situacije = Ko ti treba? biraš muku, otkrivaju se dva ugla */
+#o-nama .sit2 { margin-top: 56px; }
+.s3 { display: block; max-width: 1000px; }
+.s3-tabs { flex-direction: row !important; flex-wrap: wrap !important; justify-content: center !important; position: static !important; gap: 8px !important; margin: 0 0 22px !important; }
+#vrh .s3-tabs .angle-btn { width: auto !important; border-radius: 999px !important; padding: 11px 16px !important; font-size: 0.88rem; }
+#vrh .s3-tabs .angle-btn::after { display: none; }
+.s3-flow .s3-prob { display: none; }
+.s3-flow { position: relative; }
+.s3-pair { grid-template-columns: 1fr 1fr !important; gap: 0 !important; padding: 0 !important; }
+.s3-card { border-radius: 0 !important; padding: clamp(24px, 3vw, 36px) !important; }
+.s3-who { font-size: 1.5rem !important; margin-bottom: 10px; }
+#vrh .tone-light .s3-card p { font: 500 clamp(1.05rem, 1.6vw, 1.25rem)/1.4 var(--display); color: #1f0d16; }
+.s3-plus { display: grid !important; position: absolute; left: 50%; top: calc(50% - 40px); transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 10px 24px -12px rgba(63,15,35,.5); font-size: 1.5rem !important; z-index: 2; }
+.s3-flow.rev .s3-n { animation: s3L 600ms cubic-bezier(.2,.7,.2,1) both; }
+.s3-flow.rev .s3-a { animation: s3R 600ms cubic-bezier(.2,.7,.2,1) 80ms both; }
+.s3-flow.rev .s3-res { animation: s3U 600ms cubic-bezier(.2,.7,.2,1) 200ms both; }
+.s3-flow.rev .s3-plus { animation: s3P 600ms cubic-bezier(.3,1.6,.5,1) 120ms both; }
+@keyframes s3L { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes s3R { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes s3U { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes s3P { from { transform: translate(-50%, -50%) scale(0) rotate(-90deg); } to { transform: translate(-50%, -50%) scale(1); } }
+.s3-flow.swapping :is(.s3-card p, .s3-res p) { opacity: 0; }
+#o-nama .about-promise2 { margin: 48px auto 0; }
+@media (max-width: 760px) {
+  .s3-tabs { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; margin: 0 -20px 18px !important; padding: 2px 20px 6px; }
+  #vrh .s3-tabs .angle-btn { flex: none; }
+  .s3-pair { grid-template-columns: 1fr !important; }
+  .s3-plus { top: auto; bottom: auto; position: relative; left: auto; transform: none; margin: -22px auto; }
+  @keyframes s3P { from { transform: scale(0); } to { transform: none; } }
+  #o-nama .sit2 { margin-top: 40px; }
+  #o-nama .about-promise2 { margin-top: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .s3-flow.rev * { animation: none !important; } }
+
+/* R17: "Sledeća stranica" kao zaseban tamni blok */
+#vrh .page-bridge { background: transparent; padding-top: 24px; padding-bottom: 56px; }
+#vrh .page-bridge .page-bridge-inner { padding: clamp(26px, 3.4vw, 44px); border-radius: 28px; background: radial-gradient(80% 120% at 100% 0%, rgba(214,165,133,.22), transparent 60%), linear-gradient(150deg, #34121f, #1c0a14); box-shadow: 0 34px 70px -50px rgba(63,15,35,.8); }
+#vrh .page-bridge .kicker { color: var(--gold) !important; }
+#vrh .page-bridge h2 { color: #fff !important; }
+#vrh .page-bridge h2 em { color: var(--gold) !important; }
+#vrh .page-bridge .btn-accent, #vrh .page-bridge .btn-dark { background: var(--gold) !important; color: #1f0c16 !important; border-color: var(--gold) !important; }
+#vrh .page-bridge .btn-dark-ghost, #vrh .page-bridge .btn-ghost { color: #fff !important; border-color: rgba(255,255,255,.35) !important; background: transparent !important; }
+#vrh .site-page[data-page="program"] > #kako { padding-bottom: 48px; }
+.stx-track { height: calc(4 * 55vh + 380px); }
+@media (max-width: 900px) { .stx-track { height: calc(4 * 55vh + 520px); } }
+.s7-extra-end.in-pin { grid-column: 1 / -1; margin-top: 4px; opacity: 1 !important; transform: none !important; }
+.stx-track { height: calc(4 * 50vh + 480px); }
+#vrh .page-bridge .page-bridge-inner { box-sizing: border-box; width: min(1152px, calc(100% - 40px)); max-width: none; margin-left: auto; margin-right: auto; }
