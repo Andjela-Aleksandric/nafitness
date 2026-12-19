@@ -2003,7 +2003,32 @@ document.documentElement.classList.add("js");
     if (!box || !row) return;
     var items = Array.prototype.slice.call(row.querySelectorAll(".appx-item"));
     var dots = box.querySelectorAll(".appx-dots i");
-    if ("IntersectionObserver" in window) {
+    var fanMq = window.matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)");
+    if (fanMq.matches) {
+      /* desktop: telefoni se na skrol razvijaju iz špila u lepezu, pa lebde */
+      box.classList.add("appx-scrub");
+      var fanTick = false, lastE = -1;
+      var fanStep = function () {
+        fanTick = false;
+        var r = box.getBoundingClientRect(), vh = window.innerHeight;
+        var p = (vh * 0.85 - r.top) / (vh * 0.55);
+        p = p < 0 ? 0 : p > 1 ? 1 : p;
+        var e = 1 - Math.pow(1 - p, 3);
+        if (Math.abs(e - lastE) < 0.002) return;
+        lastE = e;
+        items.forEach(function (it, i) {
+          var off = i - 2, k = 1 - e;
+          var tx = -off * 100 * k, ty = 60 * k + (i % 2 === 0 && i !== 2 ? 26 * e : 0);
+          var sc = 0.84 + 0.16 * e, rz = off * 5 * k, ry = -off * 18 * k;
+          it.style.transform = "translate3d(" + tx.toFixed(2) + "%," + ty.toFixed(1) + "px,0) perspective(900px) rotateY(" + ry.toFixed(2) + "deg) rotate(" + rz.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+          it.style.opacity = i === 2 ? "1" : String(Math.min(1, 0.25 + e * 1.4).toFixed(2));
+        });
+        box.classList.toggle("is-open", e > 0.92);
+      };
+      window.addEventListener("scroll", function () { if (!fanTick) { fanTick = true; requestAnimationFrame(fanStep); } }, { passive: true });
+      window.addEventListener("resize", function () { lastE = -1; fanStep(); });
+      fanStep();
+    } else if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (en) {
         if (en[0].isIntersecting) { box.classList.add("is-open"); io.disconnect(); }
       }, { threshold: 0.3 });
