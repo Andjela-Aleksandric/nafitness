@@ -11111,3 +11111,36 @@ html body .seg-list li strong { white-space: nowrap; }
   #vrh .site-page[data-page="pitanja"] > #pitanja { padding-top: 44px; padding-bottom: 72px; }
   #vrh .page-bridge { padding-top: 44px; padding-bottom: 44px; }
 }
+/* R16: kartice i situacije doterane */
+.p3-face { background: linear-gradient(180deg, #fff 0%, #fffdfb 100%); }
+.p3:hover .p3-face { box-shadow: 0 44px 80px -50px rgba(63, 15, 35, 0.75); }
+.p3 { transition: transform 400ms var(--ease), opacity 420ms var(--ease), filter 420ms var(--ease); }
+.p3:hover { transform: translateY(-4px); }
+.p3-front .p3-does .p3-ic { background: rgba(79, 178, 125, 0.12); color: #2f7d55; }
+.p3-front .p3-does li:hover .p3-ic { background: #2f7d55; color: #fff; }
+.p3-flip { background: #1f0c16; border-color: #1f0c16; color: #fff; }
+.p3-flip span { color: var(--gold); }
+.p3-flip:hover { background: #5c1a33; border-color: #5c1a33; }
+.s3-pair { gap: 12px; padding: 10px clamp(14px, 2vw, 22px) clamp(16px, 2vw, 24px); }
+.s3-card, .s3-a { border-radius: 18px !important; border: 0 !important; }
+.s3-n { background: rgba(160, 90, 120, 0.07); }
+.s3-a { background: rgba(214, 165, 133, 0.14); }
+.s3-card:hover { background: #fbf7f3; }
+.s3-n:hover { background: rgba(160, 90, 120, 0.12); }
+.s3-a:hover { background: rgba(214, 165, 133, 0.22); }
+#vrh .s3-flow .s3-prob { position: relative; padding-left: calc(clamp(22px, 3vw, 34px) + 16px) !important; }
+.s3-flow .s3-prob::before { content: ""; position: absolute; left: clamp(22px, 3vw, 34px); top: clamp(22px, 3vw, 32px); bottom: 10px; width: 4px; border-radius: 4px; background: var(--gold); }
+.s3-flow.swapping { opacity: 1; }
+.s3-flow.swapping :is(.s3-prob p, .s3-card p, .s3-res p) { opacity: 0; transform: translateY(6px); }
+.s3-flow :is(.s3-prob p, .s3-card p, .s3-res p) { transition: opacity 220ms ease, transform 300ms var(--ease); }
+/* O nama ritam: isti razmak između blokova */
+#o-nama .who { margin-top: 48px; }
+#o-nama .p3-duo { margin-top: 28px; }
+#o-nama .about-promise2 { margin: 56px auto 48px; }
+#o-nama .sit2 { margin-top: 0; padding-top: 0; }
+@media (max-width: 760px) {
+  #o-nama .who { margin-top: 32px; }
+  #o-nama .p3-duo { margin-top: 20px; }
+  #o-nama .about-promise2 { margin: 40px auto 36px; }
+  .s3-pair { gap: 10px; }
+}

@@ -629,51 +629,11 @@ document.documentElement.classList.add("js");
      5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
      ------------------------------------------------------------------------ */
   var SCENARIOS = [
-    {
-      problem: "Koleno se javlja posle svakog trčanja.",
-      natalija:
-        "Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
-      andjela:
-        "Smanjujemo volumen brzih deonica, dodajemo volumen za kvadriceps, kukove i listove, povećavamo mobilnost i podešavamo obim trčanja.",
-      result:
-        "Osiguravamo da koleno prestane da bude tema svakog okupljanja.",
-    },
-    {
-      problem: "Pet dana hotela, aerodroma i poslovnih večera.",
-      natalija:
-        "Pre puta prolazimo izbore za restoran i aerodrom. I ne, ne naručuješ samo salatu.",
-      andjela:
-        "U aplikaciju stižu kratki treninzi od 25 min za hotelsku sobu ili salu, dovoljno da snaga i kondicija ne padnu.",
-      result:
-        "Vraćaš se sa puta u formi, a ne na početku.",
-    },
-    {
-      problem: "Budiš se u tri ujutru, a umor ne prolazi.",
-      natalija:
-        "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima. Marketinški trikovi ne prolaze.",
-      andjela:
-        "Menjamo odnos teških i lakih dana: 2-3 treninga nedeljno koja grade kosti i mišiće, a tebi ostavljaju snage za ostatak dana.",
-      result:
-        "Spavaš mirnije i budiš se bistrije glave.",
-    },
-    {
-      problem: "Sat skuplja podatke, nalazi stoje u fioci.",
-      natalija:
-        "Spajam nalaze sa dnevnikom ishrane, pa odmah vidimo odakle dolazi umor i podešavamo plan.",
-      andjela:
-        "Čitam san, puls u miru i GPX/FIT podatke sa sata i prevodim ih u jasnu odluku: pojačavamo ili spuštamo obim i intenzitet. Napredak je siguran.",
-      result:
-        "Brojke koje već skupljaš napokon rade za tebe.",
-    },
-    {
-      problem: "Hoćeš prvi zgib i polumaraton u istoj sezoni.",
-      natalija:
-        "Planiramo gorivo za duge treninge i dan trke unapred. Dan trke nije dan za novi gel od drugarice.",
-      andjela:
-        "Spajam progresiju za prvi zgib sa pametnim ciklusom trčanja da jedno drugo pojačava umesto da te umara.",
-      result:
-        "U istoj sezoni radiš zgib bez gume i kroz cilj trke prolaziš brža i jača.",
-    },
+    { problem: "Koleno se javlja posle svakog trčanja, kao kolega sa pitanjem „imaš minut?“", natalija: "Proveravam da li jedeš dovoljno za kilometre koje trčiš i dodajem ciljanu podršku za tetive i zglobove. Gladne noge se sporo oporavljaju.", andjela: "Spuštamo brze deonice, jačamo kvadriceps, kukove i listove i podešavamo obim trčanja. Koleno dobija pojačanje u timu.", result: "Koleno prestaje da bude glavna tema svakog okupljanja." },
+    { problem: "Pet dana hotela, aerodroma i poslovnih večera, a teretana postoji samo u brošuri.", natalija: "Pre puta prolazimo meni restorana i ponudu na aerodromu. I ne, ne naručuješ samo salatu da bi bila „dobra“.", andjela: "U aplikaciji te čekaju treninzi od 25 minuta za hotelsku sobu. Dovoljno kratki da ih ne preskočiš, dovoljno jaki da se računaju.", result: "Vraćaš se sa puta u formi, sa koferom koji sama podižeš." },
+    { problem: "Budiš se u tri ujutru i misliš na mejlove, a umor ne prolazi ni posle druge kafe.", natalija: "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima. Čajevi „za sve“ ostaju na polici.", andjela: "Menjamo odnos teških i lakih dana, pa trening gradi kosti i mišiće, a tebi ostavlja energije i za ostatak dana.", result: "Spavaš mirnije, a mejlovi čekaju jutro, kako i dolikuje." },
+    { problem: "Sat skuplja podatke, a nalazi skupljaju prašinu u fioci.", natalija: "Spajam nalaze sa onim što jedeš, pa odmah vidimo odakle dolazi umor i šta menjamo.", andjela: "Čitam san, puls i treninge sa sata i prevodim ih u jasnu odluku: danas guramo ili čuvamo snagu.", result: "Brojke koje već skupljaš napokon imaju posao." },
+    { problem: "Hoćeš prvi zgib i polumaraton u istoj sezoni. Ambiciozno. Sviđa nam se.", natalija: "Planiramo gorivo za duge treninge i dan trke unapred. Dan trke nije dan za probu novog gela od drugarice.", andjela: "Spajam progresiju za prvi zgib sa pametnim planom trčanja, pa se jedno i drugo pojačavaju.", result: "Zgib bez gume i cilj trke u istoj sezoni. Fotka sa cilja je obavezna." }
   ];
 
   var angleBtns = $$(".angle-btn");

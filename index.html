@@ -9594,6 +9594,37 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
 #vrh .site-page[data-page="pitanja"] > #pitanja { padding-top: 44px; padding-bottom: 72px; }
 #vrh .page-bridge { padding-top: 44px; padding-bottom: 44px; }
 }
+.p3-face { background: linear-gradient(180deg, #fff 0%, #fffdfb 100%); }
+.p3:hover .p3-face { box-shadow: 0 44px 80px -50px rgba(63, 15, 35, 0.75); }
+.p3 { transition: transform 400ms var(--ease), opacity 420ms var(--ease), filter 420ms var(--ease); }
+.p3:hover { transform: translateY(-4px); }
+.p3-front .p3-does .p3-ic { background: rgba(79, 178, 125, 0.12); color: #2f7d55; }
+.p3-front .p3-does li:hover .p3-ic { background: #2f7d55; color: #fff; }
+.p3-flip { background: #1f0c16; border-color: #1f0c16; color: #fff; }
+.p3-flip span { color: var(--gold); }
+.p3-flip:hover { background: #5c1a33; border-color: #5c1a33; }
+.s3-pair { gap: 12px; padding: 10px clamp(14px, 2vw, 22px) clamp(16px, 2vw, 24px); }
+.s3-card, .s3-a { border-radius: 18px !important; border: 0 !important; }
+.s3-n { background: rgba(160, 90, 120, 0.07); }
+.s3-a { background: rgba(214, 165, 133, 0.14); }
+.s3-card:hover { background: #fbf7f3; }
+.s3-n:hover { background: rgba(160, 90, 120, 0.12); }
+.s3-a:hover { background: rgba(214, 165, 133, 0.22); }
+#vrh .s3-flow .s3-prob { position: relative; padding-left: calc(clamp(22px, 3vw, 34px) + 16px) !important; }
+.s3-flow .s3-prob::before { content: ""; position: absolute; left: clamp(22px, 3vw, 34px); top: clamp(22px, 3vw, 32px); bottom: 10px; width: 4px; border-radius: 4px; background: var(--gold); }
+.s3-flow.swapping { opacity: 1; }
+.s3-flow.swapping :is(.s3-prob p, .s3-card p, .s3-res p) { opacity: 0; transform: translateY(6px); }
+.s3-flow :is(.s3-prob p, .s3-card p, .s3-res p) { transition: opacity 220ms ease, transform 300ms var(--ease); }
+#o-nama .who { margin-top: 48px; }
+#o-nama .p3-duo { margin-top: 28px; }
+#o-nama .about-promise2 { margin: 56px auto 48px; }
+#o-nama .sit2 { margin-top: 0; padding-top: 0; }
+@media (max-width: 760px) {
+#o-nama .who { margin-top: 32px; }
+#o-nama .p3-duo { margin-top: 20px; }
+#o-nama .about-promise2 { margin: 40px auto 36px; }
+.s3-pair { gap: 10px; }
+}
 </style>
 <!-- NA_INLINE_CSS_END -->
 </head>
@@ -10588,13 +10619,13 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
         <div class="who rv" id="who">
           <div class="who-head"><span class="kicker">Ko ti treba?</span><h3>Reci šta te muči, <em>mi kažemo ko preuzima.</em></h3></div>
           <div class="who-chips" role="group" aria-label="Šta te muči">
-            <button type="button" class="who-c" data-who="n" data-say="Natalijin teren. Tanjir se slaže po tvom treningu, a kupus dijeta ostaje u prošlom veku.">Ne znam šta da jedem oko treninga</button>
-            <button type="button" class="who-c" data-who="a" data-say="Anđelin teren. Kilaže rastu po planu, a kese iz marketa postaju sve lakše.">Hoću jače noge i leđa</button>
-            <button type="button" class="who-c" data-who="n" data-say="Natalijin teren. Plan koji radi sa tvojim nalazima, uz preporuke tvog lekara.">IR, Hašimoto ili kandida</button>
-            <button type="button" class="who-c" data-who="a" data-say="Anđelin teren. Od prvog kilometra do cilja, uz snagu koja čuva kolena.">Hoću da istrčim prvih 10 km</button>
-            <button type="button" class="who-c" data-who="a" data-say="Anđelin teren. Sat skuplja brojke, ona ih pretvara u plan za sledeću nedelju.">Sat mi pokazuje brojke, ja ne znam šta s njima</button>
-            <button type="button" class="who-c" data-who="both" data-say="Obe. Natalija slaže ishranu i suplemente, Anđela trening po tvojoj energiji i snu.">Perimenopauza mi menja san i energiju</button>
-            <button type="button" class="who-c" data-who="both" data-say="Obe. Plan koji preživi tvoj kalendar, sa Planom B od 25 minuta za dan kad sve gori.">Nemam vremena ni za šta</button>
+            <button type="button" class="who-c" data-who="n" data-say="Natalijin teren. Kafa ostaje, ali dobija društvo: pravi doručak i ručak koji ne kupuješ na pumpi.">Kafa mi je doručak, ručak i plan</button>
+            <button type="button" class="who-c" data-who="a" data-say="Anđelin teren. Kilaže rastu po planu, dok kese iz marketa ne postanu zagrevanje.">Kese iz marketa su mi jedini trening</button>
+            <button type="button" class="who-c" data-who="n" data-say="Natalijin teren. Nalazi su joj omiljeno štivo, a plan pravi sa njima i uz preporuke tvog lekara.">Nalazi mi pišu IR, Hašimoto ili kandida</button>
+            <button type="button" class="who-c" data-who="a" data-say="Anđelin teren. Od prvog kilometra do cilja, sa snagom koja čuva kolena i tempom koji ima smisla.">Hoću prvih 10 km i da preživim</button>
+            <button type="button" class="who-c" data-who="a" data-say="Anđelin teren. Sat skuplja brojke, ona ih prevodi u plan. Ti samo nosiš sat.">Sat mi meri sve, a ja ne znam ništa</button>
+            <button type="button" class="who-c" data-who="both" data-say="Obe. Natalija sređuje tanjir i suplemente, Anđela trening po tvojoj energiji. San vraćamo zajedno.">Perimenopauza mi krade san i živce</button>
+            <button type="button" class="who-c" data-who="both" data-say="Obe. Plan koji preživi tvoj kalendar, sa Planom B od 25 minuta za dan kad sve gori.">Kalendar mi je gušći od Excel tabele</button>
           </div>
           <p class="who-say" aria-live="polite"><span class="who-tag">Natalija + Anđela</span><span class="who-txt">Svaka ima svoj teren, a tvoj plan pravimo zajedno.</span></p>
         </div>
@@ -10612,7 +10643,7 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
                 <header class="p3-head p3-head-s"><span class="p3-role">Ishrana · Suplementi · Zdravlje</span><h3>Natalija</h3></header>
                 <div class="p3-sec p3-bio"><span class="p3-lbl">Malo više o meni</span><p>Nutricionista i online trener koja tvoje nalaze čita kao dobar triler, sa olovkom u ruci. Iz njih pravi tanjir koji ti se zaista jede, pa hormoni, energija i san najzad igraju u istom timu. Kad ne slaže obroke, trči polumaratone i podseća te da je i doručak obrok.</p></div>
                 <div class="p3-sec p3-redsec"><span class="p3-lbl p3-red">Crvene zastavice</span><ul class="p3-redl"><li>Kupus dijeta „do leta“</li><li>Kafa kao doručak</li><li>Detoks čaj koji leči sve</li></ul></div>
-                <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Nataliju</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Nešto pravo, sat-dva pre treninga, i ne, kafa se ne računa. Divna je, ali obrok nije, pa nije ni ona druga.">Šta da jedem pre treninga?</button><button type="button" class="p3-q" data-a="Samo oni koje traže tvoji nalazi, sve ostalo je skup marketing u lepoj kutiji. Tvoj budžet zaslužuje bolje, a tvoje telo pogotovo.">Koji suplementi imaju smisla?</button><button type="button" class="p3-q" data-a="Pravimo plan koji radi sa tvojim nalazima, uz preporuke tvog lekara, a čudesne dijete ostavljamo Instagramu. Tamo im je lepo, a tebi će biti bolje ovde.">Imam IR, Hašimoto ili kandidu?</button></div><p class="p3-ans" aria-live="polite">Nešto pravo, sat-dva pre treninga, i ne, kafa se ne računa. Divna je, ali obrok nije, pa nije ni ona druga.</p></div>
+                <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Nataliju</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Kafa je divna, ali doručak nije, a nije ni ona druga. Sat-dva pre treninga ide nešto pravo, pa kafa može da bude desert.">Da li je kafa doručak?</button><button type="button" class="p3-q" data-a="Samo one koje traže tvoji nalazi. Sve ostalo je skup marketing u lepoj kutiji, a tvoj budžet zaslužuje bolji kvartal.">Koje suplemente da kupim?</button><button type="button" class="p3-q" data-a="Smeš, i niko te neće gledati preko naočara. Plan pravimo za pravi život, a pravi život ponekad ima i picu petkom.">Smem li da jedem picu?</button></div><p class="p3-ans" aria-live="polite">Kafa je divna, ali doručak nije, a nije ni ona druga. Sat-dva pre treninga ide nešto pravo, pa kafa može da bude desert.</p></div>
                 <button type="button" class="p3-flip">Nazad <span aria-hidden="true">↻</span></button>
               </div>
             </div>
@@ -10629,7 +10660,7 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
                 <header class="p3-head p3-head-s"><span class="p3-role">Snaga · Kondicija · Podaci</span><h3>Anđela</h3></header>
                 <div class="p3-sec p3-bio"><span class="p3-lbl">Malo više o meni</span><p>Bivša odbojkašica koja je teren zamenila tegovima i kilometrima, od polumaratona do ultre. Tvoje brojke sa sata voli više nego ti, i tačno zna šta znače za sutrašnji trening. Ti dođeš i odradiš, ona se brine da kilaže i tempo rastu iz nedelje u nedelju.</p></div>
                 <div class="p3-sec p3-redsec"><span class="p3-lbl p3-red">Crvene zastavice</span><ul class="p3-redl"><li>Isti tegovi treći mesec</li><li>Kardio bez snage</li><li>„Zagrevanje je za slabiće“</li></ul></div>
-                <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Anđelu</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Toliko da poslednja dva ponavljanja budu ozbiljan razgovor sa samom sobom. Kilaže te već čekaju u aplikaciji, pa pogađanje slobodno prepusti lotou.">Koliko kila da dižem?</button><button type="button" class="p3-q" data-a="Prvo sporije nego što ti ego dozvoljava, pa snaga, pa tek onda brže. Redosled nije na pregovorima, ali novi lični rekord jeste na putu.">Kako da trčim brže?</button><button type="button" class="p3-q" data-a="Govori da li danas guramo ili čuvamo snagu, samo nema ko da ga prevede. Tu uskačem ja i tvoje brojke pretvaram u plan za sledeću nedelju.">Šta mi govori sat?</button></div><p class="p3-ans" aria-live="polite">Toliko da poslednja dva ponavljanja budu ozbiljan razgovor sa samom sobom. Kilaže te već čekaju u aplikaciji, pa pogađanje slobodno prepusti lotou.</p></div>
+                <div class="p3-sec p3-ask"><span class="p3-lbl">Pitaj Anđelu</span><div class="p3-qs"><button type="button" class="p3-q on" data-a="Toliko da poslednja dva ponavljanja budu ozbiljan razgovor sa samom sobom. Kilaže te već čekaju u aplikaciji, pa pogađanje prepusti lotou.">Koliko kila da dižem?</button><button type="button" class="p3-q" data-a="Nećeš, obećavam. Jedino što ćeš nabildovati je samopouzdanje kad sama uneseš kofer u avion.">Hoću li se nabildovati?</button><button type="button" class="p3-q" data-a="Prvo sporije nego što ti ego dozvoljava, pa snaga, pa tek onda brže. Redosled nije na pregovorima, ali novi lični rekord jeste na putu.">Kako da trčim brže?</button></div><p class="p3-ans" aria-live="polite">Toliko da poslednja dva ponavljanja budu ozbiljan razgovor sa samom sobom. Kilaže te već čekaju u aplikaciji, pa pogađanje prepusti lotou.</p></div>
                 <button type="button" class="p3-flip">Nazad <span aria-hidden="true">↻</span></button>
               </div>
             </div>
@@ -10648,13 +10679,13 @@ transition: background-color 250ms var(--ease), color 250ms var(--ease);
           <div class="s3">
             <div class="angle-tabs s3-tabs" role="tablist" aria-label="Izaberi situaciju"><button class="angle-btn active" type="button" role="tab" aria-selected="true" data-scenario="0">Bol u kolenu</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="1">Poslovni put</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="2">Perimenopauza i san</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="3">Sat i nalazi</button><button class="angle-btn" type="button" role="tab" aria-selected="false" data-scenario="4">Zgib + polumaraton</button></div>
             <div class="s3-flow" id="angle-board" aria-live="polite">
-              <div class="s3-prob"><span class="s3-tag">Situacija</span><p id="angle-problem">Koleno se javlja posle svakog trčanja.</p></div>
+              <div class="s3-prob"><span class="s3-tag">Situacija</span><p id="angle-problem">Koleno se javlja posle svakog trčanja, kao kolega sa pitanjem „imaš minut?“</p></div>
               <div class="s3-pair">
-                <div class="s3-card s3-n"><span class="s3-who">Natalija<small>ishrana i oporavak</small></span><p id="angle-natalija">Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.</p></div>
+                <div class="s3-card s3-n"><span class="s3-who">Natalija<small>ishrana i oporavak</small></span><p id="angle-natalija">Proveravam da li jedeš dovoljno za kilometre koje trčiš i dodajem ciljanu podršku za tetive i zglobove. Gladne noge se sporo oporavljaju.</p></div>
                 <span class="s3-plus" aria-hidden="true">+</span>
-                <div class="s3-card s3-a"><span class="s3-who">Anđela<small>snaga i podaci</small></span><p id="angle-andjela">Smanjujemo volumen brzih deonica, dodajemo volumen za kvadriceps, kukove i listove, povećavamo mobilnost i podešavamo obim trčanja.</p></div>
+                <div class="s3-card s3-a"><span class="s3-who">Anđela<small>snaga i podaci</small></span><p id="angle-andjela">Spuštamo brze deonice, jačamo kvadriceps, kukove i listove i podešavamo obim trčanja. Koleno dobija pojačanje u timu.</p></div>
               </div>
-              <div class="s3-res"><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Osiguravamo da koleno prestane da bude tema svakog okupljanja.</p></div>
+              <div class="s3-res"><span class="s3-tag">Ti dobijaš</span><p id="angle-result">Koleno prestaje da bude glavna tema svakog okupljanja.</p></div>
             </div>
           </div>
         </div>
@@ -11497,51 +11528,11 @@ setProcessStep(i);
 5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
 ------------------------------------------------------------------------ */
 var SCENARIOS = [
-{
-problem: "Koleno se javlja posle svakog trčanja.",
-natalija:
-"Proveravam da li jedeš dovoljno za kilometražu koju trčiš i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
-andjela:
-"Smanjujemo volumen brzih deonica, dodajemo volumen za kvadriceps, kukove i listove, povećavamo mobilnost i podešavamo obim trčanja.",
-result:
-"Osiguravamo da koleno prestane da bude tema svakog okupljanja.",
-},
-{
-problem: "Pet dana hotela, aerodroma i poslovnih večera.",
-natalija:
-"Pre puta prolazimo izbore za restoran i aerodrom. I ne, ne naručuješ samo salatu.",
-andjela:
-"U aplikaciju stižu kratki treninzi od 25 min za hotelsku sobu ili salu, dovoljno da snaga i kondicija ne padnu.",
-result:
-"Vraćaš se sa puta u formi, a ne na početku.",
-},
-{
-problem: "Budiš se u tri ujutru, a umor ne prolazi.",
-natalija:
-"Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima. Marketinški trikovi ne prolaze.",
-andjela:
-"Menjamo odnos teških i lakih dana: 2-3 treninga nedeljno koja grade kosti i mišiće, a tebi ostavljaju snage za ostatak dana.",
-result:
-"Spavaš mirnije i budiš se bistrije glave.",
-},
-{
-problem: "Sat skuplja podatke, nalazi stoje u fioci.",
-natalija:
-"Spajam nalaze sa dnevnikom ishrane, pa odmah vidimo odakle dolazi umor i podešavamo plan.",
-andjela:
-"Čitam san, puls u miru i GPX/FIT podatke sa sata i prevodim ih u jasnu odluku: pojačavamo ili spuštamo obim i intenzitet. Napredak je siguran.",
-result:
-"Brojke koje već skupljaš napokon rade za tebe.",
-},
-{
-problem: "Hoćeš prvi zgib i polumaraton u istoj sezoni.",
-natalija:
-"Planiramo gorivo za duge treninge i dan trke unapred. Dan trke nije dan za novi gel od drugarice.",
-andjela:
-"Spajam progresiju za prvi zgib sa pametnim ciklusom trčanja da jedno drugo pojačava umesto da te umara.",
-result:
-"U istoj sezoni radiš zgib bez gume i kroz cilj trke prolaziš brža i jača.",
-},
+{ problem: "Koleno se javlja posle svakog trčanja, kao kolega sa pitanjem „imaš minut?“", natalija: "Proveravam da li jedeš dovoljno za kilometre koje trčiš i dodajem ciljanu podršku za tetive i zglobove. Gladne noge se sporo oporavljaju.", andjela: "Spuštamo brze deonice, jačamo kvadriceps, kukove i listove i podešavamo obim trčanja. Koleno dobija pojačanje u timu.", result: "Koleno prestaje da bude glavna tema svakog okupljanja." },
+{ problem: "Pet dana hotela, aerodroma i poslovnih večera, a teretana postoji samo u brošuri.", natalija: "Pre puta prolazimo meni restorana i ponudu na aerodromu. I ne, ne naručuješ samo salatu da bi bila „dobra“.", andjela: "U aplikaciji te čekaju treninzi od 25 minuta za hotelsku sobu. Dovoljno kratki da ih ne preskočiš, dovoljno jaki da se računaju.", result: "Vraćaš se sa puta u formi, sa koferom koji sama podižeš." },
+{ problem: "Budiš se u tri ujutru i misliš na mejlove, a umor ne prolazi ni posle druge kafe.", natalija: "Slažemo večeru da te šećer ne budi noću i biramo suplemente za san po tvojim nalazima. Čajevi „za sve“ ostaju na polici.", andjela: "Menjamo odnos teških i lakih dana, pa trening gradi kosti i mišiće, a tebi ostavlja energije i za ostatak dana.", result: "Spavaš mirnije, a mejlovi čekaju jutro, kako i dolikuje." },
+{ problem: "Sat skuplja podatke, a nalazi skupljaju prašinu u fioci.", natalija: "Spajam nalaze sa onim što jedeš, pa odmah vidimo odakle dolazi umor i šta menjamo.", andjela: "Čitam san, puls i treninge sa sata i prevodim ih u jasnu odluku: danas guramo ili čuvamo snagu.", result: "Brojke koje već skupljaš napokon imaju posao." },
+{ problem: "Hoćeš prvi zgib i polumaraton u istoj sezoni. Ambiciozno. Sviđa nam se.", natalija: "Planiramo gorivo za duge treninge i dan trke unapred. Dan trke nije dan za probu novog gela od drugarice.", andjela: "Spajam progresiju za prvi zgib sa pametnim planom trčanja, pa se jedno i drugo pojačavaju.", result: "Zgib bez gume i cilj trke u istoj sezoni. Fotka sa cilja je obavezna." }
 ];
 var angleBtns = $$(".angle-btn");
 var angleBoard = $("#angle-board");
