@@ -2412,7 +2412,7 @@ document.documentElement.classList.add("js");
   var deg = document.getElementById("s8-deg");
   var needle = document.getElementById("s8-needle"), fill = document.getElementById("s8-fill");
   var dialEl = document.querySelector(".s8-dial");
-  var chipEls = document.querySelectorAll(".s8-eq span");
+  var chipEls = document.querySelectorAll(".s8-seg li");
   var sweepId = 0;
   function light(k) {
     if (!dialEl) return;

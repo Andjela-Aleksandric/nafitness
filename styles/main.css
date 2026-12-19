@@ -11075,3 +11075,39 @@ html body .seg-list li strong { white-space: nowrap; }
   .stx-deck { align-items: start; }
 }
 .s8-l { font-size: 11.5px; }
+/* R15: četiri stuba u jednoj liniji, pune se sa kazaljkom */
+.s8-seg { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 640px; }
+.s8-seg li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px 0 0; opacity: .4; transition: opacity 500ms ease; }
+.s8-seg li i { position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; }
+.s8-seg li i::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 560ms cubic-bezier(.3,.7,.2,1); }
+.s8-seg li b { font: 500 1.35rem/1 var(--display); color: var(--gold); }
+.s8-seg li span { font: 600 0.9rem/1.3 var(--body); color: #fff; }
+.s8-seg li.lit { opacity: 1; }
+.s8-seg li.lit i::after { transform: scaleX(1); }
+.s8.s8-done .s8-seg li:last-child b { text-shadow: 0 0 18px rgba(214,165,133,.7); }
+@media (max-width: 700px) {
+  .s8-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .s8-seg li { opacity: 1; } .s8-seg li i::after { transform: none; } }
+/* R15: manji razmaci na unutrašnjim stranama */
+#vrh .site-page[data-page="program"] > section.s8 { padding-bottom: 96px; }
+#vrh .site-page[data-page="program"] > #kako { padding-top: 64px; padding-bottom: 88px; }
+#vrh .site-page[data-page="o-nama"] > #o-nama { padding-top: 120px; padding-bottom: 96px; }
+#vrh .site-page[data-page="pitanja"] > .page-intro-light { padding-top: 124px; padding-bottom: 92px; }
+#vrh .site-page[data-page="pitanja"] > #pitanja { padding-top: 64px; padding-bottom: 96px; }
+#vrh .site-page[data-page="pitanja"] > .final-cta { padding-top: 72px; }
+#vrh .page-bridge { padding-top: 56px; padding-bottom: 56px; }
+.stx-pin { height: auto; top: 110px; align-items: start; }
+.stx-track { height: calc(4 * 62vh + 380px); }
+#o-nama .about-promise2 { margin-top: clamp(28px, 4vw, 48px); margin-bottom: clamp(28px, 4vw, 48px); }
+#o-nama .sit2 { margin-top: 0; }
+@media (max-width: 900px) {
+  .stx-pin { top: 76px; height: auto; align-content: start; }
+  .stx-track { height: calc(4 * 60vh + 520px); }
+  #vrh .site-page[data-page="program"] > section.s8 { padding-bottom: 80px; }
+  #vrh .site-page[data-page="program"] > #kako { padding-top: 44px; padding-bottom: 64px; }
+  #vrh .site-page[data-page="o-nama"] > #o-nama { padding-top: 100px; padding-bottom: 72px; }
+  #vrh .site-page[data-page="pitanja"] > .page-intro-light { padding-top: 100px; padding-bottom: 80px; }
+  #vrh .site-page[data-page="pitanja"] > #pitanja { padding-top: 44px; padding-bottom: 72px; }
+  #vrh .page-bridge { padding-top: 44px; padding-bottom: 44px; }
+}
