@@ -2743,7 +2743,7 @@ document.documentElement.classList.add("js");
   var box = document.querySelector(".pzx");
   if (!duo || !box) return;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
-  if (fine && !duo.classList.contains("xp")) {
+  if (fine && !duo.classList.contains("xp") && !duo.classList.contains("pf3")) {
     Array.prototype.forEach.call(duo.querySelectorAll(".pf2"), function (c) {
       c.addEventListener("pointermove", function (e) {
         var r = c.getBoundingClientRect();

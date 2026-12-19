@@ -11575,3 +11575,102 @@ html body .seg-list li strong { white-space: nowrap; }
 #vrh #pocnimo .cta-more-link span { font: 600 0.95rem/1.2 var(--body) !important; color: rgba(255, 244, 236, 0.8) !important; border-bottom: 1px solid rgba(214, 165, 133, 0.5); padding-bottom: 2px; }
 #vrh #pocnimo .cta-more-link:hover span { color: #fff !important; }
 @media (max-width: 600px) { #vrh #pocnimo .cta-more { display: flex; } }
+
+/* R28: O nama i Pitanja smireno, u tonu početne (ivory + bele kartice, jedan tamni akcenat) */
+.pf2-duo.pf3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: clamp(16px, 2.4vw, 28px); height: auto; }
+#vrh .pf3 .pf2 { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; overflow: hidden; border-radius: 28px; background: #fff; border: 1px solid rgba(92, 26, 51, 0.09); box-shadow: 0 34px 70px -56px rgba(63, 15, 35, 0.5); color: #1f0d16; transition: transform 400ms var(--ease), box-shadow 400ms var(--ease), border-color 400ms ease; }
+#vrh .pf3 .pf2:hover { transform: translateY(-4px); border-color: rgba(214, 165, 133, 0.55); box-shadow: 0 44px 80px -56px rgba(63, 15, 35, 0.6); }
+#vrh .pf3 .pf2-top { background: none !important; color: #1f0d16; padding: clamp(28px, 3.4vw, 42px) clamp(24px, 3.2vw, 40px) 0; }
+#vrh .pf3 .pf2-role { color: #a5576f; }
+#vrh .pf3 .pf2 h3, #vrh .pf3 .pf2 .pf2-top h3 { margin: 10px 0 14px; font: 500 clamp(2.4rem, 4vw, 3.4rem)/0.98 var(--display); letter-spacing: -0.02em; color: #1f0d16 !important; }
+#vrh .pf3 .pf2-one { color: #3a1a28 !important; font: 500 clamp(1.08rem, 1.5vw, 1.25rem)/1.4 var(--display); max-width: 34ch; }
+#vrh .pf3 .pf2-one .hl { color: #1f0d16 !important; background: linear-gradient(transparent 58%, rgba(214, 165, 133, 0.5) 58%) !important; padding: 0 2px; }
+#vrh .pf3 .pf2-tags { display: block; margin: 0; padding: 16px clamp(24px, 3.2vw, 40px) 0; }
+#vrh .pf3 .pf2-tags li { display: inline; padding: 0; background: none; border: 0; color: var(--l-muted, #6d5a63); font: 500 0.88rem/1.6 var(--body); }
+#vrh .pf3 .pf2-tags li + li::before { content: "·"; margin: 0 8px; color: var(--gold); font-weight: 700; }
+.pf3-yn { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 26px); margin: clamp(20px, 2.4vw, 28px) clamp(24px, 3.2vw, 40px) clamp(26px, 3.2vw, 38px); padding-top: clamp(18px, 2.2vw, 24px); border-top: 1px solid rgba(92, 26, 51, 0.1); align-self: end; }
+.pf3-h { display: block; margin-bottom: 10px; font: 700 0.7rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: #5c1a33; }
+.pf3-x .pf3-h { color: #a3929a; }
+.pf3-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pf3-col li { position: relative; padding-left: 22px; font: 500 0.95rem/1.35 var(--body); color: #2a1520; }
+.pf3-y li::before { content: ""; position: absolute; left: 2px; top: 0.32em; width: 6px; height: 10px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(40deg); }
+.pf3-x li { color: #9a8790; text-decoration: line-through; text-decoration-color: rgba(92, 26, 51, 0.35); text-decoration-thickness: 1px; }
+.pf3-x li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 11px; height: 1.5px; background: #c9b8bf; }
+.pf2-duo.pf3.hl-n .pf2-n, .pf2-duo.pf3.hl-a .pf2-a { transform: translateY(-4px); border-color: rgba(214, 165, 133, 0.8); }
+@media (max-width: 760px) {
+  .pf2-duo.pf3 { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 16px; }
+  #vrh .pf3 .pf2 { grid-row: auto; display: block; }
+  .pf3-yn { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pf3-col li { font-size: 0.88rem; }
+}
+
+/* situacije: jedna bela kartica, bez tamnih blokova */
+#vrh .pzx .pz { grid-template-areas: "prob prob" "n a" "res res"; gap: 0; padding: 0; border-radius: 28px; background: #fff; border: 1px solid rgba(92, 26, 51, 0.09); box-shadow: 0 34px 70px -56px rgba(63, 15, 35, 0.5); overflow: hidden; }
+#vrh .pzx .pz-prob { background: none !important; box-shadow: none; border: 0; border-radius: 0; padding: clamp(26px, 3.4vw, 40px) clamp(22px, 3vw, 40px) clamp(20px, 2.6vw, 28px); border-bottom: 1px solid rgba(92, 26, 51, 0.09); }
+#vrh .pzx .pz-prob::after { display: none; }
+#vrh .pzx .pz-prob .pz-who { color: #a5576f; }
+#vrh .pzx .pz-prob p { color: #1f0d16 !important; font-size: clamp(1.4rem, 2.6vw, 2rem) !important; }
+#vrh .pzx .pz-card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: clamp(20px, 2.6vw, 28px) clamp(22px, 3vw, 40px); transform: none !important; }
+#vrh .pzx .pz-card::before { display: none; }
+#vrh .pzx .pz-a { border-left: 1px solid rgba(92, 26, 51, 0.09); }
+#vrh .pzx .pz-card .pz-who { color: #5c1a33; }
+#vrh .pzx .pz-a .pz-who { color: #b07a5c; }
+#vrh .pzx .s4-res { margin: 0; border-radius: 0; box-shadow: none; background: #f5eee7; padding: 18px clamp(22px, 3vw, 40px); justify-content: center; }
+#vrh .pzx .s4-res .s4-eq { background: none; color: var(--gold); width: auto; height: auto; font: 500 1.6rem/1 var(--display); box-shadow: none; }
+#vrh .pzx .s4-res .s3-tag { color: #a5576f; }
+#vrh .pzx .s4-res p { color: #1f0d16 !important; }
+#vrh .pzx .angle-btn { background: transparent; border: 1px solid rgba(92, 26, 51, 0.18); color: #3a1a28; }
+#vrh .pzx .angle-btn.active { background: #1f0d16; border-color: #1f0d16; color: #fff; }
+@media (max-width: 760px) {
+  #vrh .pzx .pz { grid-template-areas: "prob" "n" "a" "res"; }
+  #vrh .pzx .pz-a { border-left: 0; border-top: 1px solid rgba(92, 26, 51, 0.09); }
+  #vrh .pzx .pz-n { margin-top: 0; }
+}
+
+/* Pitanja: pitanja kao bele kartice, završni deo kao tamni panel sa početne */
+#vrh [data-page="pitanja"] .faq-wrap { display: grid; gap: 10px; }
+#vrh [data-page="pitanja"] .faq-item { border: 1px solid rgba(92, 26, 51, 0.09) !important; border-radius: 20px; background: #fff; padding: 0 clamp(16px, 2vw, 24px); box-shadow: 0 24px 50px -46px rgba(63, 15, 35, 0.5); transition: border-color 300ms ease; }
+#vrh [data-page="pitanja"] .faq-item:hover, #vrh [data-page="pitanja"] .faq-item[open] { border-color: rgba(214, 165, 133, 0.7) !important; }
+#vrh [data-page="pitanja"] .faq-item summary { padding-left: 0; padding-right: 0; }
+#vrh [data-page="pitanja"] .faq-plus { border-color: rgba(214, 165, 133, 0.8) !important; color: #5c1a33 !important; }
+#vrh [data-page="pitanja"] #pitanja { border-radius: 0; }
+#vrh [data-page="pitanja"] .final-cta { background: transparent; padding-top: clamp(24px, 4vw, 48px); }
+#vrh [data-page="pitanja"] .final-cta > .wrap { box-sizing: border-box; padding: clamp(36px, 5vw, 64px) clamp(22px, 4.6vw, 64px); border-radius: clamp(26px, 3vw, 40px);
+  background: radial-gradient(60% 80% at 85% 0%, rgba(214, 165, 133, 0.22), transparent 65%), radial-gradient(50% 70% at 0% 100%, rgba(160, 90, 120, 0.25), transparent 70%), linear-gradient(160deg, #2a0f1d 0%, #170910 75%);
+  box-shadow: 0 60px 110px -70px rgba(63, 15, 35, 0.8); }
+#vrh [data-page="pitanja"] .final-left h2 { color: #fff !important; }
+#vrh [data-page="pitanja"] .final-left h2 em { color: var(--gold) !important; }
+#vrh [data-page="pitanja"] .final-left .lead { color: rgba(255, 244, 236, 0.78) !important; }
+#vrh [data-page="pitanja"] .final-left .lead strong.hl { color: #fff !important; background: linear-gradient(transparent 82%, rgba(214, 165, 133, 0.75) 82%) !important; }
+#vrh [data-page="pitanja"] .sig-180-path { stroke: var(--gold) !important; }
+#vrh [data-page="pitanja"] .plan-six { background: rgba(255, 255, 255, 0.06) !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; box-shadow: none !important; }
+#vrh [data-page="pitanja"] .plan-six-n { color: var(--gold) !important; }
+#vrh [data-page="pitanja"] .plan-six b { color: #fff !important; }
+#vrh [data-page="pitanja"] .plan-six span { color: rgba(255, 244, 236, 0.72) !important; }
+#vrh [data-page="pitanja"] .final-card { border: 0 !important; }
+#vrh [data-page="pitanja"] .final-card .btn-dark { background: var(--gold) !important; color: #1f0c16 !important; border-color: var(--gold) !important; }
+@media (max-width: 600px) { #vrh [data-page="pitanja"] .final-cta > .wrap { width: calc(100% - 24px); padding: 30px 18px; } }
+.pf3-yn { align-self: start; }
+#vrh [data-page="pitanja"] .faq-wrap { border-top: 0 !important; }
+#vrh [data-page="pitanja"] .faq-wrap::before { display: none; }
+#vrh [data-page="pitanja"] .final-cta > .wrap { width: min(1152px, calc(100% - 40px)); max-width: none; margin-left: auto; margin-right: auto; }
+#vrh [data-page="pitanja"] .final-cta { padding-bottom: clamp(40px, 6vw, 72px); }
+/* R29: 6 meseci kao mala vremenska linija */
+#vrh [data-page="pitanja"] .plan-six { display: block; max-width: 420px; margin-top: clamp(26px, 3.4vw, 40px); padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0; }
+.ps-top { display: flex; align-items: center; gap: 16px; }
+#vrh [data-page="pitanja"] .plan-six-n { font: 500 clamp(4.2rem, 7vw, 5.6rem)/0.8 var(--display); letter-spacing: -0.04em; color: var(--gold) !important; }
+#vrh [data-page="pitanja"] .ps-top b { margin: 0; font: 700 0.74rem/1.35 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 244, 236, 0.85) !important; }
+.ps-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 20px; }
+.ps-bar i { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); position: relative; overflow: hidden; }
+.ps-bar i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #b9876a, var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform 420ms cubic-bezier(.3,.7,.2,1); }
+.final-left.in .ps-bar i::after, .no-js .ps-bar i::after { transform: scaleX(1); }
+.ps-bar i:nth-child(2)::after { transition-delay: 380ms; } .ps-bar i:nth-child(3)::after { transition-delay: 640ms; } .ps-bar i:nth-child(4)::after { transition-delay: 900ms; } .ps-bar i:nth-child(5)::after { transition-delay: 1160ms; } .ps-bar i:nth-child(6)::after { transition-delay: 1420ms; }
+.ps-bar i:first-child::after { transition-delay: 120ms; }
+.ps-ends { display: flex; justify-content: space-between; margin-top: 8px; font: 600 0.72rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 244, 236, 0.5); }
+.ps-ends span:last-child { color: var(--gold); }
+#vrh [data-page="pitanja"] .plan-six .ps-txt { margin: 16px 0 0; font: 500 clamp(1.02rem, 1.4vw, 1.15rem)/1.45 var(--display); color: rgba(255, 244, 236, 0.85) !important; }
+@media (prefers-reduced-motion: reduce) { .ps-bar i::after { transform: scaleX(1); transition: none; } }
+#vrh [data-page="pitanja"] .plan-six .plan-six-n { color: var(--gold) !important; -webkit-text-fill-color: var(--gold) !important; background: none !important; opacity: 1 !important; }
+#vrh [data-page="pitanja"] .ps-ends { font-size: 0.68rem; }
+#vrh [data-page="pitanja"] .plan-six .ps-ends span { font: 600 0.66rem/1 var(--body) !important; letter-spacing: 0.12em; color: rgba(255, 244, 236, 0.5) !important; }
+#vrh [data-page="pitanja"] .plan-six .ps-ends span:last-child { color: var(--gold) !important; }
