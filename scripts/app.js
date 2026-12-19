@@ -629,13 +629,10 @@ document.documentElement.classList.add("js");
      5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
      ------------------------------------------------------------------------ */
   var SCENARIOS = [
-    { problem: "Kafa mi je doručak, ručak i plan", natalija: "Kafa ostaje, ali dobija društvo: pravi doručak i ručak koji ne kupuješ na pumpi.", andjela: "Trening slažemo kad imaš goriva, pa jutro više ne liči na borbu.", result: "Energije imaš i posle tri popodne, bez treće kafe." },
-    { problem: "Koleno se javlja posle svakog trčanja", natalija: "Gledam da li jedeš dovoljno za kilometre koje trčiš. Gladne noge se sporo oporavljaju.", andjela: "Spuštamo brze deonice i jačamo kukove, kvadriceps i listove.", result: "Koleno prestaje da bude glavna tema svakog okupljanja." },
-    { problem: "Pet dana poslovnog puta", natalija: "Pre puta prolazimo meni restorana. I ne, ne naručuješ samo salatu.", andjela: "U aplikaciji te čekaju treninzi od 25 minuta za hotelsku sobu.", result: "Vraćaš se u formi, sa koferom koji sama podižeš." },
-    { problem: "Budim se u tri ujutru", natalija: "Večera i suplementi za san po tvojim nalazima. Čajevi „za sve“ ostaju na polici.", andjela: "Teške i lake dane raspoređujemo tako da ti trening vraća energiju.", result: "Spavaš mirnije, a mejlovi čekaju jutro." },
-    { problem: "Sat meri sve, ja ne znam ništa", natalija: "Spajam tvoje nalaze sa onim što jedeš, pa vidimo odakle dolazi umor.", andjela: "San, puls i treninge sa sata prevodim u odluku: danas guramo ili čuvamo snagu.", result: "Brojke koje skupljaš napokon imaju posao." },
-    { problem: "Kalendar gušći od Excel tabele", natalija: "Obroci koji se spreme brže nego što stigne dostava.", andjela: "Plan B od 25 minuta za dan kad sve gori.", result: "Plan koji preživi i najgoru nedelju." },
-    { problem: "Prvi zgib i polumaraton iste sezone", natalija: "Gorivo za duge treninge i dan trke planiramo unapred.", andjela: "Zgib i trčanje slažemo tako da jedno pojačava drugo.", result: "Zgib bez gume i fotka sa cilja. Obavezno." }
+    { problem: "Kafa mi je doručak, ručak i strategija.", natalija: "Kafa ostaje u timu, ali više ne vodi ceo projekat. Uvodimo doručak koji ne stiže sa benzinske.", andjela: "Trening stavljam u deo dana kad imaš goriva. Kalendar se prilagođava, pregovori su kratki.", result: "Energija i posle tri popodne. Treća kafa ide na godišnji." },
+    { problem: "Sledeće nedelje sam pet dana na poslovnom putu.", natalija: "Pre puta prolazimo meni restorana. Spoiler: ne naručuješ samo salatu.", andjela: "Hotelska soba postaje teretana od 25 minuta. Peškir je oprema.", result: "Vraćaš se u formi, a kofer podižeš sama." },
+    { problem: "Budim se u tri ujutru i rešavam mejlove u glavi.", natalija: "Večera i suplementi po tvojim nalazima. Magični čajevi ostaju na polici.", andjela: "Teške treninge sklanjam iz kasnih večeri, a posle pakla od dana ide lakši.", result: "Spavaš do jutra. Mejlovi lepo sačekaju radno vreme." },
+    { problem: "Hoću prvi zgib i polumaraton. Iste sezone.", natalija: "Gorivo za duge treninge i dan trke planiramo unapred, da ti na 15. kilometru ne nestane benzina.", andjela: "Zgib i kilometre slažem tako da jedno gura drugo. Guma za zgib ide u penziju.", result: "Zgib bez gume i fotka sa cilja. Sa osmehom, obavezno." }
   ];
 
   var angleBtns = $$(".angle-btn");
@@ -686,7 +683,7 @@ document.documentElement.classList.add("js");
           if (angleAnd) angleAnd.textContent = data.andjela;
           if (angleRes) angleRes.textContent = data.result;
           var angleProb = document.getElementById("angle-problem");
-          if (angleProb && data.problem) angleProb.textContent = "\u201E" + data.problem + ".\u201C";
+          if (angleProb && data.problem) angleProb.textContent = "\u201E" + data.problem + "\u201C";
           angleBoard.classList.remove("swapping");
           angleBoard.classList.remove("rev");
           void angleBoard.offsetWidth;
@@ -844,7 +841,6 @@ document.documentElement.classList.add("js");
 
   var ROUTE_META = {
     home: { hash: "", title: "Natalija & Anđela | Sistem 180" },
-    program: { hash: "#program", title: "Sistem 180 | Natalija & Anđela" },
     aplikacija: { hash: "#aplikacija", title: "Aplikacija Sistem 180 | Natalija & Anđela" },
     "o-nama": { hash: "#o-nama", title: "O nama | Natalija & Anđela" },
     pitanja: { hash: "#pitanja", title: "Pitanja i saradnja | Natalija & Anđela" },
@@ -852,13 +848,13 @@ document.documentElement.classList.add("js");
 
   function resolvePageFromLocation() {
     var h = (window.location.hash || "").toLowerCase();
-    if (h === "#program" || h === "#kako" || h === "#za-koga") return "program";
+    if (h === "#program" || h === "#kako" || h === "#za-koga") return "home";
     if (h === "#aplikacija") return "aplikacija";
     if (h === "#o-nama") return "o-nama";
     if (h === "#pitanja") return "pitanja";
     if (h === "#pocetna" || h === "#vrh") return "home";
     var p = (window.location.pathname || "/").replace(/\/+$/, "").toLowerCase();
-    if (p.endsWith("/program")) return "program";
+    if (p.endsWith("/program")) return "home";
     if (p.endsWith("/aplikacija")) return "aplikacija";
     if (p.endsWith("/o-nama")) return "o-nama";
     if (p.endsWith("/pitanja")) return "pitanja";
@@ -952,6 +948,7 @@ document.documentElement.classList.add("js");
       e.preventDefault();
       var targetPage = link.getAttribute("data-route") || "home";
       setMenu(false);
+      if (targetPage === "program") { activatePage("home", { pushHistory: true, hash: "#program", scrollToId: "#program" }); return; }
       activatePage(targetPage, { pushHistory: true });
     });
   });
@@ -959,7 +956,7 @@ document.documentElement.classList.add("js");
   function syncPageFromUrl() {
     var h = (window.location.hash || "").toLowerCase();
     if (h === "#prijava") return;
-    activatePage(resolvePageFromLocation(), { pushHistory: false });
+    activatePage(resolvePageFromLocation(), { pushHistory: false, scrollToId: h === "#program" ? "#program" : null });
   }
 
   window.addEventListener("popstate", syncPageFromUrl);
@@ -1371,7 +1368,7 @@ document.documentElement.classList.add("js");
   /* Activate initial page from URL path or hash */
   activatePage(resolvePageFromLocation(), {
     pushHistory: false,
-    scrollToId: window.location.hash === "#kako" ? "#kako" : "",
+    scrollToId: window.location.hash === "#kako" ? "#kako" : (window.location.hash === "#program" ? "#program" : ""),
   });
 
   /* Phone posters + O nama film plays only while visible */
@@ -2367,8 +2364,8 @@ document.documentElement.classList.add("js");
 
 /* Sistem 180: tabla ulazi deo po deo, pa se pravila sama okrenu jedno za drugim */
 (function () {
-  var page = document.querySelector('.site-page[data-page="program"]');
-  var s7 = document.querySelector(".s7, .s8");
+  var page = document.getElementById("program");
+  var s7 = page;
   if (!page || !s7) return;
   var rules = Array.prototype.slice.call(document.querySelectorAll(".s7-rules .rule-in"));
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2417,13 +2414,17 @@ document.documentElement.classList.add("js");
     requestAnimationFrame(step);
   }
   function run() {
-    if (page.hidden) { s7.classList.remove("s7-go", "s8-go"); return; }
+    if (page.offsetParent === null) return;
     s7.classList.remove("s7-go", "s8-go");
     void s7.offsetWidth;
     requestAnimationFrame(function () { s7.classList.add("s7-go", "s8-go"); countDeg(); });
   }
-  new MutationObserver(run).observe(page, { attributes: true, attributeFilter: ["hidden"] });
-  run();
+  if ("IntersectionObserver" in window) {
+    var s8io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { s8io.disconnect(); run(); } });
+    }, { threshold: 0.45 });
+    s8io.observe(page);
+  } else run();
   if (reduce || !("IntersectionObserver" in window) || !rules.length) return;
   var box = document.querySelector(".s7-rules .rules");
   var io = new IntersectionObserver(function (en) {

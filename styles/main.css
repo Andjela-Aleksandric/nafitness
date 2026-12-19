@@ -11366,3 +11366,34 @@ html body .seg-list li strong { white-space: nowrap; }
   .pz-duo { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .s4.pz.rev * , .s4.pz.rev .pz-prob, .s4.pz.rev .pz-n, .s4.pz.rev .pz-a { animation: none !important; } }
+
+/* R22: Sistem 180 na početnoj */
+#vrh .s8 .s8-h { margin: 16px 0 22px; font: 500 clamp(2.6rem, 5.6vw, 4.8rem)/0.98 var(--display); letter-spacing: -0.02em; color: #fff; }
+#vrh .s8 .s8-h em { font-style: normal; color: var(--gold); }
+#vrh [data-page="home"] > section.s8-home { padding: clamp(24px, 3vw, 40px) 0; }
+#vrh .home-flow > section.s8-home > .wrap { box-sizing: border-box; position: relative; overflow: hidden; padding: clamp(40px, 5.5vw, 76px) clamp(24px, 5vw, 72px); border-radius: clamp(26px, 3vw, 40px);
+  background: radial-gradient(60% 70% at 85% 30%, rgba(214, 165, 133, 0.22), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(160, 90, 120, 0.25), transparent 70%), linear-gradient(160deg, #2a0f1d 0%, #170910 70%);
+  box-shadow: 0 50px 100px -60px rgba(63, 15, 35, 0.7); }
+@media (max-width: 700px) { #vrh .home-flow > section.s8-home > .s8-grid { grid-template-columns: minmax(0, 1fr); } #vrh .home-flow > section.s8-home > .wrap { width: calc(100% - 24px); max-width: none; margin: 0 auto; padding: 32px 20px; } }
+#vrh [data-page="home"] > #kako { padding-top: 8px !important; }
+#vrh [data-page="home"] > #kako { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(40px, 5vw, 64px); }
+
+/* R22: potezi kao jednačina — ti kažeš → Natalija + Anđela = ti dobijaš */
+.pz { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "prob n" "prob a" "res res"; gap: 14px; max-width: 1040px; }
+.pz-prob { grid-area: prob; position: relative; display: flex; flex-direction: column; justify-content: center; text-align: left; padding: clamp(24px, 3vw, 36px); border-radius: 26px; border: 0; background: radial-gradient(80% 90% at 100% 0%, rgba(214, 165, 133, 0.2), transparent 60%), linear-gradient(160deg, #2a0f1d, #170910); }
+.pz-prob .pz-who { color: var(--gold); }
+#vrh .pz-prob p { color: #fff !important; font: 500 clamp(1.45rem, 2.6vw, 2.1rem)/1.18 var(--display); letter-spacing: -0.01em; }
+.pz-arr { position: absolute; right: -24px; top: 50%; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: var(--gold); color: #1f0c16; font: 600 1.1rem/1 var(--body); box-shadow: 0 10px 24px -10px rgba(63, 15, 35, 0.6); }
+.pz-n { grid-area: n; } .pz-a { grid-area: a; }
+.pz-card { position: relative; padding: 18px 22px 18px 26px; border-radius: 20px; background: #fff; border: 1px solid rgba(92, 26, 51, 0.09); box-shadow: 0 24px 50px -44px rgba(63, 15, 35, 0.6); }
+.pz-card::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: #5c1a33; }
+.pz-a::before { background: var(--gold); }
+.pz-card .pz-who { color: #5c1a33; font-size: 0.72rem; }
+.pz .s4-res { grid-area: res; }
+.pz-tabs .angle-btn { font-weight: 500; }
+@media (max-width: 760px) {
+  .pz { grid-template-columns: 1fr; grid-template-areas: "prob" "n" "a" "res"; }
+  .pz-arr { right: 50%; top: auto; bottom: -24px; margin: 0 -20px 0 0; transform: rotate(90deg); }
+  .pz-prob { padding-bottom: 30px; }
+  .pz-n { margin-top: 10px; }
+}
